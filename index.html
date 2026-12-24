@@ -1,85 +1,74 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-accent="ultra" data-font="normal">
+<html lang="ar" dir="rtl" data-accent="emerald">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>مركز صالح — الأكل والنادي</title>
+  <meta name="apple-mobile-web-app-title" content="CalRep" />
+  <meta name="theme-color" content="#000000" />
+  <title>CalRep — الأكل والنادي</title>
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="512x512" href="" />
+  <link id="favIcon" rel="icon" type="image/png" href="" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #000000;
-      --surface: #111113;
-      --elevated: #1C1C1F;
+      --surface: #111114;
+      --elevated: #18181D;
       --border: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.16);
       --text: #F5F5F7;
-      --text-2: #D1D1D6;
-      --muted: #8E8E93;
+      --text-2: #D1D5DB;
+      --muted: #9CA3AF;
 
-      /* Accent: Ultra (Default) */
-      --accent: #FF6B00;
-      --accent-soft: rgba(255, 107, 0, 0.14);
-      --accent-border: rgba(255, 107, 0, 0.35);
-      --btn-primary-bg: #FFFFFF;
-      --btn-primary-fg: #000000;
+      /* Default Accent: زمردي */
+      --accent: #10B981;
+      --accent-2: #34D399;
+      --accent-fg: #031B12;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-border: rgba(16, 185, 129, 0.36);
 
-      /* Semantic Macro Colors (Apple Health) */
-      --prot: #30D158;
-      --prot-soft: rgba(48, 209, 88, 0.14);
-      --carb: #64D2FF;
-      --carb-soft: rgba(100, 210, 255, 0.14);
-      --fat: #FFD60A;
-      --fat-soft: rgba(255, 214, 10, 0.14);
-      --alert: #FF453A;
-      --alert-soft: rgba(255, 69, 58, 0.14);
+      /* Macro & Semantic */
+      --prot: #10B981;
+      --prot-soft: rgba(16, 185, 129, 0.14);
+      --carb: #38BDF8;
+      --carb-soft: rgba(56, 189, 248, 0.14);
+      --fat: #F59E0B;
+      --fat-soft: rgba(245, 158, 11, 0.14);
+      --alert: #EF4444;
+      --alert-soft: rgba(239, 68, 68, 0.14);
 
       --r-xl: 22px;
       --r-lg: 16px;
       --r-md: 12px;
       --r-pill: 999px;
-      --fs-base: 15.5px;
     }
 
     [data-accent="volt"] {
-      --bg: #000000;
-      --surface: #111113;
-      --elevated: #1C1C1F;
-      --accent: #CCFF00;
-      --accent-soft: rgba(204, 255, 0, 0.13);
-      --accent-border: rgba(204, 255, 0, 0.35);
-      --btn-primary-bg: #CCFF00;
-      --btn-primary-fg: #000000;
+      --accent: #D4FF00;
+      --accent-2: #E6FF66;
+      --accent-fg: #0A0D00;
+      --accent-soft: rgba(212, 255, 0, 0.14);
+      --accent-border: rgba(212, 255, 0, 0.36);
     }
 
     [data-accent="titanium"] {
-      --bg: #0A0A0C;
-      --surface: #151518;
-      --elevated: #242429;
-      --accent: #FFFFFF;
-      --accent-soft: rgba(255, 255, 255, 0.12);
-      --accent-border: rgba(255, 255, 255, 0.28);
-      --btn-primary-bg: #FFFFFF;
-      --btn-primary-fg: #0A0A0C;
+      --accent: #38BDF8;
+      --accent-2: #7DD3FC;
+      --accent-fg: #031926;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-border: rgba(56, 189, 248, 0.36);
     }
 
-    [data-accent="emerald"] {
-      --bg: #000000;
-      --surface: #111113;
-      --elevated: #1C1C1F;
-      --accent: #10B981;
-      --accent-soft: rgba(16, 185, 129, 0.14);
-      --accent-border: rgba(16, 185, 129, 0.35);
-      --btn-primary-bg: #10B981;
-      --btn-primary-fg: #000000;
-    }
-
-    [data-font="large"] {
-      --fs-base: 17.5px;
+    [data-accent="amber"] {
+      --accent: #F59E0B;
+      --accent-2: #FBBF24;
+      --accent-fg: #1F1200;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --accent-border: rgba(245, 158, 11, 0.36);
     }
 
     * {
@@ -88,7 +77,7 @@
     }
 
     html {
-      font-size: var(--fs-base);
+      font-size: 15.5px;
       background: var(--bg);
       color: var(--text);
     }
@@ -101,7 +90,7 @@
       line-height: 1.5;
       overflow-x: hidden;
       min-height: 100vh;
-      padding-bottom: max(108px, calc(env(safe-area-inset-bottom) + 94px));
+      padding-bottom: max(110px, calc(env(safe-area-inset-bottom) + 96px));
     }
 
     .num {
@@ -110,16 +99,16 @@
       unicode-bidi: isolate;
     }
 
-    /* Sticky Glass Top Bar */
+    /* Sticky Top Header */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.84);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
-      padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left));
+      padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left));
     }
 
     .topbar-in {
@@ -128,50 +117,86 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+    }
+
+    .brand-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
     }
 
     .brand-title {
       margin: 0;
-      font-size: 1.08rem;
+      font-size: 1.1rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
       line-height: 1.2;
-    }
-
-    .brand-sub {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .theme-btn {
-      appearance: none;
-      background: var(--elevated);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      min-height: 38px;
-      padding: 0 12px;
-      border-radius: var(--r-pill);
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 7px;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
+      gap: 6px;
     }
-    .theme-dot {
-      width: 10px;
-      height: 10px;
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 8px var(--accent);
+      flex-shrink: 0;
     }
 
-    /* Main Container */
+    .date-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .new-day-cta {
+      appearance: none;
+      background: var(--accent);
+      color: var(--accent-fg);
+      border: none;
+      border-radius: var(--r-pill);
+      min-height: 38px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px var(--accent-soft);
+    }
+    .new-day-cta:active { transform: scale(0.96); }
+
+    .icon-pill {
+      appearance: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--elevated);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .icon-pill:active { transform: scale(0.95); }
+
+    /* App Container */
     .app {
       width: 100%;
       max-width: 500px;
@@ -190,7 +215,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--r-xl);
-      padding: 16px;
+      padding: 15px;
     }
 
     .card-in {
@@ -205,20 +230,20 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .sec-title {
       margin: 0;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    .muted { color: var(--muted); font-size: 0.8rem; }
-    .text2 { color: var(--text-2); font-size: 0.85rem; }
+    .muted { color: var(--muted); font-size: 0.79rem; }
+    .text2 { color: var(--text-2); font-size: 0.84rem; }
 
     /* Buttons */
     .btn {
@@ -227,7 +252,7 @@
       background: var(--elevated);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       min-height: 44px;
       padding: 0 14px;
@@ -238,13 +263,12 @@
       justify-content: center;
       gap: 6px;
       white-space: nowrap;
-      transition: transform 0.1s ease, opacity 0.15s ease;
+      transition: transform 0.1s ease;
     }
     .btn:active { transform: scale(0.97); }
-    .btn-primary { background: var(--btn-primary-bg); border-color: var(--btn-primary-bg); color: var(--btn-primary-fg); font-weight: 700; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 700; }
     .btn-accent { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); font-weight: 700; }
-    .btn-prot { background: var(--prot-soft); border-color: rgba(48, 209, 88, 0.35); color: var(--prot); }
-    .btn-alert { background: var(--alert-soft); border-color: rgba(255, 69, 58, 0.35); color: var(--alert); }
+    .btn-alert { background: var(--alert-soft); border-color: rgba(239, 68, 68, 0.35); color: var(--alert); }
     .btn-sm { min-height: 38px; padding: 0 12px; font-size: 0.78rem; }
     .btn-xs { min-height: 34px; padding: 0 10px; font-size: 0.74rem; }
     .btn-block { width: 100%; }
@@ -266,58 +290,35 @@
       font-weight: 500;
       outline: none;
     }
-    textarea { min-height: 86px; resize: vertical; font-size: 0.84rem; }
+    textarea { min-height: 82px; resize: vertical; font-size: 0.83rem; }
     input:focus, select:focus, textarea:focus { border-color: var(--accent); }
     input[type="range"] { width: 100%; height: 6px; border-radius: var(--r-pill); background: var(--elevated); accent-color: var(--accent); }
 
     .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .field label { font-size: 0.77rem; color: var(--muted); font-weight: 600; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
-    /* Badges & Chips */
+    /* Badges */
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: var(--r-pill);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 600;
       border: 1px solid transparent;
       width: fit-content;
     }
     .b-accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
-    .b-prot { background: var(--prot-soft); color: var(--prot); border-color: rgba(48, 209, 88, 0.3); }
-    .b-carb { background: var(--carb-soft); color: var(--carb); border-color: rgba(100, 210, 255, 0.3); }
-    .b-fat { background: var(--fat-soft); color: var(--fat); border-color: rgba(255, 214, 10, 0.3); }
-    .b-alert { background: var(--alert-soft); color: var(--alert); border-color: rgba(255, 69, 58, 0.35); }
+    .b-prot { background: var(--prot-soft); color: var(--prot); border-color: rgba(16, 185, 129, 0.3); }
+    .b-carb { background: var(--carb-soft); color: var(--carb); border-color: rgba(56, 189, 248, 0.3); }
+    .b-fat { background: var(--fat-soft); color: var(--fat); border-color: rgba(245, 158, 11, 0.3); }
+    .b-alert { background: var(--alert-soft); color: var(--alert); border-color: rgba(239, 68, 68, 0.35); }
     .b-muted { background: var(--elevated); color: var(--text-2); border-color: var(--border); }
 
-    /* Segmented Sub-tabs */
-    .seg {
-      display: flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-pill);
-      padding: 4px;
-      gap: 4px;
-    }
-    .seg-btn {
-      flex: 1;
-      min-height: 40px;
-      border: none;
-      border-radius: var(--r-pill);
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .seg-btn.active { background: var(--elevated); color: var(--text); font-weight: 700; box-shadow: inset 0 0 0 1px var(--border-strong); }
-
-    /* Filter Pills */
+    /* Pills */
     .pills {
       display: flex;
       gap: 7px;
@@ -345,11 +346,11 @@
     .hero-top {
       display: flex;
       align-items: center;
-      gap: 16px;
-      margin: 12px 0 14px;
+      gap: 15px;
+      margin: 8px 0 14px;
     }
-    .ring-wrap { position: relative; width: 122px; height: 122px; flex-shrink: 0; }
-    .ring-svg { width: 122px; height: 122px; transform: rotate(-90deg); }
+    .ring-wrap { position: relative; width: 120px; height: 120px; flex-shrink: 0; }
+    .ring-svg { width: 120px; height: 120px; transform: rotate(-90deg); }
     .ring-bg { fill: none; stroke: var(--elevated); stroke-width: 11; }
     .ring-fg {
       fill: none;
@@ -368,15 +369,14 @@
       align-items: center;
       justify-content: center;
     }
-    .ring-val { font-size: 1.48rem; font-weight: 700; line-height: 1.1; }
-    .ring-lbl { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
-
-    .hero-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
-    .hero-status { font-size: 1.15rem; font-weight: 700; line-height: 1.25; }
+    .ring-val { font-size: 1.45rem; font-weight: 700; line-height: 1.1; }
+    .ring-lbl { font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
+    .hero-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .hero-status { font-size: 1.12rem; font-weight: 700; line-height: 1.25; }
 
     /* Bars */
     .bars { display: flex; flex-direction: column; gap: 10px; }
-    .bar-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.83rem; margin-bottom: 5px; gap: 8px; }
+    .bar-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.83rem; margin-bottom: 4px; gap: 8px; }
     .track { height: 8px; border-radius: var(--r-pill); background: var(--elevated); overflow: hidden; }
     .fill { height: 100%; width: 0%; border-radius: var(--r-pill); transition: width 0.35s ease; }
 
@@ -386,7 +386,7 @@
       background: var(--elevated);
       border: 1px solid var(--border);
       border-radius: var(--r-lg);
-      padding: 12px;
+      padding: 11px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -398,7 +398,7 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 69, 58, 0.3);
+      border: 1px solid rgba(239, 68, 68, 0.3);
       background: var(--alert-soft);
       color: var(--alert);
       display: inline-flex;
@@ -406,9 +406,10 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
+      font-size: 1.1rem;
     }
 
-    /* Quick qty chips */
+    /* Quick chips */
     .q-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .q-chip {
       min-height: 34px;
@@ -418,7 +419,7 @@
       background: var(--elevated);
       color: var(--text-2);
       font-family: inherit;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -437,21 +438,21 @@
       border: 1px solid transparent;
       flex-shrink: 0;
     }
-    .stock-on { background: var(--prot-soft); color: var(--prot); border-color: rgba(48, 209, 88, 0.35); }
-    .stock-off { background: var(--alert-soft); color: var(--alert); border-color: rgba(255, 69, 58, 0.35); }
+    .stock-on { background: var(--prot-soft); color: var(--prot); border-color: rgba(16, 185, 129, 0.35); }
+    .stock-off { background: var(--alert-soft); color: var(--alert); border-color: rgba(239, 68, 68, 0.35); }
 
-    /* Workout Set Rows (Hevy style) */
+    /* Workout Sets */
     .set-row {
       display: grid;
-      grid-template-columns: 44px 1fr 1fr 44px;
+      grid-template-columns: 40px 1fr 1fr 44px;
       gap: 8px;
       align-items: center;
       padding: 6px 0;
       border-bottom: 1px solid var(--border);
     }
     .set-row:last-child { border-bottom: none; }
-    .set-row.done { opacity: 0.65; }
-    .set-num { font-size: 0.78rem; color: var(--muted); font-weight: 700; text-align: center; }
+    .set-row.done { opacity: 0.62; }
+    .set-num { font-size: 0.76rem; color: var(--muted); font-weight: 700; text-align: center; }
     .set-inp {
       min-height: 38px !important;
       padding: 4px 6px !important;
@@ -472,20 +473,17 @@
       justify-content: center;
       cursor: pointer;
       margin: 0 auto;
+      font-weight: 700;
     }
-    .check-btn.checked {
-      background: var(--prot);
-      border-color: var(--prot);
-      color: #000000;
-    }
+    .check-btn.checked { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
 
     /* Stacked Energy Bar */
     .stacked { height: 10px; border-radius: var(--r-pill); overflow: hidden; background: var(--elevated); display: flex; }
     .seg-bar { height: 100%; transition: width 0.3s ease; }
 
     /* Table */
-    .tbl { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
-    .tbl th { text-align: right; color: var(--muted); font-size: 0.75rem; font-weight: 600; padding: 7px 4px; border-bottom: 1px solid var(--border); }
+    .tbl { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .tbl th { text-align: right; color: var(--muted); font-size: 0.74rem; font-weight: 600; padding: 7px 4px; border-bottom: 1px solid var(--border); }
     .tbl td { padding: 8px 4px; border-bottom: 1px solid var(--border); }
     .tbl tr:last-child td { border-bottom: none; }
 
@@ -497,7 +495,7 @@
       transform: translateX(-50%);
       width: calc(100% - 24px);
       max-width: 476px;
-      background: #1C1C1F;
+      background: #18181D;
       border: 1px solid var(--accent-border);
       border-radius: var(--r-pill);
       padding: 8px 12px;
@@ -505,22 +503,22 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
       z-index: 45;
     }
     .rest-pill.show { display: flex; }
 
-    /* Bottom Navigation (4 tabs) */
+    /* 5-Tab Bottom Navigation */
     .bnav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(17, 17, 19, 0.88);
+      background: rgba(17, 17, 20, 0.88);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border-top: 1px solid var(--border);
-      padding: 6px 8px max(8px, env(safe-area-inset-bottom));
+      padding: 6px 6px max(8px, env(safe-area-inset-bottom));
       z-index: 50;
       display: flex;
       justify-content: center;
@@ -529,8 +527,8 @@
       width: 100%;
       max-width: 500px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3px;
     }
     .nav-btn {
       appearance: none;
@@ -538,10 +536,10 @@
       border: none;
       color: var(--muted);
       font-family: inherit;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      min-height: 52px;
-      border-radius: 14px;
+      min-height: 50px;
+      border-radius: 13px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -549,13 +547,13 @@
       gap: 3px;
       cursor: pointer;
     }
-    .nav-btn.active { color: var(--accent); font-weight: 700; }
+    .nav-btn.active { color: var(--accent); font-weight: 700; background: var(--accent-soft); }
 
     /* Bottom Sheet Modal */
     .sheet-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.74);
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
       display: none;
@@ -567,7 +565,7 @@
     .sheet {
       width: 100%;
       max-width: 500px;
-      max-height: 86vh;
+      max-height: 88vh;
       overflow-y: auto;
       background: var(--surface);
       border-top: 1px solid var(--border-strong);
@@ -577,7 +575,7 @@
       flex-direction: column;
       gap: 12px;
     }
-    .handle { width: 40px; height: 4px; border-radius: 999px; background: var(--border-strong); margin: 0 auto 2px; }
+    .handle { width: 42px; height: 4px; border-radius: 999px; background: var(--border-strong); margin: 0 auto 2px; }
 
     /* Toast */
     .toast {
@@ -585,14 +583,14 @@
       top: max(12px, env(safe-area-inset-top));
       left: 50%;
       transform: translateX(-50%) translateY(-90px);
-      background: #1C1C1F;
+      background: #18181D;
       color: var(--text);
       border: 1px solid var(--accent-border);
       border-radius: var(--r-pill);
       padding: 10px 16px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
       z-index: 100;
       display: flex;
       align-items: center;
@@ -606,7 +604,7 @@
     .toast-undo {
       appearance: none;
       background: var(--accent);
-      color: #000000;
+      color: var(--accent-fg);
       border: none;
       border-radius: var(--r-pill);
       padding: 4px 10px;
@@ -618,9 +616,9 @@
 
     .empty {
       text-align: center;
-      padding: 20px 14px;
+      padding: 18px 14px;
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       border: 1px dashed var(--border-strong);
       border-radius: var(--r-lg);
       background: var(--elevated);
@@ -637,20 +635,54 @@
       line-height: 1.55;
     }
     .cue-box.open { display: block; }
+
+    .icon-preview-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #000000;
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 12px;
+    }
+    .ios-squircle {
+      width: 72px;
+      height: 72px;
+      border-radius: 17px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+    .ios-squircle img { width: 100%; height: 100%; display: block; }
+
+    .bullet-list {
+      margin: 0;
+      padding: 0 18px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-2);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
   </style>
 </head>
 <body>
-  <!-- Sticky Top Header -->
+  <!-- Sticky Header -->
   <header class="topbar">
     <div class="topbar-in">
-      <div>
-        <h1 class="brand-title">مركز صالح — الأكل والنادي</h1>
-        <div class="brand-sub" id="topSubTxt">اليوم 8 من 14 • الخميس 24 ديسمبر</div>
+      <div class="brand-col">
+        <h1 class="brand-title"><span class="brand-dot"></span>CalRep</h1>
+        <div class="date-sub" id="topDateTxt">الخميس 24 ديسمبر 2026</div>
       </div>
-      <button type="button" class="theme-btn" id="accentCycleBtn" title="تبديل اللون">
-        <span class="theme-dot"></span>
-        <span id="accentNameTxt">ألترا</span>
-      </button>
+      <div class="top-actions">
+        <button type="button" class="new-day-cta" id="openNewDayBtn">☀️ يوم جديد</button>
+        <button type="button" class="icon-pill" id="cycleAccentBtn" title="تبديل اللون" aria-label="تبديل اللون">
+          <span class="brand-dot" style="width:12px; height:12px;"></span>
+        </button>
+        <button type="button" class="icon-pill" id="openSettingsBtn" title="الإعدادات" aria-label="الإعدادات">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -659,9 +691,9 @@
     <section class="view active" id="view-daily">
       <!-- Hero Card -->
       <div class="card">
-        <div class="sec-head" style="margin-bottom:0;">
-          <span class="badge b-accent" id="challengeBadge">اليوم 8 من 14 • الخميس 24 ديسمبر</span>
-          <span class="muted num" id="dailyGoalMini">هدف 1,450</span>
+        <div class="sec-head" style="margin-bottom:2px;">
+          <span class="badge b-accent" id="goalModeBadge">تحدي 14 يوم (الحالي)</span>
+          <span class="muted num" id="dailyTargetMini">1,450 سعرة</span>
         </div>
 
         <div class="hero-top">
@@ -677,21 +709,11 @@
           </div>
           <div class="hero-info">
             <div class="hero-status" id="heroRemTxt">متبقي 1,450 سعرة</div>
-            <div class="badge b-prot" id="heroDeficitBadge">عجز ~2,500 عن الثبات</div>
-            <div class="muted" id="heroLossRate">معدل النزول التقديري ~0.9 كجم/أسبوع</div>
+            <div class="badge b-prot" id="heroMaintBadge">عجز 2,500 سعرة عن الثبات</div>
+            <div class="muted">الثبات التقريبي ~<span class="num" id="maintRefSpan">2,500</span> سعرة</div>
           </div>
         </div>
 
-        <!-- Deficit vs Maintenance Bar -->
-        <div style="margin-bottom:14px;">
-          <div class="bar-head">
-            <span class="muted">مقارنة بالثبات التقريبي (<span class="num" id="maintRefNum">2,500</span> سعرة)</span>
-            <span class="num muted" id="maintPctTxt">0%</span>
-          </div>
-          <div class="track"><div class="fill" id="maintBarFill" style="background:var(--accent);"></div></div>
-        </div>
-
-        <!-- 3 Macro Bars -->
         <div class="bars">
           <div>
             <div class="bar-head"><strong style="color:var(--prot);">البروتين</strong><span class="num" id="bPTxt">0 / 126 جم</span></div>
@@ -709,50 +731,48 @@
             <div class="muted" id="bFDiff" style="margin-top:3px;">متبقي 40 جم</div>
           </div>
         </div>
-        <div class="card-in" id="protSplitHint" style="margin-top:12px; font-size:0.8rem; color:var(--text-2);"></div>
       </div>
 
-      <!-- Smart Dynamic Macro Closer -->
+      <!-- Smart Fridge Closer -->
       <div class="card" style="border-color: var(--accent-border);">
         <div class="sec-head">
-          <h2 class="sec-title">قفل يومك من الموجود بالثلاجة</h2>
-          <button type="button" class="btn btn-xs btn-accent" id="refreshCloserBtn">تحديث</button>
+          <h2 class="sec-title">وش آكل بالباقي؟</h2>
+          <span class="badge b-muted" style="font-size:0.7rem;">من الموجود بالثلاجة فقط</span>
         </div>
-        <div class="muted" style="margin-bottom:10px;">يحسب لك أوزان دقيقة من الأصناف المفعّل لها «موجود» فقط لتقفيل السعرات والبروتين.</div>
         <div class="list" id="closerList"></div>
       </div>
 
-      <!-- 2x2 Strip: Water, Sodium, Steps, Weight -->
+      <!-- Water, Sodium, Steps, Weight -->
       <div class="grid-2">
         <div class="card" style="padding:13px;">
-          <div class="sec-head" style="margin-bottom:6px;">
+          <div class="sec-head" style="margin-bottom:5px;">
             <strong style="font-size:0.86rem; color:var(--carb);">الماء</strong>
             <span class="muted num" id="waterGoalTxt">3,500 مل</span>
           </div>
-          <div class="num" style="font-size:1.12rem; font-weight:700; margin-bottom:6px;" id="waterValTxt">1,500 مل</div>
+          <div class="num" style="font-size:1.1rem; font-weight:700; margin-bottom:6px;" id="waterValTxt">0 مل</div>
           <div class="track" style="margin-bottom:8px;"><div class="fill" id="waterFill" style="background:var(--carb);"></div></div>
           <div class="grid-2" style="gap:6px;">
-            <button type="button" class="btn btn-xs" data-water="250">زود 250</button>
-            <button type="button" class="btn btn-xs" data-water="500">زود 500</button>
+            <button type="button" class="btn btn-xs" data-water="250">زود 250 مل</button>
+            <button type="button" class="btn btn-xs" data-water="500">زود 500 مل</button>
           </div>
         </div>
 
         <div class="card" style="padding:13px;">
-          <div class="sec-head" style="margin-bottom:6px;">
+          <div class="sec-head" style="margin-bottom:5px;">
             <strong style="font-size:0.86rem;">الصوديوم</strong>
             <span class="muted num">2,300 مجم</span>
           </div>
-          <div class="num" style="font-size:1.12rem; font-weight:700; margin-bottom:6px;" id="naValTxt">0 مجم</div>
+          <div class="num" style="font-size:1.1rem; font-weight:700; margin-bottom:6px;" id="naValTxt">0 مجم</div>
           <div class="track" style="margin-bottom:8px;"><div class="fill" id="naFill" style="background:var(--fat);"></div></div>
-          <div class="muted" id="naStatusTxt" style="font-size:0.74rem;">ضمن الحد المريح</div>
+          <div class="muted" id="naStatusTxt" style="font-size:0.73rem;">ضمن الحد المريح</div>
         </div>
 
         <div class="card" style="padding:13px;">
-          <div class="sec-head" style="margin-bottom:6px;">
+          <div class="sec-head" style="margin-bottom:5px;">
             <strong style="font-size:0.86rem;">الخطوات</strong>
-            <span class="muted num" id="stepsGoalTxt">8,000</span>
+            <span class="muted num">8,000</span>
           </div>
-          <div class="num" style="font-size:1.12rem; font-weight:700; margin-bottom:6px;" id="stepsValTxt">0</div>
+          <div class="num" style="font-size:1.1rem; font-weight:700; margin-bottom:6px;" id="stepsValTxt">0</div>
           <div class="track" style="margin-bottom:8px;"><div class="fill" id="stepsFill" style="background:var(--accent);"></div></div>
           <div class="grid-2" style="gap:6px;">
             <button type="button" class="btn btn-xs" data-steps="500">زود 500</button>
@@ -761,291 +781,199 @@
         </div>
 
         <div class="card" style="padding:13px;">
-          <div class="sec-head" style="margin-bottom:6px;">
+          <div class="sec-head" style="margin-bottom:5px;">
             <strong style="font-size:0.86rem;">وزن الصباح</strong>
             <span class="badge b-muted num" id="weightDiffBadge" style="padding:2px 7px; font-size:0.7rem;">ثابت</span>
           </div>
           <div style="display:flex; align-items:center; gap:6px; margin-bottom:6px;">
-            <input type="number" id="weightInp" inputmode="decimal" step="0.1" value="75.0" style="min-height:38px; text-align:center; padding:4px 8px;" />
+            <input type="number" id="weightInp" inputmode="decimal" step="0.1" value="75.0" style="min-height:38px; text-align:center; padding:4px 6px;" />
             <span class="muted">كجم</span>
           </div>
-          <div class="muted" style="font-size:0.74rem;">المرجع: 75.0 كجم</div>
+          <div class="muted" style="font-size:0.73rem;">المرجع 75 كجم</div>
         </div>
       </div>
 
-      <!-- Today's Logged Items -->
+      <!-- Today's Logged Food -->
       <div class="card">
         <div class="sec-head">
           <h2 class="sec-title">سجل أكل اليوم <span class="muted num" id="logCountTxt">(0)</span></h2>
           <span class="muted num" id="logKcalMini">0 سعرة</span>
         </div>
         <div class="list" id="dailyLogList" style="margin-bottom:12px;"></div>
-        <div class="grid-2">
-          <button type="button" class="btn btn-primary" id="copyDayBtn">نسخ يومي لـ Gemini</button>
-          <button type="button" class="btn btn-alert" id="askNewDayBtn">حفظ وبدء يوم جديد</button>
-        </div>
-        <div class="card-in" id="newDayConfirm" style="display:none; margin-top:10px; align-items:center; justify-content:space-between; gap:8px;">
-          <span style="font-size:0.82rem; font-weight:600;">حفظ اليوم في الأرشيف وتصفير العدادات؟</span>
-          <div style="display:flex; gap:6px;">
-            <button type="button" class="btn btn-xs btn-primary" id="confirmNewDayBtn">نعم</button>
-            <button type="button" class="btn btn-xs" id="cancelNewDayBtn">إلغاء</button>
-          </div>
-        </div>
+        <button type="button" class="btn btn-primary btn-block" id="copyDayBtn">نسخ يومي لـ Gemini</button>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: الأكل ==================== -->
-    <section class="view" id="view-food">
-      <div class="seg" id="foodSeg">
-        <button type="button" class="seg-btn active" data-ftab="items">الأصناف (الجرد)</button>
-        <button type="button" class="seg-btn" data-ftab="meals">صنف الوجبات</button>
-        <button type="button" class="seg-btn" data-ftab="scorer">التقييم والمطاعم</button>
+    <!-- ==================== TAB 2: الأصناف ==================== -->
+    <section class="view" id="view-items">
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="itemSearch" placeholder="ابحث عن صنف..." style="flex:1;" />
+        <button type="button" class="btn btn-primary" id="openAddItemBtn">+ صنف</button>
       </div>
+      <div class="pills" id="itemCatPills"></div>
+      <div class="list" id="itemsList"></div>
+    </section>
 
-      <!-- Sub-tab A: Items -->
-      <div id="ftab-items" class="list">
-        <div style="display:flex; gap:8px;">
-          <input type="text" id="itemSearch" placeholder="ابحث عن صنف..." style="flex:1;" />
-          <button type="button" class="btn btn-primary" id="openAddItemBtn">+ صنف</button>
+    <!-- ==================== TAB 3: الوجبات ==================== -->
+    <section class="view" id="view-meals">
+      <div class="card" style="padding:12px 14px; display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <strong style="font-size:0.96rem;">صنف الوجبات المحفوظة</strong>
+          <div class="muted">محسوبة تلقائياً من أصنافك الفردية</div>
         </div>
-        <div class="pills" id="itemCatPills"></div>
-        <div class="list" id="itemsList"></div>
+        <button type="button" class="btn btn-sm btn-primary" id="openNewMealBtn">+ وجبة جديدة</button>
       </div>
+      <div class="list" id="mealsList"></div>
+    </section>
 
-      <!-- Sub-tab B: Meals -->
-      <div id="ftab-meals" class="list" style="display:none;">
-        <div class="card" style="padding:12px 14px; display:flex; align-items:center; justify-content:space-between;">
-          <div>
-            <strong style="font-size:0.95rem;">وجباتك المحفوظة</strong>
-            <div class="muted">محسوبة تلقائياً من أصنافك الأساسية</div>
-          </div>
-          <button type="button" class="btn btn-sm btn-primary" id="openNewMealBtn">+ وجبة جديدة</button>
+    <!-- ==================== TAB 4: التقييم ==================== -->
+    <section class="view" id="view-scorer">
+      <!-- Score Card -->
+      <div class="card">
+        <div class="sec-head" style="margin-bottom:4px;">
+          <span class="badge b-accent" id="scSrcBadge">معاينة</span>
+          <span class="muted num" id="scQtyTxt"></span>
         </div>
-        <div class="list" id="mealsList"></div>
-      </div>
-
-      <!-- Sub-tab C: Scorer & Restaurant Subtractor -->
-      <div id="ftab-scorer" class="list" style="display:none;">
-        <!-- Macro Scorer Card -->
-        <div class="card">
-          <div class="sec-head">
-            <span class="badge b-accent" id="scSrcBadge">معاينة</span>
-            <span class="muted num" id="scQtyTxt"></span>
-          </div>
-          <div class="hero-top" style="margin-top:6px;">
-            <div class="ring-wrap" style="width:108px; height:108px;">
-              <svg class="ring-svg" viewBox="0 0 116 116" style="width:108px; height:108px;">
-                <circle class="ring-bg" cx="58" cy="58" r="50"></circle>
-                <circle class="ring-fg" id="scRing" cx="58" cy="58" r="50"></circle>
-              </svg>
-              <div class="ring-center">
-                <div class="ring-val num" id="scVal">0</div>
-                <div class="ring-lbl">من 100</div>
-              </div>
-            </div>
-            <div class="hero-info">
-              <div class="hero-status" id="scTitle" style="font-size:1.02rem;">—</div>
-              <span class="badge b-prot" id="scBadge">ممتاز</span>
-              <div class="muted" id="scDensityTxt">0 جم بروتين / 100 سعرة</div>
+        <div class="hero-top">
+          <div class="ring-wrap" style="width:108px; height:108px;">
+            <svg class="ring-svg" viewBox="0 0 116 116" style="width:108px; height:108px;">
+              <circle class="ring-bg" cx="58" cy="58" r="50"></circle>
+              <circle class="ring-fg" id="scRing" cx="58" cy="58" r="50"></circle>
+            </svg>
+            <div class="ring-center">
+              <div class="ring-val num" id="scVal">0</div>
+              <div class="ring-lbl">من 100</div>
             </div>
           </div>
-
-          <div class="bars" style="margin-bottom:12px;">
-            <div><div class="bar-head"><span>كثافة البروتين</span><span class="num" id="scPTxt">0 / 50</span></div><div class="track"><div class="fill" id="scPFill" style="background:var(--prot);"></div></div></div>
-            <div><div class="bar-head"><span>توازن الكارب</span><span class="num" id="scCTxt">0 / 25</span></div><div class="track"><div class="fill" id="scCFill" style="background:var(--carb);"></div></div></div>
-            <div><div class="bar-head"><span>تحكّم الدهون</span><span class="num" id="scFTxt">0 / 25</span></div><div class="track"><div class="fill" id="scFFill" style="background:var(--fat);"></div></div></div>
-          </div>
-
-          <div class="stacked" style="margin-bottom:8px;">
-            <div class="seg-bar" id="segP" style="background:var(--prot);"></div>
-            <div class="seg-bar" id="segC" style="background:var(--carb);"></div>
-            <div class="seg-bar" id="segF" style="background:var(--fat);"></div>
-          </div>
-          <div class="grid-3" style="margin-bottom:12px; font-size:0.78rem; text-align:center;">
-            <div class="card-in" style="padding:6px;"><span style="color:var(--prot);">بروتين</span> <strong class="num" id="legP">0%</strong></div>
-            <div class="card-in" style="padding:6px;"><span style="color:var(--carb);">كارب</span> <strong class="num" id="legC">0%</strong></div>
-            <div class="card-in" style="padding:6px;"><span style="color:var(--fat);">دهون</span> <strong class="num" id="legF">0%</strong></div>
-          </div>
-
-          <!-- Impact Preview -->
-          <table class="tbl" style="margin-bottom:12px;">
-            <thead><tr><th>البند</th><th>بعد الإضافة</th><th>الهدف</th><th>الفرق</th></tr></thead>
-            <tbody id="scImpactBody"></tbody>
-          </table>
-
-          <button type="button" class="btn btn-primary btn-block" id="logScoredBtn">إضافة ليومي</button>
-        </div>
-
-        <!-- Sliders for Manual Testing -->
-        <div class="card">
-          <h3 class="sec-title" style="margin-bottom:10px;">تعديل الأرقام يدوياً</h3>
-          <div class="bars">
-            <div class="card-in"><div class="bar-head"><span>السعرات</span><input type="number" class="set-inp num" id="mKcal" style="width:90px;" /></div><input type="range" id="sKcal" min="0" max="1500" /></div>
-            <div class="card-in"><div class="bar-head"><span style="color:var(--prot);">البروتين (جم)</span><input type="number" class="set-inp num" id="mP" style="width:90px;" step="0.5" /></div><input type="range" id="sP" min="0" max="120" step="0.5" style="accent-color:var(--prot);" /></div>
-            <div class="card-in"><div class="bar-head"><span style="color:var(--carb);">الكارب (جم)</span><input type="number" class="set-inp num" id="mC" style="width:90px;" step="0.5" /></div><input type="range" id="sC" min="0" max="200" step="0.5" style="accent-color:var(--carb);" /></div>
-            <div class="card-in"><div class="bar-head"><span style="color:var(--fat);">الدهون (جم)</span><input type="number" class="set-inp num" id="mF" style="width:90px;" step="0.5" /></div><input type="range" id="sF" min="0" max="80" step="0.5" style="accent-color:var(--fat);" /></div>
+          <div class="hero-info">
+            <div class="hero-status" id="scTitle" style="font-size:1.02rem;">—</div>
+            <span class="badge b-prot" id="scBadge">ممتاز</span>
+            <div class="muted num" id="scDensityTxt">0 جم بروتين / 100 سعرة</div>
           </div>
         </div>
 
-        <!-- Restaurant Subtractor -->
-        <div class="card">
-          <div class="sec-head">
-            <h3 class="sec-title">حاسبة المطاعم (خصم الإضافات)</h3>
-            <button type="button" class="btn btn-xs" id="restResetBtn">تصفير</button>
-          </div>
-          <div class="muted" style="margin-bottom:10px;">أدخل أرقام الوجبة من تطبيق المطعم، ثم اختر الأشياء اللي ما أكلتها لخصمها بدقة.</div>
+        <div class="bars" style="margin-bottom:12px;">
+          <div><div class="bar-head"><span>كثافة البروتين</span><span class="num" id="scPTxt">0 / 50</span></div><div class="track"><div class="fill" id="scPFill" style="background:var(--prot);"></div></div></div>
+          <div><div class="bar-head"><span>توازن الكارب</span><span class="num" id="scCTxt">0 / 25</span></div><div class="track"><div class="fill" id="scCFill" style="background:var(--carb);"></div></div></div>
+          <div><div class="bar-head"><span>تحكّم الدهون</span><span class="num" id="scFTxt">0 / 25</span></div><div class="track"><div class="fill" id="scFFill" style="background:var(--fat);"></div></div></div>
+        </div>
+
+        <div class="stacked" style="margin-bottom:8px;">
+          <div class="seg-bar" id="segP" style="background:var(--prot);"></div>
+          <div class="seg-bar" id="segC" style="background:var(--carb);"></div>
+          <div class="seg-bar" id="segF" style="background:var(--fat);"></div>
+        </div>
+        <div class="grid-3" style="margin-bottom:12px; font-size:0.78rem; text-align:center;">
+          <div class="card-in" style="padding:6px;"><span style="color:var(--prot);">بروتين</span> <strong class="num" id="legP">0%</strong></div>
+          <div class="card-in" style="padding:6px;"><span style="color:var(--carb);">كارب</span> <strong class="num" id="legC">0%</strong></div>
+          <div class="card-in" style="padding:6px;"><span style="color:var(--fat);">دهون</span> <strong class="num" id="legF">0%</strong></div>
+        </div>
+
+        <table class="tbl" style="margin-bottom:12px;">
+          <thead><tr><th>البند</th><th>بعد الإضافة</th><th>الهدف</th><th>الفرق</th></tr></thead>
+          <tbody id="scImpactBody"></tbody>
+        </table>
+
+        <button type="button" class="btn btn-primary btn-block" id="logScoredBtn">إضافة ليومي</button>
+      </div>
+
+      <!-- Current Plate Composer -->
+      <div class="card" id="plateCard" style="display:none;">
+        <div class="sec-head">
+          <h3 class="sec-title">الطبق الحالي <span class="muted num" id="plateCountTxt">(0)</span></h3>
+          <button type="button" class="btn btn-xs btn-alert" id="clearPlateBtn">تفريغ</button>
+        </div>
+        <div class="list" id="plateList" style="margin-bottom:10px;"></div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <button type="button" class="btn btn-sm btn-primary" id="logPlateBtn">إضافة الكل ليومي</button>
+          <button type="button" class="btn btn-sm btn-accent" id="savePlateMealBtn">حفظ كوجبة</button>
+        </div>
+        <input type="text" id="plateMealName" placeholder="اسم الوجبة (عند الحفظ)..." />
+      </div>
+
+      <!-- Manual Sliders -->
+      <div class="card">
+        <h3 class="sec-title" style="margin-bottom:10px;">إدخال سريع بالأشرطة</h3>
+        <div class="bars">
+          <div class="card-in"><div class="bar-head"><span>السعرات</span><input type="number" class="set-inp num" id="mKcal" style="width:88px;" /></div><input type="range" id="sKcal" min="0" max="1500" /></div>
+          <div class="card-in"><div class="bar-head"><span style="color:var(--prot);">البروتين (جم)</span><input type="number" class="set-inp num" id="mP" style="width:88px;" step="0.5" /></div><input type="range" id="sP" min="0" max="120" step="0.5" style="accent-color:var(--prot);" /></div>
+          <div class="card-in"><div class="bar-head"><span style="color:var(--carb);">الكارب (جم)</span><input type="number" class="set-inp num" id="mC" style="width:88px;" step="0.5" /></div><input type="range" id="sC" min="0" max="200" step="0.5" style="accent-color:var(--carb);" /></div>
+          <div class="card-in"><div class="bar-head"><span style="color:var(--fat);">الدهون (جم)</span><input type="number" class="set-inp num" id="mF" style="width:88px;" step="0.5" /></div><input type="range" id="sF" min="0" max="80" step="0.5" style="accent-color:var(--fat);" /></div>
+        </div>
+      </div>
+
+      <!-- Collapsible Restaurant Subtractor -->
+      <div class="card">
+        <button type="button" class="btn btn-block" id="toggleRestBtn" style="justify-content:space-between;">
+          <span>حاسبة المطاعم (خصم الإضافات)</span>
+          <span class="muted">فتح / إغلاق</span>
+        </button>
+        <div id="restBody" style="display:none; margin-top:12px;">
           <div class="grid-2" style="margin-bottom:10px;">
-            <div class="field"><label>اسم الوجبة</label><input type="text" id="rName" placeholder="مثال: برجر دجاج مشوي" /></div>
-            <div class="field"><label>إجمالي السعرات</label><input type="number" id="rKcal" inputmode="decimal" placeholder="680" /></div>
+            <div class="field"><label>اسم الوجبة</label><input type="text" id="rName" placeholder="مثال: برجر دجاج" /></div>
+            <div class="field"><label>السعرات</label><input type="number" id="rKcal" inputmode="decimal" placeholder="680" /></div>
             <div class="field"><label>البروتين (جم)</label><input type="number" id="rP" inputmode="decimal" placeholder="38" /></div>
             <div class="field"><label>الكارب (جم)</label><input type="number" id="rC" inputmode="decimal" placeholder="55" /></div>
             <div class="field"><label>الدهون (جم)</label><input type="number" id="rF" inputmode="decimal" placeholder="28" /></div>
           </div>
-
-          <div class="muted" style="margin-bottom:6px; font-weight:600;">خصم سريع (اضغط لاستبعاد):</div>
+          <div class="muted" style="margin-bottom:6px;">استبعاد سريع:</div>
           <div class="q-row" id="restSkipChips" style="margin-bottom:10px;"></div>
-
-          <div class="card-in" id="restMathBox" style="margin-bottom:10px; font-size:0.82rem; line-height:1.6;">أدخل أرقام المطعم لعرض عملية الطرح والصافي.</div>
+          <div class="card-in" id="restMathBox" style="margin-bottom:10px; font-size:0.82rem;">أدخل أرقام المطعم لحساب الصافي.</div>
           <div class="grid-2">
-            <button type="button" class="btn btn-accent" id="restScoreBtn">تقييم الصافي</button>
-            <button type="button" class="btn btn-primary" id="restLogBtn">إضافة الصافي ليومي</button>
+            <button type="button" class="btn btn-sm btn-accent" id="restScoreBtn">تقييم الصافي</button>
+            <button type="button" class="btn btn-sm btn-primary" id="restLogBtn">إضافة ليومي</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 3: النادي ==================== -->
+    <!-- ==================== TAB 5: النادي ==================== -->
     <section class="view" id="view-gym">
-      <div class="seg" id="gymSeg">
-        <button type="button" class="seg-btn active" data-gtab="today">تمرين اليوم (A–D)</button>
-        <button type="button" class="seg-btn" data-gtab="machines">أجهزتي (23)</button>
-        <button type="button" class="seg-btn" data-gtab="history">سجل النادي</button>
-      </div>
+      <div class="pills" id="gymDayPills"></div>
 
-      <!-- Sub-tab A: Today's Workout -->
-      <div id="gtab-today" class="list">
-        <div class="pills" id="gymDayPills"></div>
-
-        <!-- Session Controls & Cut Mode -->
-        <div class="card" style="padding:12px 14px;">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
-            <div>
-              <strong style="font-size:0.88rem;">وضع تنشيف قاسي (تقليل 25% جلسات)</strong>
-              <div class="muted" style="font-size:0.74rem;">يحوّل تمارين العزل والثانوية من 3 إلى 2 جلسة لحماية الاستشفاء</div>
-            </div>
-            <button type="button" class="stock-btn stock-off" id="cutModeBtn">مغلق</button>
-          </div>
-          <div class="bar-head">
-            <span class="muted">تقدم الجلسة: <strong class="num" id="gymSetsProg" style="color:var(--text);">0 / 0</strong> جلسة</span>
-            <span class="muted">الحجم: <strong class="num" id="gymVolProg" style="color:var(--accent);">0</strong> كجم</span>
-          </div>
-          <div class="track"><div class="fill" id="gymProgFill" style="background:var(--accent);"></div></div>
-        </div>
-
-        <!-- Fatigue Warning Banner -->
-        <div class="card" id="fatigueBanner" style="display:none; border-color:rgba(255, 69, 58, 0.45); background:var(--alert-soft); padding:12px 14px;">
-          <strong style="color:var(--alert); font-size:0.86rem;">تنبيه إجهاد الظهر</strong>
-          <div class="text2" id="fatigueMsg" style="font-size:0.8rem; margin-top:2px;"></div>
-        </div>
-
-        <!-- Exercises List -->
-        <div class="list" id="workoutExList"></div>
-
-        <!-- Finish & Copy -->
-        <div class="grid-2">
-          <button type="button" class="btn btn-primary" id="finishWorkoutBtn">إنهاء وحفظ الجلسة</button>
-          <button type="button" class="btn btn-accent" id="copyWorkoutBtn">نسخ الجلسة لـ Gemini</button>
-        </div>
-      </div>
-
-      <!-- Sub-tab B: All 23 Machines Directory -->
-      <div id="gtab-machines" class="list" style="display:none;">
-        <div style="display:flex; gap:8px;">
-          <input type="text" id="machSearch" placeholder="ابحث عن جهاز أو عضلة..." style="flex:1;" />
-          <button type="button" class="btn btn-primary" id="openAddExBtn">+ تمرين</button>
-        </div>
-        <div class="pills" id="machGroupPills"></div>
-        <div class="list" id="machinesList"></div>
-      </div>
-
-      <!-- Sub-tab C: Gym History -->
-      <div id="gtab-history" class="list" style="display:none;">
-        <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+      <!-- Aggressive Cut Volume Toggle + Progress -->
+      <div class="card" style="padding:12px 14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
           <div>
-            <div class="muted">حصص هذا الأسبوع</div>
-            <div class="num" style="font-size:1.35rem; font-weight:700;" id="gymWeekCount">0 / 4 حصص</div>
+            <strong style="font-size:0.87rem;">وضع التنشيف القاسي (تقليل الجلسات 25%)</strong>
+            <div class="muted" style="font-size:0.73rem;">يخفّض تمارين العزل إلى جلستين لحماية الاستشفاء</div>
           </div>
-          <span class="badge b-accent">Full Body A–D</span>
+          <button type="button" class="stock-btn stock-off" id="cutModeBtn">مغلق</button>
         </div>
-        <div class="list" id="gymHistoryList"></div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 4: التقدم والإعدادات ==================== -->
-    <section class="view" id="view-progress">
-      <!-- Challenge Countdown -->
-      <div class="card" style="border-color: var(--accent-border);">
-        <div class="sec-head" style="margin-bottom:6px;">
-          <h2 class="sec-title">تحدّي الـ 14 يوم</h2>
-          <span class="badge b-accent num" id="progDayBadge">اليوم 8 / 14</span>
+        <div class="bar-head">
+          <span class="muted">المنجز: <strong class="num" id="gymSetsProg" style="color:var(--text);">0 / 0</strong> جلسة</span>
+          <span class="muted">الحجم: <strong class="num" id="gymVolProg" style="color:var(--accent);">0</strong> كجم</span>
         </div>
-        <div class="muted" style="margin-bottom:10px;">17 ديسمبر ← 30 ديسمبر 2026 • العودة للتنشيف الطبيعي (1,800 سعرة) يوم 31 ديسمبر</div>
-        <div class="track"><div class="fill" id="challengeFill" style="background:var(--accent);"></div></div>
+        <div class="track"><div class="fill" id="gymProgFill" style="background:var(--accent);"></div></div>
       </div>
 
-      <!-- Weekly Review Dashboard -->
-      <div class="grid-2" id="weeklyStatsGrid"></div>
+      <!-- Back Fatigue Warning -->
+      <div class="card" id="fatigueBanner" style="display:none; border-color:rgba(239, 68, 68, 0.45); background:var(--alert-soft); padding:12px 14px;">
+        <strong style="color:var(--alert); font-size:0.86rem;">تنبيه إجهاد الظهر</strong>
+        <div class="text2" id="fatigueMsg" style="font-size:0.8rem; margin-top:2px;"></div>
+      </div>
 
-      <!-- Weight Sparkline -->
+      <!-- Exercises -->
+      <div class="list" id="workoutExList"></div>
+
+      <div class="grid-2">
+        <button type="button" class="btn btn-primary" id="finishCopyGymBtn">إنهاء ونسخ الجلسة لـ Gemini</button>
+        <button type="button" class="btn" id="openAddExBtn">+ إضافة تمرين</button>
+      </div>
+
+      <!-- Compact Progress & Archive -->
       <div class="card">
         <div class="sec-head" style="margin-bottom:8px;">
-          <h2 class="sec-title">منحنى الوزن الصباحي</h2>
-          <span class="muted">المرجع 75.0 كجم</span>
+          <h3 class="sec-title">التقدم والأرشيف</h3>
+          <span class="badge b-accent num" id="challengeDayBadge">اليوم 8 / 14</span>
         </div>
-        <div id="weightChartBox"></div>
-      </div>
+        <div class="track" style="margin-bottom:12px;"><div class="fill" id="challengeFill" style="background:var(--accent);"></div></div>
 
-      <!-- Archived Days -->
-      <div class="card">
-        <div class="sec-head">
-          <h2 class="sec-title">أرشيف الأيام</h2>
-          <span class="muted num" id="archCountTxt">(1)</span>
-        </div>
+        <div class="muted" style="margin-bottom:4px;">منحنى الوزن الصباحي (المرجع 75 كجم)</div>
+        <div id="weightSparkBox" style="margin-bottom:12px;"></div>
+
+        <div class="muted" style="margin-bottom:6px; font-weight:600;">الأيام المؤرشفة</div>
         <div class="list" id="archiveList"></div>
-      </div>
-
-      <!-- Goals & Settings -->
-      <div class="card">
-        <div class="sec-head">
-          <h2 class="sec-title">الأهداف والإعدادات</h2>
-          <button type="button" class="btn btn-xs" id="fontToggleBtn">الخط: مريح</button>
-        </div>
-
-        <div class="grid-2" id="goalPresetsGrid" style="margin-bottom:12px;"></div>
-
-        <div class="grid-2" style="margin-bottom:12px;">
-          <div class="field"><label>السعرات</label><input type="number" id="setKcal" inputmode="decimal" /></div>
-          <div class="field"><label>البروتين (جم)</label><input type="number" id="setP" inputmode="decimal" /></div>
-          <div class="field"><label>الكارب (جم)</label><input type="number" id="setC" inputmode="decimal" /></div>
-          <div class="field"><label>الدهون (جم)</label><input type="number" id="setF" inputmode="decimal" /></div>
-          <div class="field"><label>الثبات التقريبي</label><input type="number" id="setMaint" inputmode="decimal" /></div>
-          <div class="field"><label>هدف الخطوات</label><input type="number" id="setSteps" inputmode="decimal" /></div>
-        </div>
-
-        <div class="grid-2" style="margin-bottom:10px;">
-          <button type="button" class="btn btn-sm" id="exportJsonBtn">تصدير نسخة JSON</button>
-          <button type="button" class="btn btn-sm" id="importJsonBtn">استيراد نسخة JSON</button>
-        </div>
-        <input type="file" id="importFileInp" accept=".json,application/json" style="display:none;" />
-
-        <button type="button" class="btn btn-sm btn-alert btn-block" id="askResetAllBtn">إعادة ضبط البيانات الافتراضية</button>
-        <div class="card-in" id="resetAllConfirm" style="display:none; margin-top:8px; align-items:center; justify-content:space-between;">
-          <span style="font-size:0.8rem;">تأكيد مسح التعديلات واستعادة الافتراضي؟</span>
-          <div style="display:flex; gap:6px;">
-            <button type="button" class="btn btn-xs btn-alert" id="confirmResetAllBtn">نعم</button>
-            <button type="button" class="btn btn-xs" id="cancelResetAllBtn">إلغاء</button>
-          </div>
-        </div>
       </div>
     </section>
   </main>
@@ -1060,64 +988,134 @@
       <button type="button" class="btn btn-xs" data-rset="60">60</button>
       <button type="button" class="btn btn-xs" data-rset="90">90</button>
       <button type="button" class="btn btn-xs" data-rset="120">120</button>
-      <button type="button" class="btn btn-xs btn-accent" id="restAdd15Btn">+15</button>
       <button type="button" class="btn btn-xs btn-alert" id="restSkipBtn">تخطي</button>
     </div>
   </div>
 
-  <!-- 4-Tab Bottom Navigation -->
+  <!-- 5-Tab Bottom Navigation -->
   <nav class="bnav" aria-label="التنقل السفلي">
     <div class="bnav-in">
       <button type="button" class="nav-btn active" data-view="view-daily">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>
         <span>يومي</span>
       </button>
-      <button type="button" class="nav-btn" data-view="view-food">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
-        <span>الأكل</span>
+      <button type="button" class="nav-btn" data-view="view-items">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>الأصناف</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="view-meals">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+        <span>الوجبات</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="view-scorer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+        <span>التقييم</span>
       </button>
       <button type="button" class="nav-btn" data-view="view-gym">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6.5 6.5 11 11M21 21l-1-1M3 3l1 1M18 22l4-4M2 6l4-4M3 10l7-7M14 21l7-7"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6.5 6.5 11 11M21 21l-1-1M3 3l1 1M18 22l4-4M2 6l4-4M3 10l7-7M14 21l7-7"/></svg>
         <span>النادي</span>
-      </button>
-      <button type="button" class="nav-btn" data-view="view-progress">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-        <span>التقدم</span>
       </button>
     </div>
   </nav>
 
-  <!-- Modal: Add Food Item -->
+  <!-- ==================== MODAL: START NEW DAY ==================== -->
+  <div class="sheet-bg" id="newDaySheet">
+    <div class="sheet">
+      <div class="handle"></div>
+      <div class="sec-head" style="margin:0;">
+        <h3 class="sec-title">☀️ بداية يوم جديد</h3>
+        <button type="button" class="btn btn-xs" data-close="newDaySheet">إغلاق</button>
+      </div>
+      <ul class="bullet-list">
+        <li>يحفظ يومك الحالي تلقائياً في الأرشيف.</li>
+        <li>يصفّر أكل اليوم والماء والصوديوم والخطوات إلى 0.</li>
+        <li>يحافظ على جرد الثلاجة والوجبات المحفوظة وأوزان النادي بدون أي تغيير.</li>
+      </ul>
+      <div class="field">
+        <label for="ndDateInp">تاريخ اليوم الجديد</label>
+        <input type="text" id="ndDateInp" />
+      </div>
+      <div class="field">
+        <label for="ndWeightInp">وزن الصباح الجديد (كجم — اختياري)</label>
+        <input type="number" id="ndWeightInp" inputmode="decimal" step="0.1" placeholder="مثال: 74.8" />
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="confirmNewDaySaveBtn">حفظ اليوم وابدأ يوم جديد</button>
+      <button type="button" class="btn btn-sm btn-alert btn-block" id="confirmResetTodayOnlyBtn">تصفير اليوم الحالي فقط بدون حفظ</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SETTINGS & ICON ==================== -->
+  <div class="sheet-bg" id="settingsSheet">
+    <div class="sheet">
+      <div class="handle"></div>
+      <div class="sec-head" style="margin:0;">
+        <h3 class="sec-title">الإعدادات والأيقونة</h3>
+        <button type="button" class="btn btn-xs" data-close="settingsSheet">إغلاق</button>
+      </div>
+
+      <!-- Custom App Icon Section -->
+      <div class="card-in">
+        <div class="sec-head" style="margin-bottom:8px;">
+          <strong style="font-size:0.9rem;">أيقونة التطبيق للآيفون</strong>
+          <span class="muted">512×512 PNG</span>
+        </div>
+        <div class="icon-preview-box" style="margin-bottom:10px;">
+          <div class="ios-squircle"><img id="iconPreviewImg" alt="معاينة الأيقونة" /></div>
+          <div style="flex:1; display:flex; flex-direction:column; gap:6px;">
+            <div class="q-row" id="iconLabelBtns">
+              <button type="button" class="q-chip active" data-ilbl="CalRep">CalRep</button>
+              <button type="button" class="q-chip" data-ilbl="Cal">Cal</button>
+              <button type="button" class="q-chip" data-ilbl="ميزان">ميزان</button>
+            </div>
+            <button type="button" class="btn btn-xs btn-primary" id="downloadIconBtn">تحميل أيقونة icon.png</button>
+          </div>
+        </div>
+        <div class="muted" style="font-size:0.74rem;">الأيقونة تتحدث تلقائياً مع لون الثيم المختار، وتقدر تحمّلها وترفعها في GitHub بجانب index.html.</div>
+      </div>
+
+      <!-- 3 Goal Presets ONLY (NO Exam Days) -->
+      <div class="sec-title" style="font-size:0.9rem;">أوضاع الأهداف</div>
+      <div class="list" id="goalPresetsList" style="gap:7px;"></div>
+
+      <div class="grid-2">
+        <div class="field"><label>السعرات</label><input type="number" id="setKcal" inputmode="decimal" /></div>
+        <div class="field"><label>البروتين (جم)</label><input type="number" id="setP" inputmode="decimal" /></div>
+        <div class="field"><label>الكارب (جم)</label><input type="number" id="setC" inputmode="decimal" /></div>
+        <div class="field"><label>الدهون (جم)</label><input type="number" id="setF" inputmode="decimal" /></div>
+      </div>
+
+      <!-- Backup -->
+      <div class="grid-2">
+        <button type="button" class="btn btn-sm" id="exportJsonBtn">تصدير JSON</button>
+        <button type="button" class="btn btn-sm" id="importJsonBtn">استيراد JSON</button>
+      </div>
+      <input type="file" id="importFileInp" accept=".json,application/json" style="display:none;" />
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD ITEM ==================== -->
   <div class="sheet-bg" id="addItemSheet">
     <div class="sheet">
       <div class="handle"></div>
       <div class="sec-head" style="margin:0;"><h3 class="sec-title">إضافة صنف جديد</h3><button type="button" class="btn btn-xs" data-close="addItemSheet">إغلاق</button></div>
-      <div class="seg">
-        <button type="button" class="seg-btn active" data-aitab="form">إدخال يدوي</button>
-        <button type="button" class="seg-btn" data-aitab="json">لصق JSON</button>
+      <div class="field"><label>اسم الصنف</label><input type="text" id="niName" placeholder="مثال: صدر ديك رومي" /></div>
+      <div class="grid-2">
+        <div class="field"><label>التصنيف</label><select id="niCat"><option>نيء ومجمد</option><option>بروتين مطبوخ</option><option>ألبان وأجبان</option><option>خبز ونشويات</option><option>دهون وإضافات</option></select></div>
+        <div class="field"><label>الوحدة</label><input type="text" id="niUnit" value="جم" /></div>
+        <div class="field"><label>المرجع (100 أو 1)</label><input type="number" id="niBase" value="100" inputmode="decimal" /></div>
+        <div class="field"><label>صوديوم (مجم)</label><input type="number" id="niNa" value="0" inputmode="decimal" /></div>
+        <div class="field"><label>سعرات</label><input type="number" id="niKcal" inputmode="decimal" /></div>
+        <div class="field"><label>بروتين (جم)</label><input type="number" id="niP" inputmode="decimal" /></div>
+        <div class="field"><label>كارب (جم)</label><input type="number" id="niC" inputmode="decimal" /></div>
+        <div class="field"><label>دهون (جم)</label><input type="number" id="niF" inputmode="decimal" /></div>
       </div>
-      <div id="aiFormPane" class="list">
-        <div class="field"><label>اسم الصنف</label><input type="text" id="niName" placeholder="مثال: صدر ديك رومي" /></div>
-        <div class="grid-2">
-          <div class="field"><label>التصنيف</label><select id="niCat"><option>نيء ومجمد</option><option>بروتين مطبوخ</option><option>ألبان وأجبان</option><option>خبز ونشويات</option><option>دهون وإضافات</option></select></div>
-          <div class="field"><label>الوحدة</label><input type="text" id="niUnit" value="جم" /></div>
-          <div class="field"><label>المرجع (100 أو 1)</label><input type="number" id="niBase" value="100" inputmode="decimal" /></div>
-          <div class="field"><label>صوديوم (مجم)</label><input type="number" id="niNa" value="0" inputmode="decimal" /></div>
-          <div class="field"><label>سعرات</label><input type="number" id="niKcal" inputmode="decimal" /></div>
-          <div class="field"><label>بروتين (جم)</label><input type="number" id="niP" inputmode="decimal" /></div>
-          <div class="field"><label>كارب (جم)</label><input type="number" id="niC" inputmode="decimal" /></div>
-          <div class="field"><label>دهون (جم)</label><input type="number" id="niF" inputmode="decimal" /></div>
-        </div>
-        <button type="button" class="btn btn-primary btn-block" id="saveNewItemBtn">حفظ الصنف</button>
-      </div>
-      <div id="aiJsonPane" class="list" style="display:none;">
-        <textarea id="niJsonInp" placeholder='{"name":"صنف","cat":"بروتين مطبوخ","unit":"جم","base":100,"kcal":134,"p":20,"c":5,"f":4,"na":100}'></textarea>
-        <button type="button" class="btn btn-primary btn-block" id="saveJsonItemBtn">إضافة من JSON</button>
-      </div>
+      <button type="button" class="btn btn-primary btn-block" id="saveNewItemBtn">حفظ الصنف</button>
+      <div class="field"><label>أو الصق JSON مباشرة</label><textarea id="niJsonInp" placeholder='{"name":"صنف","cat":"بروتين مطبوخ","unit":"جم","base":100,"kcal":134,"p":20,"c":5,"f":4}'></textarea></div>
+      <button type="button" class="btn btn-accent btn-block" id="saveJsonItemBtn">إضافة من JSON</button>
     </div>
   </div>
 
-  <!-- Modal: New Meal -->
+  <!-- ==================== MODAL: NEW MEAL ==================== -->
   <div class="sheet-bg" id="newMealSheet">
     <div class="sheet">
       <div class="handle"></div>
@@ -1129,34 +1127,31 @@
       </div>
       <button type="button" class="btn btn-accent btn-block" id="nmAddBtn">إضافة للوجبة</button>
       <div class="list" id="nmDraftList"></div>
-      <button type="button" class="btn btn-primary btn-block" id="nmSaveBtn">حفظ في صنف الوجبات</button>
+      <button type="button" class="btn btn-primary btn-block" id="nmSaveBtn">حفظ في الوجبات</button>
     </div>
   </div>
 
-  <!-- Modal: Swap Exercise Alternative -->
+  <!-- ==================== MODAL: SWAP EXERCISE ==================== -->
   <div class="sheet-bg" id="swapSheet">
     <div class="sheet">
       <div class="handle"></div>
       <div class="sec-head" style="margin:0;"><h3 class="sec-title" id="swapTitle">بدائل التمرين</h3><button type="button" class="btn btn-xs" data-close="swapSheet">إغلاق</button></div>
-      <div class="muted">اختر بديلاً سريعاً إذا كان الجهاز مشغولاً:</div>
       <div class="list" id="swapList"></div>
     </div>
   </div>
 
-  <!-- Modal: Add Custom Exercise -->
+  <!-- ==================== MODAL: ADD EXERCISE ==================== -->
   <div class="sheet-bg" id="addExSheet">
     <div class="sheet">
       <div class="handle"></div>
       <div class="sec-head" style="margin:0;"><h3 class="sec-title">إضافة تمرين جديد</h3><button type="button" class="btn btn-xs" data-close="addExSheet">إغلاق</button></div>
-      <div class="field"><label>اسم التمرين / الجهاز</label><input type="text" id="neName" placeholder="مثال: Cable Fly" /></div>
+      <div class="field"><label>اسم التمرين</label><input type="text" id="neName" placeholder="مثال: Cable Fly" /></div>
       <div class="grid-2">
         <div class="field"><label>اليوم</label><select id="neDay"><option value="A">يوم A</option><option value="B">يوم B</option><option value="C">يوم C</option><option value="D">يوم D</option></select></div>
-        <div class="field"><label>العضلة</label><select id="neGrp"><option>أرجل</option><option>صدر</option><option>ظهر</option><option>أكتاف</option><option>ذراع</option><option>بطن</option></select></div>
-        <div class="field"><label>الوزن المرجعي (كجم)</label><input type="number" id="neWt" value="30" inputmode="decimal" /></div>
-        <div class="field"><label>نطاق التكرارات</label><input type="text" id="neRange" value="10–12" /></div>
+        <div class="field"><label>الوزن (كجم)</label><input type="number" id="neWt" value="30" inputmode="decimal" /></div>
       </div>
-      <div class="field"><label>تشبيه أو ملاحظة تكنيك</label><input type="text" id="neCue" placeholder="اختياري" /></div>
-      <button type="button" class="btn btn-primary btn-block" id="saveNewExBtn">إضافة التمرين</button>
+      <div class="field"><label>تشبيه أو تكنيك</label><input type="text" id="neCue" placeholder="اختياري" /></div>
+      <button type="button" class="btn btn-primary btn-block" id="saveNewExBtn">حفظ التمرين</button>
     </div>
   </div>
 
@@ -1168,164 +1163,147 @@
 
   <script>
     (function () {
-      const PFX = "salehCoach_v5_";
-      const K_ITEMS = PFX + "items";
-      const K_STOCK = PFX + "stock";
-      const K_MEALS = PFX + "meals";
-      const K_LOG = PFX + "log";
-      const K_GOALS = PFX + "goals";
-      const K_META = PFX + "meta";
-      const K_ARCH = PFX + "archive";
-      const K_EX = PFX + "exercises";
-      const K_WLOG = PFX + "workoutLogs";
-      const K_UI = PFX + "ui";
+      const STORAGE_KEY = "calrep_app_v6";
 
       const ACCENTS = [
-        { id: "ultra", name: "ألترا" },
-        { id: "volt", name: "فولت" },
-        { id: "titanium", name: "تيتانيوم" },
-        { id: "emerald", name: "زمردي" }
+        { id: "emerald", name: "زمردي", c1: "#10B981", c2: "#34D399" },
+        { id: "volt", name: "فولت", c1: "#D4FF00", c2: "#E6FF66" },
+        { id: "titanium", name: "تيتانيوم", c1: "#38BDF8", c2: "#7DD3FC" },
+        { id: "amber", name: "عنبري", c1: "#F59E0B", c2: "#FBBF24" }
       ];
 
       const GOAL_PRESETS = [
-        { id: "challenge", name: "هدف التحدي الحالي", kcal: 1450, p: 126, c: 146, f: 40 },
-        { id: "cut", name: "التنشيف الطبيعي (31 ديسمبر)", kcal: 1800, p: 135, c: 200, f: 51 },
-        { id: "exams", name: "أيام الاختبارات", kcal: 2000, p: 135, c: 250, f: 51 },
-        { id: "maint", name: "الثبات التقريبي", kcal: 2500, p: 135, c: 330, f: 70 }
+        { id: "challenge", name: "تحدي 14 يوم (الحالي)", kcal: 1450, p: 126, c: 146, f: 40 },
+        { id: "cut", name: "التنشيف الطبيعي", kcal: 1800, p: 135, c: 200, f: 51 },
+        { id: "maint", name: "الثبات التقريبي", kcal: 2500, p: 135, c: 310, f: 80 }
       ];
 
-      const FOOD_CATS = ["الكل", "نيء ومجمد", "بروتين مطبوخ", "ألبان وأجبان", "خبز ونشويات", "دهون وإضافات", "الموجود فقط"];
+      const CATEGORIES = ["الكل", "نيء ومجمد", "بروتين مطبوخ", "ألبان وأجبان", "خبز ونشويات", "دهون وإضافات"];
 
       const BASE_ITEMS = [
         // نيء ومجمد
-        { id: "potato_frozen", cat: "نيء ومجمد", name: "بطاطس مقلية مجمدة (ملصق)", unit: "جم", base: 100, def: 200, chips: [100, 150, 200], kcal: 127, p: 2, c: 18, f: 4.5, na: 40, label: true, fry: true, inStock: true },
-        { id: "potato_raw", cat: "نيء ومجمد", name: "بطاطس نيئة", unit: "جم", base: 100, def: 200, chips: [100, 200, 250], kcal: 77, p: 2, c: 17.5, f: 0.1, na: 6, conv: { lbl: "مطبوخ تقريباً", mult: 0.80 }, fry: true, inStock: true },
-        { id: "chicken_marinated", cat: "نيء ومجمد", name: "دجاج متبل نيء (ملصق)", unit: "جم", base: 100, def: 200, chips: [100, 150, 200], kcal: 134, p: 20, c: 5, f: 4, na: 1424, label: true, fry: true, inStock: true },
-        { id: "chicken_raw", cat: "نيء ومجمد", name: "صدر دجاج نيء صافي", unit: "جم", base: 100, def: 150, chips: [100, 150, 200, 250], kcal: 110, p: 23, c: 0, f: 1.5, na: 70, conv: { lbl: "مطبوخ تقريباً", mult: 0.74 }, fry: true, inStock: true },
-        // بروتين مطبوخ ومعلب
-        { id: "chicken_cooked", cat: "بروتين مطبوخ", name: "صدر دجاج مشوي مطبوخ", unit: "جم", base: 100, def: 100, chips: [100, 130, 150, 200], kcal: 165, p: 31, c: 0, f: 3.6, na: 74, conv: { lbl: "نيء تقريباً", mult: 1.35 }, inStock: true },
-        { id: "tuna_water", cat: "بروتين مطبوخ", name: "تونة بالماء والملح مصفاة", unit: "جم", base: 100, def: 100, chips: [80, 100, 140], kcal: 110, p: 25, c: 0, f: 1, na: 320, inStock: false },
-        { id: "egg_whole", cat: "بروتين مطبوخ", name: "بيض كامل مسلوق", unit: "حبة", base: 1, def: 2, chips: [1, 2, 3], kcal: 72, p: 6.3, c: 0.4, f: 4.8, na: 70, inStock: true },
-        { id: "egg_white", cat: "بروتين مطبوخ", name: "بياض بيض مسلوق", unit: "حبة", base: 1, def: 1, chips: [1, 2, 3, 4], kcal: 17, p: 3.6, c: 0.2, f: 0.1, na: 55, inStock: true },
+        { id: "potato_frozen", cat: "نيء ومجمد", name: "بطاطس مجمدة (من الملصق)", unit: "جم", base: 100, def: 200, chips: [100, 150, 200], kcal: 127, p: 2, c: 18, f: 4.5, na: 40, inStock: true },
+        { id: "chicken_marinated", cat: "نيء ومجمد", name: "دجاج متبل (من الملصق - نيء)", unit: "جم", base: 100, def: 200, chips: [100, 125, 150, 200], kcal: 134, p: 20, c: 5, f: 4, na: 1424, inStock: true },
+        { id: "potato_raw", cat: "نيء ومجمد", name: "بطاطس عادية (نيئة - قلاية)", unit: "جم", base: 100, def: 200, chips: [100, 150, 200, 250], kcal: 78, p: 2, c: 17.2, f: 0.1, na: 6, conv: { lbl: "مطبوخ تقريباً", mult: 0.8 }, fry: true, inStock: true },
+        { id: "chicken_raw", cat: "نيء ومجمد", name: "صدر دجاج صافي (نيء)", unit: "جم", base: 100, def: 200, chips: [100, 150, 200, 250], kcal: 106, p: 23, c: 0, f: 1.5, na: 65, conv: { lbl: "مطبوخ تقريباً", mult: 0.74 }, fry: true, inStock: true },
+        { id: "oats_dry", cat: "نيء ومجمد", name: "شوفان (جاف)", unit: "جم", base: 100, def: 40, chips: [20, 30, 40, 50], kcal: 380, p: 13.3, c: 67, f: 6.8, na: 2, inStock: true },
+        { id: "rice_raw", cat: "نيء ومجمد", name: "رز أبيض (نيء)", unit: "جم", base: 100, def: 75, chips: [50, 75, 100], kcal: 360, p: 7, c: 79, f: 0.7, na: 5, inStock: true },
+        { id: "pasta_raw", cat: "نيء ومجمد", name: "مكرونة (جافة)", unit: "جم", base: 100, def: 75, chips: [50, 75, 100], kcal: 355, p: 12.5, c: 71, f: 1.5, na: 5, inStock: true },
+        // بروتين مطبوخ
+        { id: "chicken_cooked", cat: "بروتين مطبوخ", name: "صدر دجاج مشوي (مطبوخ)", unit: "جم", base: 100, def: 100, chips: [100, 120, 150, 200], kcal: 165, p: 31, c: 0, f: 3.6, na: 74, inStock: true },
+        { id: "tuna_water", cat: "بروتين مطبوخ", name: "تونة بالماء والملح (مصفاة)", unit: "جم", base: 100, def: 100, chips: [80, 100, 140], kcal: 110, p: 25, c: 0, f: 1, na: 320, inStock: true },
+        { id: "egg_whole", cat: "بروتين مطبوخ", name: "بيض كامل (حبة كبيرة)", unit: "حبة", base: 1, def: 2, chips: [1, 2, 3], kcal: 72, p: 6.3, c: 0.4, f: 4.8, na: 70, inStock: true },
+        { id: "egg_white", cat: "بروتين مطبوخ", name: "بياض بيض (حبة كبيرة)", unit: "حبة", base: 1, def: 1, chips: [1, 2, 3, 4], kcal: 17, p: 3.6, c: 0.2, f: 0.1, na: 55, inStock: true },
         // ألبان وأجبان
-        { id: "greek0", cat: "ألبان وأجبان", name: "زبادي ندى يوناني 0% دسم", unit: "علبة", base: 1, def: 1, chips: [0.5, 1, 2], kcal: 101, p: 16, c: 7, f: 0.2, na: 60, inStock: true },
-        { id: "labneh_nada", cat: "ألبان وأجبان", name: "لبنة ندى يونانية (ملصق)", unit: "جم", base: 100, def: 50, chips: [25, 50, 100], kcal: 182, p: 8, c: 5, f: 14, na: 50, label: true, inStock: true },
-        { id: "pride_ff", cat: "ألبان وأجبان", name: "جبن برايد 0% دسم", unit: "شريحة", base: 1, def: 1, chips: [1, 2], kcal: 25, p: 4, c: 1.5, f: 0.3, na: 210, inStock: true },
-        { id: "almarai_prot", cat: "ألبان وأجبان", name: "حليب بروتين المراعي 40 جم", unit: "مل", base: 100, def: 100, chips: [100, 170, 200, 400], kcal: 58, p: 10, c: 4, f: 0.2, na: 50, inStock: false },
+        { id: "greek0", cat: "ألبان وأجبان", name: "زبادي ندى يوناني 0% دسم", unit: "جم", base: 100, def: 160, chips: [100, 160, 220], kcal: 63.1, p: 10, c: 4.38, f: 0.13, na: 35, inStock: true },
+        { id: "labneh_nada", cat: "ألبان وأجبان", name: "لبنة ندى يونانية (من الملصق)", unit: "جم", base: 100, def: 50, chips: [15, 30, 50], kcal: 192, p: 4, c: 4, f: 17.8, na: 50, inStock: true },
+        { id: "pride_ff", cat: "ألبان وأجبان", name: "جبن برايد خالي الدسم", unit: "شريحة", base: 1, def: 1, chips: [1, 2], kcal: 25, p: 4, c: 1.5, f: 0.3, na: 210, inStock: true },
+        { id: "almarai_prot", cat: "ألبان وأجبان", name: "حليب بروتين المراعي سادة (40 جم)", unit: "مل", base: 100, def: 170, chips: [100, 170, 200, 400], kcal: 58, p: 10, c: 4, f: 0.2, na: 50, inStock: false },
         { id: "toasted_milk", cat: "ألبان وأجبان", name: "حليب بودرة كامل محموس", unit: "جم", base: 100, def: 20, chips: [10, 15, 20], kcal: 500, p: 26, c: 38, f: 27, na: 370, inStock: true },
+        { id: "puck_light", cat: "ألبان وأجبان", name: "جبن كريمي بوك لايت", unit: "جم", base: 100, def: 15, chips: [10, 15, 20], kcal: 187, p: 10, c: 6.7, f: 13.3, na: 400, inStock: true },
         // خبز ونشويات
         { id: "protein_bread", cat: "خبز ونشويات", name: "خبز بروتين أفران الحطب", unit: "شريحة", base: 1, def: 1, chips: [1, 2], kcal: 147, p: 14, c: 15, f: 3.7, na: 220, inStock: true },
-        { id: "lusine_toast", cat: "خبز ونشويات", name: "توست بر لوزين", unit: "شريحة", base: 1, def: 2, chips: [1, 2, 3], kcal: 73, p: 2.8, c: 13.5, f: 0.9, na: 130, inStock: true },
-        { id: "oats_dry", cat: "خبز ونشويات", name: "شوفان جاف", unit: "جم", base: 100, def: 40, chips: [30, 40, 50], kcal: 380, p: 13.3, c: 67, f: 6.8, na: 2, inStock: true },
-        { id: "rice_cooked", cat: "خبز ونشويات", name: "رز أبيض مطبوخ", unit: "جم", base: 100, def: 150, chips: [100, 150, 200], kcal: 130, p: 2.7, c: 28.2, f: 0.3, na: 1, inStock: true },
-        { id: "pasta_cooked", cat: "خبز ونشويات", name: "مكرونة مسلوقة سادة", unit: "جم", base: 100, def: 100, chips: [100, 150], kcal: 150, p: 5.5, c: 30, f: 1, na: 1, inStock: true },
+        { id: "lusine_toast", cat: "خبز ونشويات", name: "توست بر لوزين", unit: "شريحة", base: 1, def: 2, chips: [1, 2], kcal: 73, p: 2.8, c: 13.5, f: 0.9, na: 130, inStock: true },
+        { id: "rice_cooked", cat: "خبز ونشويات", name: "رز أبيض (مطبوخ)", unit: "جم", base: 100, def: 150, chips: [100, 150, 200], kcal: 130, p: 2.7, c: 28, f: 0.3, na: 1, inStock: true },
+        { id: "pasta_cooked", cat: "خبز ونشويات", name: "مكرونة (مسلوقة)", unit: "جم", base: 100, def: 100, chips: [100, 150, 200], kcal: 150, p: 5.5, c: 30, f: 1, na: 1, inStock: true },
+        { id: "banana", cat: "خبز ونشويات", name: "موز (مقشر)", unit: "جم", base: 100, def: 100, chips: [80, 100, 120], kcal: 89, p: 1.1, c: 22.8, f: 0.3, na: 1, inStock: true },
         // دهون وإضافات
-        { id: "peanut_butter", cat: "دهون وإضافات", name: "زبدة فول سوداني خشنة (ملصق)", unit: "جم", base: 100, def: 15, chips: [10, 15, 20], kcal: 634, p: 25, c: 21, f: 50, na: 300, label: true, inStock: true },
-        { id: "banana", cat: "دهون وإضافات", name: "موز مقشر", unit: "جم", base: 100, def: 100, chips: [80, 100, 120], kcal: 89, p: 1.1, c: 22.8, f: 0.3, na: 1, inStock: true },
-        { id: "honey", cat: "دهون وإضافات", name: "عسل طبيعي", unit: "جم", base: 100, def: 5, chips: [5, 10, 15], kcal: 304, p: 0.3, c: 82.4, f: 0, na: 4, inStock: true },
-        { id: "olive_oil", cat: "دهون وإضافات", name: "زيت زيتون / طبخ", unit: "جم", base: 100, def: 5, chips: [5, 10], kcal: 900, p: 0, c: 0, f: 100, na: 0, inStock: true }
+        { id: "peanut_butter", cat: "دهون وإضافات", name: "زبدة فول سوداني خشنة (ملصق)", unit: "جم", base: 100, def: 20, chips: [10, 15, 20], kcal: 634, p: 25, c: 21, f: 50, na: 300, inStock: true },
+        { id: "olive_oil", cat: "دهون وإضافات", name: "زيت زيتون / طبخ", unit: "جم", base: 100, def: 5, chips: [5, 10], kcal: 884, p: 0, c: 0, f: 100, na: 0, inStock: true },
+        { id: "honey", cat: "دهون وإضافات", name: "عسل سادة", unit: "جم", base: 100, def: 5, chips: [5, 10, 15], kcal: 304, p: 0.3, c: 82.4, f: 0, na: 4, inStock: true },
+        { id: "mayo", cat: "دهون وإضافات", name: "مايونيز", unit: "جم", base: 100, def: 10, chips: [5, 10, 15], kcal: 700, p: 1, c: 5, f: 75, na: 600, inStock: true }
       ];
 
       const BASE_MEALS = [
         { id: "m1", name: "فطور بيض بخبز البروتين", items: [{ id: "egg_whole", qty: 2 }, { id: "egg_white", qty: 1 }, { id: "protein_bread", qty: 1 }, { id: "pride_ff", qty: 1 }] },
         { id: "m2", name: "فطور بيض بتوست بر لوزين", items: [{ id: "egg_whole", qty: 2 }, { id: "egg_white", qty: 1 }, { id: "lusine_toast", qty: 2 }, { id: "pride_ff", qty: 1 }] },
         { id: "m3", name: "غداء دجاج ورز", items: [{ id: "chicken_cooked", qty: 100 }, { id: "rice_cooked", qty: 150 }] },
-        { id: "m4", name: "غداء دجاج متبل وبطاطس مجمدة", items: [{ id: "chicken_marinated", qty: 200 }, { id: "potato_frozen", qty: 200 }] },
-        { id: "m5", name: "دجاج مشوي وبطاطس نيئة قلاية", items: [{ id: "chicken_cooked", qty: 150 }, { id: "potato_raw", qty: 200 }] },
-        { id: "m6", name: "ساندويتش تونة وتوست", items: [{ id: "tuna_water", qty: 100 }, { id: "lusine_toast", qty: 2 }, { id: "pride_ff", qty: 1 }] },
-        { id: "m7", name: "شوفان وزبدة فول سوداني", items: [{ id: "oats_dry", qty: 40 }, { id: "toasted_milk", qty: 20 }, { id: "peanut_butter", qty: 20 }] },
-        { id: "m8", name: "سناك زبادي وموز وعسل", items: [{ id: "greek0", qty: 1 }, { id: "banana", qty: 100 }, { id: "honey", qty: 5 }] },
-        { id: "m9", name: "غداء مكرونة ودجاج ولبنة", items: [{ id: "pasta_cooked", qty: 100 }, { id: "chicken_cooked", qty: 155 }, { id: "labneh_nada", qty: 50 }] }
+        { id: "m4", name: "غداء دجاج ورز أكبر", items: [{ id: "chicken_cooked", qty: 150 }, { id: "rice_cooked", qty: 150 }] },
+        { id: "m5", name: "دجاج متبل وبطاطس مجمدة", items: [{ id: "chicken_marinated", qty: 200 }, { id: "potato_frozen", qty: 200 }, { id: "pride_ff", qty: 1 }] },
+        { id: "m6", name: "تونة وتوست بر", items: [{ id: "tuna_water", qty: 100 }, { id: "lusine_toast", qty: 2 }, { id: "pride_ff", qty: 1 }] },
+        { id: "m7", name: "مكرونة ودجاج ولبنة", items: [{ id: "pasta_cooked", qty: 100 }, { id: "chicken_cooked", qty: 155 }, { id: "labneh_nada", qty: 50 }] },
+        { id: "m8", name: "زبادي يوناني بموز وعسل", items: [{ id: "greek0", qty: 160 }, { id: "banana", qty: 100 }, { id: "honey", qty: 5 }] },
+        { id: "m9", name: "شوفان وحليب محموس وفول سوداني", items: [{ id: "oats_dry", qty: 40 }, { id: "toasted_milk", qty: 20 }, { id: "peanut_butter", qty: 20 }] }
       ];
 
       const BASE_EXERCISES = [
-        // Day A
-        { id: "e1", day: "A", grp: "أرجل", name: "Leg Press", pr: 100, minR: 8, maxR: 12, sets: 3, primary: true, target: "أمامية الفخذ + المؤخرة", alts: ["Pendulum Squat", "Belt Squat", "Horizontal Leg Press"], cue: "ثبّت أسفل ظهرك على المسند وانزل بتحكم كامل بدون ما ترفع الحوض." },
-        { id: "e2", day: "A", grp: "صدر", name: "Incline Chest Press", pr: 50, minR: 8, maxR: 12, sets: 3, primary: true, target: "الصدر العلوي + ترايسبس", alts: ["Plate-Loaded Incline Press", "Incline Smith Press", "Incline Dumbbell Press"], cue: "نزّل الكتف للخلف وللأسفل وادفع بثبات بدون قفل الكوع بقوة." },
-        { id: "e3", day: "A", grp: "ظهر", name: "Seated Row", pr: 50, minR: 10, maxR: 12, sets: 3, primary: true, backPull: true, target: "وسط الظهر واللاتس", alts: ["Chest-Supported Row Machine", "Single-Arm Cable Row", "Iso-Lateral Low Row"], cue: "للوسط اعصر ليمونة بين لوحي كتفك؛ للاتس دخل أكواعك لجيوبك الخلفية." },
-        { id: "e4", day: "A", grp: "أرجل", name: "Seated Leg Curl", pr: 31, minR: 10, maxR: 12, sets: 3, primary: false, target: "خلفية الفخذ (إطالة)", alts: ["Lying Leg Curl", "Standing Single-Leg Curl"], cue: "ثبّت الوسادة بقوة على فخذك واسحب للخلف بتثبيت ثانية في الانقباض." },
-        { id: "e5", day: "A", grp: "أكتاف", name: "Lateral Raise", pr: 10, minR: 12, maxR: 15, sets: 3, primary: false, target: "الكتف الجانبي", alts: ["Cable Lateral Raise", "Machine Lateral Raise"], cue: "تخيّل تصب موية بأباريق وتطوّل يدك للجدار مو ترفعها لفوق عشان ما يشتغل الترابيس." },
-        { id: "e6", day: "A", grp: "ذراع", name: "Preacher Curl", pr: 31, minR: 10, maxR: 12, sets: 3, primary: false, target: "البايسبس", alts: ["Cable Preacher Curl", "Machine Biceps Curl"], cue: "انزل بتحكم بطيء (2–3 ثوانٍ) بدون مرجحة بالكتف." },
-        { id: "e7", day: "A", grp: "ذراع", name: "Triceps Pushdown", pr: 21, minR: 10, maxR: 12, sets: 3, primary: false, target: "الترايسبس", alts: ["Rope Pushdown", "V-Bar Pushdown", "Straight-Bar Pushdown"], cue: "ثبّت كوعك بجانب ضلوعك وافرد الساعد للأسفل بالكامل." },
+        // Day A (6)
+        { id: "e1", day: "A", name: "Leg Press", pr: 100, range: "8–12", sets: 3, primary: true, alts: ["Pendulum Squat", "Belt Squat"], cue: "ثبّت أسفل ظهرك على المسند وانزل بتحكم بدون رفع الحوض." },
+        { id: "e2", day: "A", name: "Incline Chest Press", pr: 50, range: "8–12", sets: 3, primary: true, alts: ["Incline Smith Press", "Incline Dumbbell Press"], cue: "نزّل الكتف للخلف وللأسفل وادفع بثبات." },
+        { id: "e3", day: "A", name: "Seated Row (مرجع 45–60)", pr: 50, range: "10–12", sets: 3, primary: true, backPull: true, alts: ["Chest-Supported Row Machine", "Iso-Lateral Low Row"], cue: "اعصر ليمونة بين لوحي كتفك لوسط الظهر، أو دخل أكواعك لجيوبك للاتس." },
+        { id: "e4", day: "A", name: "Shoulder Press", pr: 30, range: "8–12", sets: 3, primary: true, alts: ["Smith Overhead Press", "Dumbbell Seated Press"], cue: "لا تقوّس أسفل ظهرك وادفع للأعلى بتحكم." },
+        { id: "e5", day: "A", name: "Preacher Curl", pr: 31, range: "10–12", sets: 3, primary: false, alts: ["Cable Preacher Curl", "Machine Biceps Curl"], cue: "انزل ببطء (2–3 ثوانٍ) بدون مرجحة بالكتف." },
+        { id: "e6", day: "A", name: "Triceps Pushdown", pr: 21, range: "10–12", sets: 3, primary: false, alts: ["Rope Pushdown", "V-Bar Pushdown"], cue: "ثبّت كوعك بجانب ضلوعك وافرد الساعد للأسفل بالكامل." },
 
-        // Day B
-        { id: "e8", day: "B", grp: "أرجل", name: "Hack Squat", pr: 70, minR: 8, maxR: 10, sets: 3, primary: true, target: "أمامية الفخذ + المؤخرة", alts: ["Smith Machine Squat", "V-Squat Machine"], cue: "انزل بمدى عميق مريح للركبة وادفع من كامل القدم." },
-        { id: "e9", day: "B", grp: "صدر", name: "Chest Press", pr: 45, minR: 8, maxR: 12, sets: 3, primary: true, target: "وسط الصدر", alts: ["Converging Chest Press", "Smith Flat Press", "Dumbbell Flat Press"], cue: "اضبط المقعد بحيث تكون المقابض على خط منتصف الصدر." },
-        { id: "e10", day: "B", grp: "ظهر", name: "Lat Pulldown", pr: 45, minR: 10, maxR: 12, sets: 3, primary: true, backPull: true, target: "اللاتس (عرض الظهر)", alts: ["Straight-Arm Cable Pulldown", "Single-Arm High Cable Pulldown", "Assisted Pull-Up", "Iso-Lateral High Row"], cue: "نزّل كتفك بعيد عن أذنك ودخل أكواعك بجيوبك الخلفية." },
-        { id: "e11", day: "B", grp: "أكتاف", name: "Shoulder Press", pr: 30, minR: 8, maxR: 12, sets: 3, primary: true, target: "الكتف الأمامي والجانبي", alts: ["Smith Overhead Press", "Dumbbell Seated Press"], cue: "لا تقوّس أسفل ظهرك؛ ادفع للأعلى بتحكم ثابت." },
-        { id: "e12", day: "B", grp: "أرجل", name: "Standing Calf Raise", pr: 40, minR: 12, maxR: 15, sets: 3, primary: false, target: "السمانة", alts: ["Leg Press Calf Press", "Smith Machine Calf Raise"], cue: "وقفة ثانية في الأسفل للتمدد وثانية في الأعلى للانقباض." },
-        { id: "e13", day: "B", grp: "ذراع", name: "Cable Curl", pr: 20, minR: 10, maxR: 12, sets: 3, primary: false, target: "البايسبس (شد مستمر)", alts: ["Bayesian Cable Curl", "EZ-Bar Curl"], cue: "حافظ على ثبات الكوع وتجنب سحب الجذع للخلف." },
-        { id: "e14", day: "B", grp: "بطن", name: "Cable Crunch", pr: 45, minR: 12, maxR: 15, sets: 3, primary: false, target: "البطن الأمامية", alts: ["Ab Crunch Machine", "Decline Weighted Crunch"], cue: "اثنِ العمود الفقري للأمام (تكوّر البطن) ولا تسحب بيديك أو الورك." },
+        // Day B (6)
+        { id: "e7", day: "B", name: "Hack Squat", pr: 70, range: "8–10", sets: 3, primary: true, alts: ["Smith Machine Squat", "V-Squat"], cue: "انزل بمدى عميق مريح للركبة وادفع من كامل القدم." },
+        { id: "e8", day: "B", name: "Chest Press", pr: 40, range: "8–12", sets: 3, primary: true, alts: ["Converging Chest Press", "Dumbbell Flat Press"], cue: "اضبط المقعد بحيث تكون المقابض على خط منتصف الصدر." },
+        { id: "e9", day: "B", name: "Lat Pulldown", pr: 45, range: "10–12", sets: 3, primary: true, backPull: true, alts: ["Iso-Lateral High Row (الجهاز الأبيض)", "Straight-Arm Cable Pulldown", "Single-Arm Pulldown"], cue: "نزّل كتفك بعيد عن أذنك ودخل أكواعك لجيوبك الخلفية." },
+        { id: "e10", day: "B", name: "Lateral Raise", pr: 10, range: "12–15", sets: 3, primary: false, alts: ["Cable Lateral Raise", "Machine Lateral Raise"], cue: "راقب شد الترابيس: تخيّل تصب موية بأباريق وتطوّل يدك للجدار مو لفوق." },
+        { id: "e11", day: "B", name: "Seated Leg Curl", pr: 31, range: "10–12", sets: 3, primary: false, alts: ["Lying Leg Curl", "Standing Single-Leg Curl"], cue: "ثبّت الوسادة بقوة على فخذك واسحب للخلف بتثبيت ثانية." },
+        { id: "e12", day: "B", name: "Cable Crunch", pr: 45, range: "12–15", sets: 3, primary: false, alts: ["Ab Crunch Machine", "Decline Weighted Crunch"], cue: "تكوّر البطن للأمام بدون ما تسحب بيديك أو الورك." },
 
-        // Day C
-        { id: "e15", day: "C", grp: "أرجل", name: "Leg Extension", pr: 58, minR: 10, maxR: 15, sets: 3, primary: false, target: "عزل أمامية الفخذ", alts: ["Single-Leg Extension", "Sissy Squat"], cue: "ثبّت انقباض ثانية في الأعلى وانزل ببطء." },
-        { id: "e16", day: "C", grp: "أرجل", name: "Lying Leg Curl", pr: 30, minR: 10, maxR: 12, sets: 3, primary: false, target: "خلفية الفخذ", alts: ["Seated Leg Curl", "Cable Hamstring Curl"], cue: "اضغط حوضك على الوسادة ولا ترفع مؤخرتك أثناء السحب." },
-        { id: "e17", day: "C", grp: "صدر", name: "High-to-Low Cable Fly", pr: 15, minR: 10, maxR: 12, sets: 3, primary: false, target: "الصدر السفلي", alts: ["Decline Chest Press Machine", "Assisted Chest Dips"], cue: "حافظ على ثنية خفيفة ثابتة بالكوع واسحب لأسفل خط الصدر بتثبيت ثانية." },
-        { id: "e18", day: "C", grp: "ظهر", name: "Iso-Lateral Low Row", pr: 45, minR: 10, maxR: 12, sets: 3, primary: true, backPull: true, target: "اللاتس السفلية والوسطى", alts: ["Single-Arm Low Cable Row", "Dumbbell Row باتجاه الورك"], cue: "كوعك قريب من ضلوعك واسحب باتجاه خصرك." },
-        { id: "e19", day: "C", grp: "ظهر", name: "T-Bar Row", pr: 35, minR: 8, maxR: 12, sets: 3, primary: true, backPull: true, target: "وسط وأعلى الظهر (سُمك)", alts: ["Chest-Supported Machine Row", "Seal Row"], cue: "افتح كوعك 45–60 درجة واعصر ليمونة بين لوحي كتفك." },
-        { id: "e20", day: "C", grp: "أكتاف", name: "Rear Delt", pr: 25, minR: 12, maxR: 15, sets: 3, primary: false, target: "الكتف الخلفي", alts: ["Reverse Pec Deck", "Cable Face Pull", "Reverse Fly"], cue: "اسحب بظهر الكوع للخلف والخارج بدون شد الترابيس العلوي." },
-        { id: "e21", day: "C", grp: "ذراع", name: "Triceps Extension", pr: 22, minR: 10, maxR: 12, sets: 3, primary: false, target: "الترايسبس (الرأس الطويل)", alts: ["Overhead Cable Extension", "Skull Crusher"], cue: "ثبّت الكوعين ومدّ الذراعين بسلاسة لتشغيل الرأس الطويل." },
-        { id: "e22", day: "C", grp: "ذراع", name: "Cable Reverse Curl", pr: 15, minR: 12, maxR: 15, sets: 3, primary: false, target: "الساعد الخارجي والبايسبس", alts: ["EZ-Bar Reverse Curl", "Hammer Curl"], cue: "قبضة علوية محكمة ورفع بتحكم بدون ثني الرسغ للخلف." },
+        // Day C (6)
+        { id: "e13", day: "C", name: "Leg Extension", pr: 58, range: "10–15", sets: 3, primary: false, alts: ["Single-Leg Extension", "Sissy Squat"], cue: "ثبّت انقباض ثانية في الأعلى وانزل ببطء." },
+        { id: "e14", day: "C", name: "High-to-Low Cable Fly (صدر سفلي)", pr: 15, range: "10–12", sets: 3, primary: false, alts: ["Decline Chest Press Machine", "Assisted Chest Dips"], cue: "ثنية خفيفة ثابتة بالكوع واسحب لأسفل خط الصدر بتثبيت ثانية." },
+        { id: "e15", day: "C", name: "Iso-Lateral Low Row", pr: 45, range: "10–12", sets: 3, primary: true, backPull: true, alts: ["Seated Row", "Single-Arm Low Cable Row"], cue: "بديل أسبوعي لـ Seated Row: كوعك قريب من ضلوعك واسحب لخصرك." },
+        { id: "e16", day: "C", name: "Rear Delt", pr: 25, range: "12–15", sets: 3, primary: false, alts: ["Reverse Pec Deck", "Cable Face Pull"], cue: "اسحب بظهر الكوع للخلف والخارج بدون شد الترابيس." },
+        { id: "e17", day: "C", name: "Cable Curl", pr: 20, range: "10–12", sets: 3, primary: false, alts: ["Bayesian Cable Curl", "EZ-Bar Curl"], cue: "ثبّت كوعك وتجنب سحب الجذع للخلف." },
+        { id: "e18", day: "C", name: "Triceps Extension", pr: 22, range: "10–12", sets: 3, primary: false, alts: ["Overhead Cable Extension", "Skull Crusher"], cue: "ثبّت الكوعين ومدّ الذراعين بسلاسة للرأس الطويل." },
 
-        // Day D
-        { id: "e23", day: "D", grp: "أرجل", name: "Leg Press (D)", pr: 100, minR: 8, maxR: 12, sets: 3, primary: true, target: "أمامية الفخذ + المؤخرة", alts: ["Pendulum Squat", "Belt Squat"], cue: "نفس مرجعك 100 كجم بتحكم كامل." },
-        { id: "e24", day: "D", grp: "صدر", name: "Incline Chest Press (D)", pr: 50, minR: 8, maxR: 12, sets: 3, primary: true, target: "الصدر العلوي", alts: ["Incline Smith Press", "Incline Dumbbell Press"], cue: "تحكم بالنزول ودفع متوازن." },
-        { id: "e25", day: "D", grp: "ظهر", name: "Iso-Lateral High Row (الجهاز الأبيض)", pr: 45, minR: 10, maxR: 12, sets: 3, primary: true, backPull: true, target: "اللاتس + وسط الظهر (بمسند صدر)", alts: ["Chest-Supported Row Machine", "Lat Pulldown"], cue: "ثبّت صدرك بالمسند؛ كوعك قريب للاتس ومفتوح 45–60 درجة لوسط الظهر." },
-        { id: "e26", day: "D", grp: "أرجل", name: "Seated Leg Curl (D)", pr: 31, minR: 10, maxR: 12, sets: 3, primary: false, target: "خلفية الفخذ", alts: ["Lying Leg Curl"], cue: "انقباض نظيف ونزول بطيء." },
-        { id: "e27", day: "D", grp: "أكتاف", name: "Lateral Raise (D)", pr: 10, minR: 12, maxR: 15, sets: 3, primary: false, target: "الكتف الجانبي", alts: ["Cable Lateral Raise", "Machine Lateral Raise"], cue: "صب موية بأباريق وطوّل يدك للجدار لتجنب شد الترابيس." },
-        { id: "e28", day: "D", grp: "ذراع", name: "Preacher Curl (D)", pr: 31, minR: 10, maxR: 12, sets: 3, primary: false, target: "البايسبس", alts: ["Cable Preacher Curl"], cue: "إطالة كاملة بالأسفل وتحكم بالصعود." },
-        { id: "e29", day: "D", grp: "ذراع", name: "Triceps Pushdown (D)", pr: 21, minR: 10, maxR: 12, sets: 3, primary: false, target: "الترايسبس", alts: ["Rope Pushdown"], cue: "ثبّت الكوعين جنب جسمك." },
-        { id: "e30", day: "D", grp: "بطن", name: "Cable Crunch (D)", pr: 45, minR: 12, maxR: 15, sets: 3, primary: false, target: "البطن الأمامية", alts: ["Ab Crunch Machine"], cue: "تكوّر البطن للأسفل بدون سحب بالذراعين." }
+        // Day D (6 — total 24 slots covering all 23 unique exercises + Lateral Raise repeat)
+        { id: "e19", day: "D", name: "Lying Leg Curl", pr: 30, range: "10–12", sets: 3, primary: false, alts: ["Seated Leg Curl", "Cable Hamstring Curl"], cue: "اضغط حوضك على الوسادة ولا ترفع مؤخرتك أثناء السحب." },
+        { id: "e20", day: "D", name: "Standing Calf Raise", pr: 40, range: "12–15", sets: 3, primary: false, alts: ["Leg Press Calf Press", "Smith Calf Raise"], cue: "وقفة ثانية بالأسفل للتمدد وثانية بالأعلى للانقباض." },
+        { id: "e21", day: "D", name: "T-Bar Row", pr: 35, range: "8–12", sets: 3, primary: true, backPull: true, alts: ["Chest-Supported Machine Row", "Seal Row"], cue: "افتح كوعك 45–60 درجة واعصر ليمونة بين لوحي كتفك." },
+        { id: "e22", day: "D", name: "Iso-Lateral High Row (الجهاز الأبيض)", pr: 45, range: "10–12", sets: 3, primary: true, backPull: true, alts: ["Lat Pulldown", "Chest-Supported Row Machine"], cue: "ثبّت صدرك بالمسند: كوعك للجيب للاتس أو مفتوح لعصر الليمونة لوسط الظهر." },
+        { id: "e23", day: "D", name: "Lateral Raise", pr: 10, range: "12–15", sets: 3, primary: false, alts: ["Cable Lateral Raise", "Machine Lateral Raise"], cue: "تخيّل تصب موية بأباريق وتطوّل يدك للجدار لتجنب شد الترابيس." },
+        { id: "e24", day: "D", name: "Cable Reverse Curl", pr: 15, range: "12–15", sets: 3, primary: false, alts: ["EZ-Bar Reverse Curl", "Hammer Curl"], cue: "قبضة علوية محكمة ورفع بتحكم بدون ثني الرسغ." }
       ];
 
       const REST_SKIPS = [
         { id: "bun", name: "خبز برجر", kcal: 185, p: 6, c: 34, f: 2.5 },
-        { id: "fries", name: "بطاطس مقلية وسط", kcal: 320, p: 4, c: 42, f: 15 },
-        { id: "mayo", name: "صوص مايونيز", kcal: 140, p: 0, c: 1, f: 15 },
-        { id: "cheese", name: "شريحة جبن مطعم", kcal: 80, p: 4, c: 1, f: 6.5 },
-        { id: "drink", name: "مشروب غازي عادي", kcal: 140, p: 0, c: 36, f: 0 }
+        { id: "fries", name: "بطاطس مقلية", kcal: 320, p: 4, c: 42, f: 15 },
+        { id: "mayo", name: "مايونيز / صوص", kcal: 140, p: 0, c: 1, f: 15 },
+        { id: "cheese", name: "شريحة جبن", kcal: 80, p: 4, c: 1, f: 6.5 }
       ];
 
-      const SEED_ARCHIVE = [
-        {
-          date: "الأربعاء 23 ديسمبر 2026",
-          kcal: 1024, p: 80.5, c: 92.9, f: 35.8, steps: 7500, weight: 75.0,
-          items: [
-            { itemId: "oats_dry", qty: 40 },
-            { itemId: "toasted_milk", qty: 20 },
-            { itemId: "peanut_butter", qty: 20 },
-            { itemId: "almarai_prot", qty: 170 },
-            { itemId: "potato_frozen", qty: 200 },
-            { itemId: "chicken_marinated", qty: 200 },
-            { itemId: "pride_ff", qty: 1 }
-          ]
+      const DEFAULT_STATE = {
+        date: "الخميس 24 ديسمبر 2026",
+        dayNum: 8,
+        goals: { modeId: "challenge", kcal: 1450, p: 126, c: 146, f: 40, maint: 2500 },
+        water: 0,
+        steps: 0,
+        weight: 75.0,
+        dailyLog: [],
+        archive: [
+          {
+            date: "الأربعاء 23 ديسمبر 2026",
+            kcal: 1024, p: 80.5, c: 92.9, f: 35.8, na: 2928, steps: 7500, weight: 75.0
+          }
+        ],
+        customItems: [],
+        stockMap: {},
+        meals: BASE_MEALS,
+        exercises: BASE_EXERCISES,
+        workoutLogs: [],
+        ui: { accent: "emerald", iconLabel: "CalRep", cutMode: false }
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+          const parsed = JSON.parse(raw);
+          return { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
+        } catch (e) {
+          return JSON.parse(JSON.stringify(DEFAULT_STATE));
         }
-      ];
+      }
 
-      function rd(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } }
-      function wr(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-
-      let customItems = rd(K_ITEMS, []);
-      let stockMap = rd(K_STOCK, {});
-      let meals = rd(K_MEALS, null) || BASE_MEALS.map((m) => ({ ...m, items: m.items.map((x) => ({ ...x })) }));
-      let dailyLog = rd(K_LOG, []);
-      let goals = rd(K_GOALS, { modeId: "challenge", kcal: 1450, p: 126, c: 146, f: 40, maint: 2500, steps: 8000 });
-      let meta = rd(K_META, { dayNum: 8, date: "الخميس 24 ديسمبر 2026", water: 1500, steps: 0, weight: 75.0, workoutToday: false });
-      let archive = rd(K_ARCH, null) || SEED_ARCHIVE;
-      let exercises = rd(K_EX, null) || BASE_EXERCISES.map((e) => ({ ...e }));
-      let workoutLogs = rd(K_WLOG, []);
-      let ui = rd(K_UI, { accent: "ultra", font: "normal", cutMode: false });
-
-      let activeFoodCat = "الكل";
-      let foodSearch = "";
-      let itemQty = {};
-      let activeGymDay = "A";
-      let machSearch = "";
-      let machGroup = "الكل";
-      let sessionState = {}; // { exId: [{ w, r, done }] }
-      let activeSkips = new Set();
-      let draftMeal = [];
-      let evalObj = { src: "وجبة", qty: "3 أصناف", title: "سناك زبادي وموز وعسل", kcal: 205, p: 17.1, c: 33.9, f: 0.5, na: 61, items: [{ id: "greek0", qty: 1 }, { id: "banana", qty: 100 }, { id: "honey", qty: 5 }] };
+      let state = loadState();
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
 
       const $ = (id) => document.getElementById(id);
       const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -1335,6 +1313,73 @@
         return Number.isInteger(v) ? v.toLocaleString("en-US") : v.toLocaleString("en-US", { maximumFractionDigits: 1 });
       };
 
+      /* ========== 1. CUSTOM iPHONE PWA ICON GENERATOR ========== */
+      let lastIconDataUrl = "";
+      function generateAppIcon() {
+        try {
+          const acc = ACCENTS.find((a) => a.id === state.ui.accent) || ACCENTS[0];
+          const lbl = state.ui.iconLabel || "CalRep";
+          const canvas = document.createElement("canvas");
+          canvas.width = 512;
+          canvas.height = 512;
+          const ctx = canvas.getContext("2d");
+
+          // Full-bleed deep OLED obsidian radial gradient
+          const bgGrad = ctx.createRadialGradient(256, 230, 40, 256, 256, 360);
+          bgGrad.addColorStop(0, "#18181D");
+          bgGrad.addColorStop(1, "#040406");
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, 512, 512);
+
+          // Subtle background track ring
+          ctx.beginPath();
+          ctx.arc(256, 256, 178, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(255,255,255,0.07)";
+          ctx.lineWidth = 28;
+          ctx.stroke();
+
+          // Sleek thick glowing progress arc (~285 deg, rounded caps)
+          const arcGrad = ctx.createLinearGradient(80, 80, 432, 432);
+          arcGrad.addColorStop(0, acc.c1);
+          arcGrad.addColorStop(1, acc.c2);
+          ctx.save();
+          ctx.shadowColor = acc.c1;
+          ctx.shadowBlur = 24;
+          ctx.beginPath();
+          ctx.arc(256, 256, 178, -Math.PI * 0.65, Math.PI * 0.93);
+          ctx.strokeStyle = arcGrad;
+          ctx.lineWidth = 28;
+          ctx.lineCap = "round";
+          ctx.stroke();
+          ctx.restore();
+
+          // Crisp bold white typography
+          ctx.fillStyle = "#FFFFFF";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          const fontSize = lbl.length <= 3 ? 112 : (lbl.length <= 5 ? 92 : 76);
+          ctx.font = `700 ${fontSize}px "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.fillText(lbl, 256, 244);
+
+          // Subtle glowing accent bar beneath
+          ctx.save();
+          ctx.shadowColor = acc.c1;
+          ctx.shadowBlur = 14;
+          ctx.fillStyle = acc.c1;
+          const bw = 92, bh = 10, bx = 256 - bw / 2, by = 312;
+          ctx.beginPath();
+          ctx.roundRect ? ctx.roundRect(bx, by, bw, bh, 5) : ctx.rect(bx, by, bw, bh);
+          ctx.fill();
+          ctx.restore();
+
+          lastIconDataUrl = canvas.toDataURL("image/png");
+          $("appleTouchIcon").href = lastIconDataUrl;
+          $("favIcon").href = lastIconDataUrl;
+          if ($("iconPreviewImg")) $("iconPreviewImg").src = lastIconDataUrl;
+        } catch (e) {}
+      }
+
+      /* ========== HELPERS ========== */
       let toastT = null, undoCb = null;
       function toast(msg, onUndo) {
         $("toastTxt").textContent = msg;
@@ -1342,7 +1387,7 @@
         $("toastUndoBtn").style.display = onUndo ? "inline-flex" : "none";
         $("toast").classList.add("show");
         clearTimeout(toastT);
-        toastT = setTimeout(() => $("toast").classList.remove("show"), onUndo ? 4000 : 2200);
+        toastT = setTimeout(() => $("toast").classList.remove("show"), onUndo ? 4200 : 2200);
       }
       $("toastUndoBtn").addEventListener("click", () => { if (undoCb) undoCb(); undoCb = null; $("toast").classList.remove("show"); });
 
@@ -1356,9 +1401,13 @@
         } catch (e) { toast("تعذّر النسخ"); }
       }
 
-      function allItems() { return [...customItems, ...BASE_ITEMS]; }
+      function allItems() { return [...state.customItems, ...BASE_ITEMS]; }
       function getItem(id) { return allItems().find((x) => x.id === id) || null; }
-      function inStock(it) { return it ? (stockMap[it.id] !== undefined ? stockMap[it.id] : !!it.inStock) : false; }
+      function inStock(it) { return it ? (state.stockMap[it.id] !== undefined ? state.stockMap[it.id] : !!it.inStock) : false; }
+
+      let activeCat = "الكل", searchQ = "", itemQty = {}, plate = [], activeGymDay = "A", sessionState = {}, activeSkips = new Set(), draftMeal = [];
+      let evalObj = { src: "وجبة", qty: "3 أصناف", title: "زبادي يوناني بموز وعسل", kcal: 205, p: 17.1, c: 33.9, f: 0.5, na: 61, items: [{ id: "greek0", qty: 160 }, { id: "banana", qty: 100 }, { id: "honey", qty: 5 }] };
+
       function getQty(it) { if (itemQty[it.id] === undefined) itemQty[it.id] = it.def; return itemQty[it.id]; }
       function calcItem(it, qty) {
         const m = (Number(qty) || 0) / Math.max(0.001, Number(it.base) || 1);
@@ -1377,19 +1426,26 @@
           if (!it) return;
           const t = calcItem(it, e.qty);
           kcal += t.kcal; p += t.p; c += t.c; f += t.f; na += t.na;
-          parts.push({ name: it.name.split(" ").slice(0, 2).join(" "), kcal: t.kcal });
+          parts.push({ name: it.name.split(" ")[0], kcal: t.kcal });
         });
         return { kcal, p, c, f, na, parts };
       }
 
-      function applyUI() {
-        document.documentElement.setAttribute("data-accent", ui.accent);
-        document.documentElement.setAttribute("data-font", ui.font);
-        const acc = ACCENTS.find((a) => a.id === ui.accent) || ACCENTS[0];
-        $("accentNameTxt").textContent = acc.name;
-        $("fontToggleBtn").textContent = `الخط: ${ui.font === "large" ? "كبير" : "مريح"}`;
-        $("cutModeBtn").textContent = ui.cutMode ? "مفعّل" : "مغلق";
-        $("cutModeBtn").className = `stock-btn ${ui.cutMode ? "stock-on" : "stock-off"}`;
+      function suggestNextArabicDate(cur) {
+        const days = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+        const m = cur.match(/^(\S+)\s+(\d+)\s+(.+)$/);
+        if (!m) return "الجمعة 25 ديسمبر 2026";
+        const idx = days.indexOf(m[1]);
+        const nextDay = idx >= 0 ? days[(idx + 1) % 7] : "اليوم التالي";
+        const nextNum = (Number(m[2]) % 31) + 1;
+        return `${nextDay} ${nextNum} ${m[3]}`;
+      }
+
+      function applyAccent() {
+        document.documentElement.setAttribute("data-accent", state.ui.accent || "emerald");
+        $("cutModeBtn").textContent = state.ui.cutMode ? "مفعّل" : "مغلق";
+        $("cutModeBtn").className = `stock-btn ${state.ui.cutMode ? "stock-on" : "stock-off"}`;
+        generateAppIcon();
       }
 
       function switchView(id) {
@@ -1401,198 +1457,155 @@
 
       /* ========== TAB 1: DAILY ========== */
       function renderDaily() {
-        const tot = calcList(dailyLog);
-        const badgeTxt = `اليوم ${meta.dayNum} من 14 • ${meta.date.replace(" 2026", "")}`;
-        $("topSubTxt").textContent = badgeTxt;
-        $("challengeBadge").textContent = badgeTxt;
-        $("dailyGoalMini").textContent = `هدف ${fInt(goals.kcal)}`;
+        const tot = calcList(state.dailyLog);
+        const g = state.goals;
+        $("topDateTxt").textContent = state.date;
+        const preset = GOAL_PRESETS.find((x) => x.id === g.modeId);
+        $("goalModeBadge").textContent = preset ? preset.name : "هدف مخصص";
+        $("dailyTargetMini").textContent = `${fInt(g.kcal)} سعرة`;
         $("heroKcal").textContent = fInt(tot.kcal);
-        $("heroGoalLbl").textContent = `من ${fInt(goals.kcal)}`;
+        $("heroGoalLbl").textContent = `من ${fInt(g.kcal)}`;
 
-        const pct = clamp(tot.kcal / Math.max(1, goals.kcal), 0, 1);
+        const pct = clamp(tot.kcal / Math.max(1, g.kcal), 0, 1);
         $("heroRing").style.strokeDashoffset = 314.16 * (1 - pct);
-        $("heroRing").style.stroke = tot.kcal > goals.kcal ? "var(--alert)" : "var(--accent)";
+        $("heroRing").style.stroke = tot.kcal > g.kcal ? "var(--alert)" : "var(--accent)";
 
-        const kDiff = goals.kcal - tot.kcal;
+        const kDiff = g.kcal - tot.kcal;
         $("heroRemTxt").textContent = kDiff >= 0 ? `متبقي ${fInt(kDiff)} سعرة` : `زيادة ${fInt(Math.abs(kDiff))} سعرة`;
         $("heroRemTxt").style.color = kDiff >= 0 ? "var(--text)" : "var(--alert)";
 
-        const def = goals.maint - tot.kcal;
-        $("heroDeficitBadge").textContent = def >= 0 ? `عجز ~${fInt(def)} عن الثبات` : `فائض ~${fInt(Math.abs(def))} فوق الثبات`;
-        $("heroDeficitBadge").className = `badge ${def >= 0 ? "b-prot" : "b-alert"}`;
-        const wkLoss = Math.max(0, (def * 7) / 7700);
-        $("heroLossRate").textContent = def > 0 ? `معدل النزول التقديري ~${fDec(wkLoss)} كجم/أسبوع` : "تجاوزت سعرات الثبات اليوم";
-
-        $("maintRefNum").textContent = fInt(goals.maint);
-        const mPct = clamp((tot.kcal / Math.max(1, goals.maint)) * 100, 0, 100);
-        $("maintPctTxt").textContent = `${Math.round(mPct)}%`;
-        $("maintBarFill").style.width = `${mPct}%`;
+        const mDiff = (g.maint || 2500) - tot.kcal;
+        $("heroMaintBadge").textContent = mDiff >= 0 ? `عجز ${fInt(mDiff)} سعرة عن الثبات` : `زيادة ${fInt(Math.abs(mDiff))} سعرة فوق الثبات`;
+        $("heroMaintBadge").className = `badge ${mDiff >= 0 ? "b-prot" : "b-alert"}`;
+        $("maintRefSpan").textContent = fInt(g.maint || 2500);
 
         [
-          { k: "P", v: tot.p, g: goals.p },
-          { k: "C", v: tot.c, g: goals.c },
-          { k: "F", v: tot.f, g: goals.f }
+          { k: "P", v: tot.p, t: g.p },
+          { k: "C", v: tot.c, t: g.c },
+          { k: "F", v: tot.f, t: g.f }
         ].forEach((m) => {
-          $(`b${m.k}Txt`).textContent = `${fDec(m.v)} / ${fDec(m.g)} جم`;
-          $(`b${m.k}Fill`).style.width = `${clamp((m.v / Math.max(1, m.g)) * 100, 0, 100)}%`;
-          const d = m.g - m.v;
+          $(`b${m.k}Txt`).textContent = `${fDec(m.v)} / ${fDec(m.t)} جم`;
+          $(`b${m.k}Fill`).style.width = `${clamp((m.v / Math.max(1, m.t)) * 100, 0, 100)}%`;
+          const d = m.t - m.v;
           $(`b${m.k}Diff`).textContent = d >= 0 ? `متبقي ${fDec(d)} جم` : `زيادة ${fDec(Math.abs(d))} جم`;
           $(`b${m.k}Diff`).style.color = d >= 0 ? "var(--muted)" : "var(--alert)";
         });
 
-        const remP = Math.max(0, goals.p - tot.p);
-        $("protSplitHint").textContent = remP > 10
-          ? `تلميح: متبقي ${fDec(remP)} جم بروتين — تتوزع بسهولة على وجبتين (~${fDec(remP / 2)} جم لكل وجبة).`
-          : "ممتاز! غطيت احتياجك اليومي من البروتين.";
-
         // Water & Sodium
         const highNa = tot.na > 2300;
-        const wGoal = (highNa || meta.workoutToday) ? 4000 : 3500;
+        const wGoal = highNa ? 4000 : 3500;
         $("waterGoalTxt").textContent = `${fInt(wGoal)} مل`;
-        $("waterValTxt").textContent = `${fInt(meta.water)} مل`;
-        $("waterFill").style.width = `${clamp((meta.water / wGoal) * 100, 0, 100)}%`;
+        $("waterValTxt").textContent = `${fInt(state.water)} مل`;
+        $("waterFill").style.width = `${clamp((state.water / wGoal) * 100, 0, 100)}%`;
 
         $("naValTxt").textContent = `${fInt(tot.na)} مجم`;
         $("naFill").style.width = `${clamp((tot.na / 2300) * 100, 0, 100)}%`;
         $("naFill").style.background = highNa ? "var(--alert)" : "var(--fat)";
-        $("naStatusTxt").textContent = highNa ? "مرتفع — تم رفع هدف الماء إلى 4 لتر" : "ضمن الحد المريح";
+        $("naStatusTxt").textContent = highNa ? "مرتفع — اشرب ماء إضافي" : "ضمن الحد المريح";
         $("naStatusTxt").style.color = highNa ? "var(--alert)" : "var(--muted)";
 
         // Steps & Weight
-        $("stepsGoalTxt").textContent = fInt(goals.steps);
-        $("stepsValTxt").textContent = fInt(meta.steps);
-        $("stepsFill").style.width = `${clamp((meta.steps / Math.max(1, goals.steps)) * 100, 0, 100)}%`;
-        $("weightInp").value = meta.weight;
-        const wDiff = meta.weight - 75.0;
+        $("stepsValTxt").textContent = fInt(state.steps);
+        $("stepsFill").style.width = `${clamp((state.steps / 8000) * 100, 0, 100)}%`;
+        $("weightInp").value = state.weight;
+        const wDiff = state.weight - 75.0;
         $("weightDiffBadge").textContent = Math.abs(wDiff) < 0.05 ? "ثابت" : (wDiff < 0 ? `نزول ${fDec(Math.abs(wDiff))}` : `زيادة ${fDec(wDiff)}`);
         $("weightDiffBadge").className = `badge num ${wDiff <= 0 ? "b-prot" : "b-alert"}`;
 
-        // Dynamic Macro Closer
         renderCloser(tot);
 
-        // Logged items
-        $("logCountTxt").textContent = `(${dailyLog.length})`;
+        // Logged list
+        $("logCountTxt").textContent = `(${state.dailyLog.length})`;
         $("logKcalMini").textContent = `${fInt(tot.kcal)} سعرة`;
         const listEl = $("dailyLogList");
-        if (!dailyLog.length) {
-          listEl.innerHTML = `<div class="empty">سجل اليوم فارغ. أضف أول وجبة من تبويب «الأكل» أو من المقترحات فوق.</div>`;
+        if (!state.dailyLog.length) {
+          listEl.innerHTML = `<div class="empty">سجل اليوم فاضي — ابدأ بإضافة وجبتك الأولى من «الأصناف» أو «الوجبات».</div>`;
           return;
         }
         listEl.innerHTML = "";
-        dailyLog.forEach((row, idx) => {
+        state.dailyLog.forEach((row, idx) => {
           const isCust = !!row.custom;
           const it = isCust ? null : getItem(row.itemId);
           if (!isCust && !it) return;
           const t = isCust ? row : calcItem(it, row.qty);
           const name = isCust ? row.name : it.name;
-          const step = (!isCust && (it.unit === "جم" || it.unit === "مل")) ? 10 : 1;
-
           const el = document.createElement("div");
           el.className = "row-card";
           el.innerHTML = `
             <div style="flex:1; min-width:0;">
               <div style="font-weight:600; font-size:0.9rem;">${name}</div>
-              <div class="muted num">${isCust ? "وجبة مطعم صافية" : `${fDec(row.qty)} ${it.unit}`} • ${fDec(t.p)} P • ${fDec(t.c)} C • ${fDec(t.f)} F</div>
+              <div class="muted num">${isCust ? "وجبة مطعم" : `${fDec(row.qty)} ${it.unit}`} • ${fDec(t.p)} جم بروتين • ${fDec(t.c)} جم كارب • ${fDec(t.f)} جم دهون</div>
             </div>
-            ${!isCust ? `
-              <div style="display:flex; align-items:center; gap:4px;">
-                <button type="button" class="btn btn-xs" data-adj="-1" style="min-width:30px; padding:0;">−</button>
-                <strong class="num" style="min-width:44px; text-align:center; font-size:0.86rem;">${fInt(t.kcal)}</strong>
-                <button type="button" class="btn btn-xs" data-adj="1" style="min-width:30px; padding:0;">+</button>
-              </div>
-            ` : `<strong class="num" style="font-size:0.9rem;">${fInt(t.kcal)}</strong>`}
+            <strong class="num" style="font-size:0.9rem;">${fInt(t.kcal)}</strong>
             <button type="button" class="icon-del" aria-label="حذف">×</button>
           `;
-          if (!isCust) {
-            el.querySelector('[data-adj="-1"]').addEventListener("click", () => {
-              row.qty = Math.max(step, Math.round((row.qty - step) * 10) / 10);
-              wr(K_LOG, dailyLog); renderDaily();
-            });
-            el.querySelector('[data-adj="1"]').addEventListener("click", () => {
-              row.qty = Math.round((row.qty + step) * 10) / 10;
-              wr(K_LOG, dailyLog); renderDaily();
-            });
-          }
           el.querySelector(".icon-del").addEventListener("click", () => {
-            const removed = { ...row };
-            dailyLog.splice(idx, 1);
-            wr(K_LOG, dailyLog); renderAll();
-            toast(`تم حذف ${name}`, () => { dailyLog.splice(idx, 0, removed); wr(K_LOG, dailyLog); renderAll(); });
+            const rem = { ...row };
+            state.dailyLog.splice(idx, 1);
+            saveState(); renderAll();
+            toast(`تم حذف ${name}`, () => { state.dailyLog.splice(idx, 0, rem); saveState(); renderAll(); });
           });
           listEl.appendChild(el);
         });
       }
 
       function renderCloser(tot) {
-        const remK = Math.max(0, goals.kcal - tot.kcal);
-        const remP = Math.max(0, goals.p - tot.p);
+        const remK = Math.max(0, state.goals.kcal - tot.kcal);
+        const remP = Math.max(0, state.goals.p - tot.p);
         const box = $("closerList");
         if (remK < 90) {
-          box.innerHTML = `<div class="card-in muted" style="text-align:center;">يومك مقفّل تقريباً! متبقي ${fInt(remK)} سعرة فقط.</div>`;
+          box.innerHTML = `<div class="card-in muted" style="text-align:center;">يومك مقفّل تقريباً — متبقي ${fInt(remK)} سعرة فقط.</div>`;
           return;
         }
         const has = (id) => inStock(getItem(id));
         const opts = [];
-
-        // Option 1: Chicken (cooked or raw) + Potato/Rice
-        const chkId = has("chicken_cooked") ? "chicken_cooked" : (has("chicken_raw") ? "chicken_raw" : (has("chicken_marinated") ? "chicken_marinated" : null));
-        const carbId = has("potato_raw") ? "potato_raw" : (has("rice_cooked") ? "rice_cooked" : (has("oats_dry") ? "oats_dry" : null));
-        if (chkId && carbId) {
-          const chk = getItem(chkId), carb = getItem(carbId);
-          const chkG = clamp(Math.round(((remP * 0.85) / (chk.p / chk.base)) / 10) * 10, 80, 250);
-          const leftK = Math.max(0, remK - calcItem(chk, chkG).kcal);
-          const carbG = clamp(Math.round((leftK / (carb.kcal / carb.base)) / 10) * 10, 50, 300);
-          const items = [{ id: chkId, qty: chkG }, { id: carbId, qty: carbG }];
-          opts.push({ title: `${chkG} جم ${chk.name.split(" ")[0]} + ${carbG} جم ${carb.name.split(" ")[0]}`, items });
+        if (has("chicken_cooked") && has("rice_cooked")) {
+          const cg = clamp(Math.round(((remP * 0.65) / 0.31) / 10) * 10, 100, 200);
+          const rg = clamp(Math.round((Math.max(0, remK - cg * 1.65) / 1.3) / 10) * 10, 100, 250);
+          opts.push({ title: `صدر دجاج ${cg} جم مع رز ${rg} جم`, items: [{ id: "chicken_cooked", qty: cg }, { id: "rice_cooked", qty: rg }] });
         }
-
-        // Option 2: Greek Yogurt + Eggs or Protein Bread
-        if (has("greek0") && has("protein_bread") && has("egg_whole")) {
-          const items = [{ id: "greek0", qty: 1 }, { id: "protein_bread", qty: 1 }, { id: "egg_whole", qty: remK > 380 ? 2 : 1 }];
-          opts.push({ title: "علبة زبادي يوناني + خبز بروتين + بيض", items });
+        if (has("greek0") && has("banana") && has("honey")) {
+          opts.push({ title: "زبادي يوناني بموز وعسل", items: [{ id: "greek0", qty: 160 }, { id: "banana", qty: 100 }, { id: "honey", qty: 5 }] });
         }
-
-        // Option 3: Yogurt + Banana + Honey (light closer)
-        if (has("greek0") && has("banana")) {
-          const items = [{ id: "greek0", qty: 1 }, { id: "banana", qty: 100 }];
-          if (has("honey")) items.push({ id: "honey", qty: 5 });
-          opts.push({ title: "سناك زبادي يوناني وموز وعسل", items });
+        if (has("egg_whole") && has("egg_white") && has("protein_bread") && has("pride_ff")) {
+          opts.push({ title: "فطور بيض بخبز البروتين", items: [{ id: "egg_whole", qty: 2 }, { id: "egg_white", qty: 1 }, { id: "protein_bread", qty: 1 }, { id: "pride_ff", qty: 1 }] });
         }
 
         if (!opts.length) {
-          box.innerHTML = `<div class="empty">فعّل الأصناف المتوفرة في «الأصناف (الجرد)» لتظهر لك مقترحات التقفيل.</div>`;
+          box.innerHTML = `<div class="empty">فعّل الأصناف المتوفرة في تبويب «الأصناف» لتظهر لك المقترحات.</div>`;
           return;
         }
         box.innerHTML = "";
         opts.slice(0, 3).forEach((op) => {
           const t = calcList(op.items);
+          const split = t.parts.map((x) => `~${fInt(x.kcal)} سعرة ${x.name}`).join("، ");
           const card = document.createElement("div");
           card.className = "card-in";
           card.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
-              <strong style="font-size:0.88rem;">${op.title}</strong>
-              <strong class="num" style="color:var(--accent); font-size:0.88rem;">${fInt(t.kcal)} سعرة</strong>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:3px;">
+              <strong style="font-size:0.87rem;">${op.title}</strong>
+              <strong class="num" style="color:var(--accent); font-size:0.87rem;">${fInt(t.kcal)} سعرة</strong>
             </div>
-            <div class="muted num" style="margin-bottom:8px;">${fDec(t.p)} جم بروتين • ${fDec(t.c)} جم كارب • ${fDec(t.f)} جم دهون</div>
-            <button type="button" class="btn btn-xs btn-primary btn-block">أضفها ليومي</button>
+            <div class="muted num" style="margin-bottom:4px;">${fDec(t.p)} جم بروتين • ${fDec(t.c)} جم كارب • ${fDec(t.f)} جم دهون</div>
+            <div class="muted" style="font-size:0.74rem; margin-bottom:8px;">التوزيع: ${split}</div>
+            <button type="button" class="btn btn-xs btn-primary btn-block">+ ليومي</button>
           `;
           card.querySelector("button").addEventListener("click", () => {
-            op.items.forEach((x) => dailyLog.push({ logId: "l_" + Date.now() + Math.random().toString(16).slice(2, 5), itemId: x.id, qty: x.qty }));
-            wr(K_LOG, dailyLog); renderAll(); toast("تمت إضافة وجبة التقفيل ليومك");
+            op.items.forEach((x) => state.dailyLog.push({ logId: "l_" + Date.now() + Math.random().toString(16).slice(2, 5), itemId: x.id, qty: x.qty }));
+            saveState(); renderAll(); toast("تمت الإضافة ليومك");
           });
           box.appendChild(card);
         });
       }
 
-      /* ========== TAB 2: FOOD HUB ========== */
-      function renderFoodItems() {
-        $("itemCatPills").innerHTML = FOOD_CATS.map((c) => `<button type="button" class="pill ${activeFoodCat === c ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
-        $("itemCatPills").querySelectorAll("[data-cat]").forEach((b) => b.addEventListener("click", () => { activeFoodCat = b.dataset.cat; renderFoodItems(); }));
+      /* ========== TAB 2: ITEMS ========== */
+      function renderItems() {
+        $("itemCatPills").innerHTML = CATEGORIES.map((c) => `<button type="button" class="pill ${activeCat === c ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
+        $("itemCatPills").querySelectorAll("[data-cat]").forEach((b) => b.addEventListener("click", () => { activeCat = b.dataset.cat; renderItems(); }));
 
-        const q = foodSearch.trim().toLowerCase();
+        const q = searchQ.trim().toLowerCase();
         const filtered = allItems().filter((it) => {
-          if (activeFoodCat === "الموجود فقط" && !inStock(it)) return false;
-          if (activeFoodCat !== "الكل" && activeFoodCat !== "الموجود فقط" && it.cat !== activeFoodCat) return false;
+          if (activeCat !== "الكل" && it.cat !== activeCat) return false;
           if (q && !it.name.toLowerCase().includes(q)) return false;
           return true;
         });
@@ -1612,51 +1625,58 @@
               <div>
                 <strong style="font-size:0.93rem;">${it.name}</strong>
                 <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:4px;">
-                  ${it.label ? `<span class="badge b-prot" style="padding:2px 7px; font-size:0.7rem;">ملصق</span>` : ""}
-                  ${t.na >= 600 ? `<span class="badge b-alert num" style="padding:2px 7px; font-size:0.7rem;">صوديوم ${fInt(t.na)}</span>` : ""}
+                  ${t.na >= 600 ? `<span class="badge b-alert num" style="padding:2px 7px; font-size:0.7rem;">صوديوم ${fInt(t.na)} مجم</span>` : ""}
                   ${it.conv ? `<span class="badge b-carb num" style="padding:2px 7px; font-size:0.7rem;">${it.conv.lbl}: ~${fInt(qty * it.conv.mult)} جم</span>` : ""}
                 </div>
               </div>
               <button type="button" class="stock-btn ${on ? "stock-on" : "stock-off"}">${on ? "موجود" : "خلص"}</button>
             </div>
-            <div class="text2 num" style="margin-bottom:8px;"><strong>${fInt(t.kcal)}</strong> سعرة • ${fDec(t.p)} P • ${fDec(t.c)} C • ${fDec(t.f)} F</div>
+            <div class="text2 num" style="margin-bottom:8px;"><strong>${fInt(t.kcal)}</strong> سعرة • ${fDec(t.p)} جم بروتين • ${fDec(t.c)} جم كارب • ${fDec(t.f)} جم دهون</div>
             <div class="q-row" style="margin-bottom:10px;">
               ${(it.chips || []).map((cv) => `<button type="button" class="q-chip ${Number(qty) === cv ? "active" : ""}" data-qv="${cv}">${cv} ${it.unit}</button>`).join("")}
               ${it.fry ? `<button type="button" class="q-chip" data-oil="1">+5 جم زيت</button>` : ""}
-              <input type="number" class="set-inp num" value="${qty}" style="width:68px; min-height:34px;" />
+              <input type="number" class="set-inp num" value="${qty}" style="width:66px; min-height:34px;" />
             </div>
-            <div class="grid-2">
-              <button type="button" class="btn btn-sm btn-primary" data-act="log">+ ليومي</button>
-              <button type="button" class="btn btn-sm" data-act="eval">تقييم</button>
+            <div class="grid-3">
+              <button type="button" class="btn btn-xs btn-primary" data-act="log">+ ليومي</button>
+              <button type="button" class="btn btn-xs" data-act="plate">+ للطبق</button>
+              <button type="button" class="btn btn-xs btn-accent" data-act="eval">تقييم</button>
             </div>
           `;
           card.querySelector(".stock-btn").addEventListener("click", () => {
-            stockMap[it.id] = !on; wr(K_STOCK, stockMap); renderFoodItems(); renderMeals(); renderDaily();
+            state.stockMap[it.id] = !on; saveState(); renderItems(); renderMeals(); renderDaily();
           });
-          card.querySelectorAll("[data-qv]").forEach((qb) => qb.addEventListener("click", () => { itemQty[it.id] = Number(qb.dataset.qv); renderFoodItems(); }));
+          card.querySelectorAll("[data-qv]").forEach((qb) => qb.addEventListener("click", () => { itemQty[it.id] = Number(qb.dataset.qv); renderItems(); }));
           const oilB = card.querySelector("[data-oil]");
           if (oilB) oilB.addEventListener("click", () => {
-            dailyLog.push({ logId: "l_" + Date.now(), itemId: "olive_oil", qty: 5 });
-            wr(K_LOG, dailyLog); renderDaily(); toast("تمت إضافة 5 جم زيت ليومك");
+            state.dailyLog.push({ logId: "l_" + Date.now(), itemId: "olive_oil", qty: 5 });
+            saveState(); renderDaily(); toast("تمت إضافة 5 جم زيت ليومك");
           });
           card.querySelector(".set-inp").addEventListener("input", (e) => { itemQty[it.id] = Math.max(0, Number(e.target.value) || 0); });
           card.querySelector('[data-act="log"]').addEventListener("click", () => {
-            dailyLog.push({ logId: "l_" + Date.now() + Math.random().toString(16).slice(2, 5), itemId: it.id, qty: getQty(it) });
-            wr(K_LOG, dailyLog); renderDaily(); toast(`أُضيف ${it.name} ليومك`);
+            state.dailyLog.push({ logId: "l_" + Date.now() + Math.random().toString(16).slice(2, 5), itemId: it.id, qty: getQty(it) });
+            saveState(); renderDaily(); toast(`أُضيف ${it.name} ليومك`);
+          });
+          card.querySelector('[data-act="plate"]').addEventListener("click", () => {
+            plate.push({ itemId: it.id, qty: getQty(it) });
+            const pt = calcList(plate);
+            evalObj = { src: "الطبق الحالي", qty: `${plate.length} أصناف`, title: `طبق مجمّع (${plate.length} أصناف)`, ...pt, items: plate.map((x) => ({ id: x.itemId, qty: x.qty })) };
+            syncScorerInputs(); renderScorer(); toast(`أُضيف ${it.name} للطبق`);
           });
           card.querySelector('[data-act="eval"]').addEventListener("click", () => {
             const qNow = getQty(it), tv = calcItem(it, qNow);
             evalObj = { src: "صنف فردي", qty: `${fDec(qNow)} ${it.unit}`, title: it.name, ...tv, items: [{ id: it.id, qty: qNow }] };
-            syncScorerInputs(); renderScorer(); switchFoodSub("scorer");
+            syncScorerInputs(); renderScorer(); switchView("view-scorer");
           });
           listEl.appendChild(card);
         });
       }
 
+      /* ========== TAB 3: MEALS ========== */
       function renderMeals() {
         const listEl = $("mealsList");
         listEl.innerHTML = "";
-        meals.forEach((m) => {
+        state.meals.forEach((m) => {
           const t = calcList(m.items);
           const missing = m.items.some((mi) => !inStock(getItem(mi.id)));
           const split = t.parts.map((x) => `~${fInt(x.kcal)} سعرة ${x.name}`).join("، ");
@@ -1668,25 +1688,26 @@
               <strong style="font-size:0.95rem;">${m.name}</strong>
               ${missing ? `<span class="badge b-alert" style="font-size:0.7rem; padding:2px 8px;">ناقص صنف</span>` : `<span class="badge b-prot" style="font-size:0.7rem; padding:2px 8px;">متوفرة</span>`}
             </div>
-            <div class="text2 num" style="margin-bottom:6px;"><strong>${fInt(t.kcal)}</strong> سعرة • ${fDec(t.p)} P • ${fDec(t.c)} C • ${fDec(t.f)} F</div>
-            <div class="muted" style="font-size:0.76rem; margin-bottom:10px;">التوزيع: ${split}</div>
+            <div class="text2 num" style="margin-bottom:5px;"><strong>${fInt(t.kcal)}</strong> سعرة • ${fDec(t.p)} جم بروتين • ${fDec(t.c)} جم كارب • ${fDec(t.f)} جم دهون</div>
+            <div class="muted" style="font-size:0.75rem; margin-bottom:10px;">التوزيع: ${split}</div>
             <div class="grid-2">
-              <button type="button" class="btn btn-sm btn-primary" data-act="log">إضافة ليومي</button>
-              <button type="button" class="btn btn-sm" data-act="eval">تقييم</button>
+              <button type="button" class="btn btn-sm btn-primary" data-act="log">+ ليومي</button>
+              <button type="button" class="btn btn-sm btn-accent" data-act="eval">تقييم</button>
             </div>
           `;
           card.querySelector('[data-act="log"]').addEventListener("click", () => {
-            m.items.forEach((mi) => dailyLog.push({ logId: "l_" + Date.now() + Math.random().toString(16).slice(2, 5), itemId: mi.id, qty: mi.qty }));
-            wr(K_LOG, dailyLog); renderDaily(); toast(`تمت إضافة «${m.name}» ليومك`);
+            m.items.forEach((mi) => state.dailyLog.push({ logId: "l_" + Date.now() + Math.random().toString(16).slice(2, 5), itemId: mi.id, qty: mi.qty }));
+            saveState(); renderDaily(); toast(`تمت إضافة «${m.name}» ليومك`);
           });
           card.querySelector('[data-act="eval"]').addEventListener("click", () => {
             evalObj = { src: "وجبة محفوظة", qty: `${m.items.length} أصناف`, title: m.name, ...t, items: m.items };
-            syncScorerInputs(); renderScorer(); switchFoodSub("scorer");
+            syncScorerInputs(); renderScorer(); switchView("view-scorer");
           });
           listEl.appendChild(card);
         });
       }
 
+      /* ========== TAB 4: SCORER & RESTAURANT ========== */
       function renderScorer() {
         const ev = evalObj;
         const mK = Math.max(1, ev.p * 4 + ev.c * 4 + ev.f * 9);
@@ -1722,20 +1743,36 @@
         $("segP").style.width = `${pPct}%`; $("segC").style.width = `${cPct}%`; $("segF").style.width = `${fPct}%`;
         $("legP").textContent = `${Math.round(pPct)}%`; $("legC").textContent = `${Math.round(cPct)}%`; $("legF").textContent = `${Math.round(fPct)}%`;
 
-        const logged = calcList(dailyLog);
+        const logged = calcList(state.dailyLog);
+        const g = state.goals;
         const rows = [
-          { n: "السعرات", a: logged.kcal + ev.kcal, g: goals.kcal, u: "" },
-          { n: "البروتين", a: logged.p + ev.p, g: goals.p, u: " جم" },
-          { n: "الكارب", a: logged.c + ev.c, g: goals.c, u: " جم" },
-          { n: "الدهون", a: logged.f + ev.f, g: goals.f, u: " جم" }
+          { n: "السعرات", a: logged.kcal + ev.kcal, t: g.kcal, u: "" },
+          { n: "البروتين", a: logged.p + ev.p, t: g.p, u: " جم" },
+          { n: "الكارب", a: logged.c + ev.c, t: g.c, u: " جم" },
+          { n: "الدهون", a: logged.f + ev.f, t: g.f, u: " جم" }
         ];
         $("scImpactBody").innerHTML = rows.map((r) => {
-          const d = r.g - r.a;
+          const d = r.t - r.a;
           const aS = r.u ? `${fDec(r.a)}${r.u}` : fInt(r.a);
-          const gS = r.u ? `${fDec(r.g)}${r.u}` : fInt(r.g);
+          const tS = r.u ? `${fDec(r.t)}${r.u}` : fInt(r.t);
           const dS = r.u ? `${fDec(Math.abs(d))}${r.u}` : fInt(Math.abs(d));
-          return `<tr><td><strong>${r.n}</strong></td><td class="num">${aS}</td><td class="num muted">${gS}</td><td style="font-weight:700; color:${d >= 0 ? "var(--prot)" : "var(--alert)"};">${d >= 0 ? `متبقي ${dS}` : `زيادة ${dS}`}</td></tr>`;
+          return `<tr><td><strong>${r.n}</strong></td><td class="num">${aS}</td><td class="num muted">${tS}</td><td style="font-weight:700; color:${d >= 0 ? "var(--prot)" : "var(--alert)"};">${d >= 0 ? `متبقي ${dS}` : `زيادة ${dS}`}</td></tr>`;
         }).join("");
+
+        // Plate
+        if (!plate.length) {
+          $("plateCard").style.display = "none";
+        } else {
+          $("plateCard").style.display = "block";
+          $("plateCountTxt").textContent = `(${plate.length})`;
+          $("plateList").innerHTML = plate.map((pe, i) => {
+            const it = getItem(pe.itemId);
+            if (!it) return "";
+            const t = calcItem(it, pe.qty);
+            return `<div class="row-card"><div><strong>${it.name}</strong><div class="muted num">${fDec(pe.qty)} ${it.unit} • ${fInt(t.kcal)} سعرة</div></div><button type="button" class="icon-del" data-rmp="${i}">×</button></div>`;
+          }).join("");
+          $("plateList").querySelectorAll("[data-rmp]").forEach((b) => b.addEventListener("click", () => { plate.splice(Number(b.dataset.rmp), 1); renderScorer(); }));
+        }
       }
 
       function syncScorerInputs() {
@@ -1745,134 +1782,103 @@
         $("mF").value = fDec(evalObj.f); $("sF").value = clamp(evalObj.f, 0, 80);
       }
 
-      function calcRestaurantNet() {
-        const bk = Number($("rKcal").value) || 0;
-        const bp = Number($("rP").value) || 0;
-        const bc = Number($("rC").value) || 0;
-        const bf = Number($("rF").value) || 0;
+      function calcRestNet() {
+        const bk = Number($("rKcal").value) || 0, bp = Number($("rP").value) || 0, bc = Number($("rC").value) || 0, bf = Number($("rF").value) || 0;
         let sk = 0, sp = 0, sc = 0, sf = 0;
-        const names = [];
-        REST_SKIPS.forEach((s) => {
-          if (activeSkips.has(s.id)) { sk += s.kcal; sp += s.p; sc += s.c; sf += s.f; names.push(`${s.name} (${s.kcal})`); }
-        });
+        REST_SKIPS.forEach((s) => { if (activeSkips.has(s.id)) { sk += s.kcal; sp += s.p; sc += s.c; sf += s.f; } });
         const net = { kcal: Math.max(0, bk - sk), p: Math.max(0, bp - sp), c: Math.max(0, bc - sc), f: Math.max(0, bf - sf) };
         $("restMathBox").innerHTML = bk > 0
-          ? `<div>الأصل: <strong class="num">${fInt(bk)}</strong> سعرة ${names.length ? `← تم خصم: ${names.join(" + ")}` : ""}</div>
-             <div style="margin-top:4px; color:var(--accent);"><strong>الصافي: <span class="num">${fInt(net.kcal)}</span> سعرة • <span class="num">${fDec(net.p)}</span> P • <span class="num">${fDec(net.c)}</span> C • <span class="num">${fDec(net.f)}</span> F</strong></div>`
-          : "أدخل أرقام المطعم لعرض عملية الطرح والصافي.";
+          ? `الصافي: <strong class="num" style="color:var(--accent);">${fInt(net.kcal)}</strong> سعرة • <span class="num">${fDec(net.p)}</span> جم بروتين • <span class="num">${fDec(net.c)}</span> جم كارب • <span class="num">${fDec(net.f)}</span> جم دهون`
+          : "أدخل أرقام المطعم لحساب الصافي.";
         return net;
       }
 
       function renderRestSkips() {
         $("restSkipChips").innerHTML = REST_SKIPS.map((s) => `<button type="button" class="q-chip ${activeSkips.has(s.id) ? "active" : ""}" data-sk="${s.id}">${s.name} (${s.kcal})</button>`).join("");
         $("restSkipChips").querySelectorAll("[data-sk]").forEach((b) => b.addEventListener("click", () => {
-          const id = b.dataset.sk;
-          if (activeSkips.has(id)) activeSkips.delete(id); else activeSkips.add(id);
-          renderRestSkips(); calcRestaurantNet();
+          if (activeSkips.has(b.dataset.sk)) activeSkips.delete(b.dataset.sk); else activeSkips.add(b.dataset.sk);
+          renderRestSkips(); calcRestNet();
         }));
       }
 
-      function switchFoodSub(tab) {
-        $("foodSeg").querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.ftab === tab));
-        ["items", "meals", "scorer"].forEach((t) => { $(`ftab-${t}`).style.display = t === tab ? "flex" : "none"; });
-      }
-
-      /* ========== TAB 3: GYM ========== */
-      let rTotal = 90, rLeft = 90, rInt = null;
-      function updateRestUI() {
-        const m = String(Math.floor(rLeft / 60)).padStart(2, "0");
-        const s = String(rLeft % 60).padStart(2, "0");
-        $("restTimeTxt").textContent = `${m}:${s}`;
-      }
+      /* ========== TAB 5: GYM & ARCHIVE ========== */
+      let rLeft = 90, rInt = null;
       function startRest(sec) {
         clearInterval(rInt);
-        if (sec) { rTotal = sec; rLeft = sec; }
+        rLeft = sec || 90;
         $("restPill").classList.add("show");
-        updateRestUI();
+        const draw = () => { $("restTimeTxt").textContent = `${String(Math.floor(rLeft / 60)).padStart(2, "0")}:${String(rLeft % 60).padStart(2, "0")}`; };
+        draw();
         rInt = setInterval(() => {
           rLeft--;
           if (rLeft <= 0) {
-            clearInterval(rInt); rInt = null; rLeft = 0;
-            $("restPill").classList.remove("show");
+            clearInterval(rInt); rInt = null; $("restPill").classList.remove("show");
             try {
               const ctx = new (window.AudioContext || window.webkitAudioContext)();
               const o = ctx.createOscillator(), g = ctx.createGain();
               o.type = "sine"; o.frequency.value = 720; g.gain.setValueAtTime(0.14, ctx.currentTime);
-              o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.25);
+              o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.22);
             } catch (e) {}
-            toast("انتهت الراحة — يلا الجلسة الجاية!");
-          }
-          updateRestUI();
+            if (navigator.vibrate) try { navigator.vibrate([120, 60, 120]); } catch (e) {}
+            toast("انتهت الراحة!");
+          } else draw();
         }, 1000);
       }
 
-      function ensureSessionSets(ex) {
-        const count = (ui.cutMode && !ex.primary) ? Math.max(2, ex.sets - 1) : ex.sets;
-        if (!sessionState[ex.id] || sessionState[ex.id].length !== count) {
-          sessionState[ex.id] = Array.from({ length: count }, () => ({ w: ex.pr, r: ex.minR, done: false }));
+      function ensureSets(ex) {
+        const cnt = (state.ui.cutMode && !ex.primary) ? Math.max(2, ex.sets - 1) : ex.sets;
+        if (!sessionState[ex.id] || sessionState[ex.id].length !== cnt) {
+          const defR = Number(String(ex.range).split("–")[0]) || 10;
+          sessionState[ex.id] = Array.from({ length: cnt }, () => ({ w: ex.pr, r: defR, done: false }));
         }
         return sessionState[ex.id];
       }
 
-      function renderWorkout() {
+      function renderGym() {
         const days = ["A", "B", "C", "D"];
         $("gymDayPills").innerHTML = days.map((d) => `<button type="button" class="pill ${activeGymDay === d ? "active" : ""}" data-gd="${d}">يوم ${d}</button>`).join("");
-        $("gymDayPills").querySelectorAll("[data-gd]").forEach((b) => b.addEventListener("click", () => { activeGymDay = b.dataset.gd; renderWorkout(); }));
+        $("gymDayPills").querySelectorAll("[data-gd]").forEach((b) => b.addEventListener("click", () => { activeGymDay = b.dataset.gd; renderGym(); }));
 
-        const dayEx = exercises.filter((e) => e.day === activeGymDay);
-
-        // Fatigue check
-        const lastLog = workoutLogs[0];
-        const hasBackToday = dayEx.some((e) => e.backPull);
-        if (lastLog && lastLog.hadBackPull && hasBackToday && lastLog.day !== activeGymDay) {
+        const dayEx = state.exercises.filter((e) => e.day === activeGymDay);
+        const lastW = state.workoutLogs[0];
+        if (lastW && lastW.hadBack && dayEx.some((e) => e.backPull) && lastW.day !== activeGymDay) {
           $("fatigueBanner").style.display = "block";
-          $("fatigueMsg").textContent = `لعبت سحب ظهر في آخر جلسة (${lastLog.date} — يوم ${lastLog.day}). انتبه لتكرار إجهاد الظهر أو خذ يوم راحة بينهما.`;
+          $("fatigueMsg").textContent = `آخر جلسة (${lastW.date} — يوم ${lastW.day}) كان فيها سحب ظهر. انتبه لتكرار إجهاد الظهر يومين متتاليين.`;
         } else {
           $("fatigueBanner").style.display = "none";
         }
 
-        let totalSets = 0, doneSets = 0, totalVol = 0;
+        let tSets = 0, dSets = 0, vol = 0;
         const listEl = $("workoutExList");
         listEl.innerHTML = "";
-
         dayEx.forEach((ex) => {
-          const sets = ensureSessionSets(ex);
-          totalSets += sets.length;
-          sets.forEach((s) => { if (s.done) { doneSets++; totalVol += (Number(s.w) || 0) * (Number(s.r) || 0); } });
-
-          const allDone = sets.every((s) => s.done);
-          const allMax = allDone && sets.every((s) => Number(s.r) >= ex.maxR);
-          const progTip = allMax
-            ? "أداء كامل! ارفع الوزن +2.5 إلى 5 كجم الجلسة الجاية"
-            : (allDone ? "ممتاز — زِد +1 تكرار الجلسة الجاية بنفس الوزن" : `النطاق المستهدف: ${ex.minR}–${ex.maxR} تكرار`);
+          const sets = ensureSets(ex);
+          tSets += sets.length;
+          sets.forEach((s) => { if (s.done) { dSets++; vol += (Number(s.w) || 0) * (Number(s.r) || 0); } });
 
           const card = document.createElement("div");
           card.className = "card";
-          card.style.padding = "14px";
+          card.style.padding = "13px";
           card.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;">
               <div>
-                <strong style="font-size:0.96rem;">${ex.name}</strong>
-                <div class="muted" style="font-size:0.76rem;">${ex.target} • المرجع: <span class="num">${ex.pr}</span> كجم</div>
+                <strong style="font-size:0.95rem;">${ex.name}</strong>
+                <div class="muted">المرجع: <span class="num">${ex.pr}</span> كجم • النطاق: <span class="num">${ex.range}</span></div>
               </div>
-              <span class="badge b-muted" style="font-size:0.72rem;">${ex.grp}</span>
+              <span class="badge b-muted">يوم ${ex.day}</span>
             </div>
-
-            <div class="badge ${allMax ? "b-prot" : "b-accent"}" style="margin-bottom:10px; font-size:0.73rem;">${progTip}</div>
-
-            <div style="display:grid; grid-template-columns:44px 1fr 1fr 44px; gap:8px; font-size:0.72rem; color:var(--muted); text-align:center; margin-bottom:4px;">
+            <div style="display:grid; grid-template-columns:40px 1fr 1fr 44px; gap:8px; font-size:0.72rem; color:var(--muted); text-align:center; margin-bottom:4px;">
               <span>جلسة</span><span>الوزن (كجم)</span><span>التكرارات</span><span>تم</span>
             </div>
             <div data-sets="1"></div>
-
-            <div class="grid-2" style="margin-top:10px; gap:8px;">
-              <button type="button" class="btn btn-xs" data-act="swap">بديل (${(ex.alts || []).length})</button>
+            <div class="grid-2" style="margin-top:9px; gap:8px;">
+              <button type="button" class="btn btn-xs" data-act="swap">بدائل</button>
               <button type="button" class="btn btn-xs" data-act="cue">تكنيك وتشبيه</button>
             </div>
-            <div class="cue-box" data-cuebox="1" style="margin-top:8px;">${ex.cue || "تحكم كامل بالمدى الحركي بدون مرجحة."}</div>
+            <div class="cue-box" data-cue="1" style="margin-top:8px;">${ex.cue || "تحكم كامل بالمدى الحركي."}</div>
           `;
 
-          const setsBox = card.querySelector('[data-sets="1"]');
+          const sb = card.querySelector('[data-sets="1"]');
           sets.forEach((s, si) => {
             const sr = document.createElement("div");
             sr.className = `set-row ${s.done ? "done" : ""}`;
@@ -1880,285 +1886,198 @@
               <span class="set-num num">${si + 1}</span>
               <input type="number" class="set-inp num" inputmode="decimal" step="0.5" value="${s.w}" />
               <input type="number" class="set-inp num" inputmode="numeric" value="${s.r}" />
-              <button type="button" class="check-btn ${s.done ? "checked" : ""}" aria-label="تم">✓</button>
+              <button type="button" class="check-btn ${s.done ? "checked" : ""}">✓</button>
             `;
-            const [wInp, rInp] = sr.querySelectorAll("input");
-            wInp.addEventListener("input", () => { s.w = Number(wInp.value) || 0; });
-            rInp.addEventListener("input", () => { s.r = Number(rInp.value) || 0; });
+            const [wI, rI] = sr.querySelectorAll("input");
+            wI.addEventListener("input", () => { s.w = Number(wI.value) || 0; });
+            rI.addEventListener("input", () => { s.r = Number(rI.value) || 0; });
             sr.querySelector(".check-btn").addEventListener("click", () => {
               s.done = !s.done;
-              if (s.done) startRest(rTotal);
-              renderWorkout();
+              if (s.done) startRest(90);
+              renderGym();
             });
-            setsBox.appendChild(sr);
+            sb.appendChild(sr);
           });
 
-          card.querySelector('[data-act="cue"]').addEventListener("click", () => {
-            card.querySelector('[data-cuebox="1"]').classList.toggle("open");
-          });
+          card.querySelector('[data-act="cue"]').addEventListener("click", () => card.querySelector('[data-cue="1"]').classList.toggle("open"));
           card.querySelector('[data-act="swap"]').addEventListener("click", () => {
             $("swapTitle").textContent = `بدائل ${ex.name}`;
             const sl = $("swapList");
-            sl.innerHTML = (ex.alts && ex.alts.length ? ex.alts : ["لا توجد بدائل مسجلة"]).map((alt) => `
-              <button type="button" class="btn btn-block" style="justify-content:space-between;"><span>${alt}</span><span class="muted">تبديل</span></button>
-            `).join("");
+            sl.innerHTML = (ex.alts && ex.alts.length ? ex.alts : ["لا توجد بدائل"]).map((a) => `<button type="button" class="btn btn-block" style="justify-content:space-between;"><span>${a}</span><span class="muted">تبديل</span></button>`).join("");
             sl.querySelectorAll("button").forEach((b, bi) => {
               if (!ex.alts || !ex.alts[bi]) return;
               b.addEventListener("click", () => {
-                const chosen = ex.alts[bi];
-                const oldName = ex.name;
-                ex.name = chosen;
-                ex.alts[bi] = oldName;
-                wr(K_EX, exercises);
-                $("swapSheet").classList.remove("open");
-                renderWorkout(); toast(`تم التبديل إلى ${chosen}`);
+                const chosen = ex.alts[bi]; ex.alts[bi] = ex.name; ex.name = chosen;
+                saveState(); $("swapSheet").classList.remove("open"); renderGym(); toast(`تم التبديل إلى ${chosen}`);
               });
             });
             $("swapSheet").classList.add("open");
           });
-
           listEl.appendChild(card);
         });
 
-        $("gymSetsProg").textContent = `${doneSets} / ${totalSets}`;
-        $("gymVolProg").textContent = fInt(totalVol);
-        $("gymProgFill").style.width = `${clamp((doneSets / Math.max(1, totalSets)) * 100, 0, 100)}%`;
-      }
+        $("gymSetsProg").textContent = `${dSets} / ${tSets}`;
+        $("gymVolProg").textContent = fInt(vol);
+        $("gymProgFill").style.width = `${clamp((dSets / Math.max(1, tSets)) * 100, 0, 100)}%`;
 
-      function renderMachines() {
-        const groups = ["الكل", "أرجل", "صدر", "ظهر", "أكتاف", "ذراع", "بطن"];
-        $("machGroupPills").innerHTML = groups.map((g) => `<button type="button" class="pill ${machGroup === g ? "active" : ""}" data-mg="${g}">${g}</button>`).join("");
-        $("machGroupPills").querySelectorAll("[data-mg]").forEach((b) => b.addEventListener("click", () => { machGroup = b.dataset.mg; renderMachines(); }));
+        // Progress & Archive
+        $("challengeDayBadge").textContent = `اليوم ${state.dayNum} / 14`;
+        $("challengeFill").style.width = `${clamp((state.dayNum / 14) * 100, 0, 100)}%`;
 
-        const q = machSearch.trim().toLowerCase();
-        // Deduplicate by base name for clean 23-machine directory
-        const seen = new Set();
-        const uniqueEx = exercises.filter((e) => {
-          const base = e.name.replace(/\s*\(D\)$/, "");
-          if (seen.has(base)) return false;
-          seen.add(base);
-          if (machGroup !== "الكل" && e.grp !== machGroup) return false;
-          if (q && !e.name.toLowerCase().includes(q) && !e.target.toLowerCase().includes(q)) return false;
-          return true;
-        });
-
-        const listEl = $("machinesList");
-        listEl.innerHTML = "";
-        uniqueEx.forEach((ex) => {
-          const card = document.createElement("div");
-          card.className = "card";
-          card.style.padding = "13px";
-          card.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
-              <div>
-                <strong style="font-size:0.93rem;">${ex.name.replace(/\s*\(D\)$/, "")}</strong>
-                <div class="muted" style="font-size:0.76rem;">${ex.grp} • ${ex.target}</div>
-              </div>
-              <div style="display:flex; align-items:center; gap:5px;">
-                <input type="number" class="set-inp num" value="${ex.pr}" step="0.5" style="width:66px;" />
-                <span class="muted" style="font-size:0.74rem;">كجم</span>
-              </div>
-            </div>
-            <div class="muted" style="font-size:0.78rem; margin-bottom:4px;"><strong>التكنيك:</strong> ${ex.cue || "—"}</div>
-            <div class="muted" style="font-size:0.75rem;"><strong>البدائل:</strong> ${(ex.alts || []).join("، ") || "—"}</div>
-          `;
-          card.querySelector("input").addEventListener("input", (e) => {
-            ex.pr = Math.max(0, Number(e.target.value) || 0);
-            wr(K_EX, exercises);
-          });
-          listEl.appendChild(card);
-        });
-      }
-
-      function renderGymHistory() {
-        $("gymWeekCount").textContent = `${Math.min(4, workoutLogs.length)} / 4 حصص`;
-        const el = $("gymHistoryList");
-        if (!workoutLogs.length) {
-          el.innerHTML = `<div class="empty">لم تُحفظ أي جلسة نادي بعد. أكمل جلسة اليوم واضغط «إنهاء وحفظ الجلسة».</div>`;
-          return;
-        }
-        el.innerHTML = workoutLogs.map((w) => `
-          <div class="row-card">
-            <div>
-              <strong style="font-size:0.92rem;">يوم ${w.day} • ${w.date}</strong>
-              <div class="muted num">${w.sets} جلسة منجزة • حجم ${fInt(w.vol)} كجم</div>
-            </div>
-            <span class="badge b-prot">مكتملة</span>
-          </div>
-        `).join("");
-      }
-
-      /* ========== TAB 4: PROGRESS & SETTINGS ========== */
-      function renderProgress() {
-        $("progDayBadge").textContent = `اليوم ${meta.dayNum} / 14`;
-        $("challengeFill").style.width = `${clamp((meta.dayNum / 14) * 100, 0, 100)}%`;
-
-        const curTot = calcList(dailyLog);
-        const days = [...archive, ...(dailyLog.length ? [{ date: meta.date, kcal: curTot.kcal, p: curTot.p, steps: meta.steps, weight: meta.weight }] : [])];
-        const avgK = days.length ? days.reduce((s, d) => s + d.kcal, 0) / days.length : 0;
-        const avgP = days.length ? days.reduce((s, d) => s + d.p, 0) / days.length : 0;
-        const avgS = days.length ? days.reduce((s, d) => s + (d.steps || 0), 0) / days.length : 0;
-        const wDiff = meta.weight - 75.0;
-
-        $("weeklyStatsGrid").innerHTML = `
-          <div class="card" style="padding:13px;"><div class="muted">متوسط السعرات</div><div class="num" style="font-size:1.2rem; font-weight:700;">${fInt(avgK)}</div></div>
-          <div class="card" style="padding:13px;"><div class="muted">متوسط البروتين</div><div class="num" style="font-size:1.2rem; font-weight:700; color:var(--prot);">${fDec(avgP)} جم</div></div>
-          <div class="card" style="padding:13px;"><div class="muted">متوسط الخطوات</div><div class="num" style="font-size:1.2rem; font-weight:700;">${fInt(avgS)}</div></div>
-          <div class="card" style="padding:13px;"><div class="muted">الحصص / الوزن</div><div class="num" style="font-size:1.05rem; font-weight:700;">${Math.min(4, workoutLogs.length)}/4 • ${wDiff <= 0 ? `نزول ${fDec(Math.abs(wDiff))}` : `زيادة ${fDec(wDiff)}`}</div></div>
-        `;
-
-        // Weight Sparkline SVG
-        const wPts = [...archive.map((a) => a.weight || 75), meta.weight];
+        const wPts = [...state.archive.slice().reverse().map((a) => a.weight || 75), state.weight];
         const minW = Math.min(...wPts, 73.5) - 0.5, maxW = Math.max(...wPts, 75.5) + 0.5;
-        const W = 320, H = 84;
+        const W = 320, H = 76;
         const poly = wPts.map((v, i) => {
           const x = wPts.length === 1 ? W / 2 : (i / (wPts.length - 1)) * (W - 24) + 12;
-          const y = H - 12 - ((v - minW) / Math.max(0.5, maxW - minW)) * (H - 24);
+          const y = H - 10 - ((v - minW) / Math.max(0.5, maxW - minW)) * (H - 20);
           return `${x},${y}`;
         }).join(" ");
-        $("weightChartBox").innerHTML = `
-          <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:88px;">
-            <polyline fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" points="${poly}" />
-            ${wPts.map((v, i) => {
-              const x = wPts.length === 1 ? W / 2 : (i / (wPts.length - 1)) * (W - 24) + 12;
-              const y = H - 12 - ((v - minW) / Math.max(0.5, maxW - minW)) * (H - 24);
-              return `<circle cx="${x}" cy="${y}" r="4.5" fill="var(--accent)" />`;
-            }).join("")}
-          </svg>
-        `;
+        $("weightSparkBox").innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:78px;"><polyline fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" points="${poly}" />${wPts.map((v, i) => { const x = wPts.length === 1 ? W / 2 : (i / (wPts.length - 1)) * (W - 24) + 12; const y = H - 10 - ((v - minW) / Math.max(0.5, maxW - minW)) * (H - 20); return `<circle cx="${x}" cy="${y}" r="4.5" fill="var(--accent)" />`; }).join("")}</svg>`;
 
-        // Archive List
-        $("archCountTxt").textContent = `(${archive.length})`;
-        const aEl = $("archiveList");
-        aEl.innerHTML = "";
-        archive.forEach((a, idx) => {
-          const row = document.createElement("div");
-          row.className = "row-card";
-          row.innerHTML = `
-            <div style="flex:1;">
-              <strong style="font-size:0.88rem;">${a.date}</strong>
-              <div class="muted num">${fInt(a.kcal)} سعرة • ${fDec(a.p)} P • ${fInt(a.steps || 0)} خطوة • ${(a.items || []).length} أصناف</div>
-            </div>
-            <button type="button" class="btn btn-xs" data-rest="1">استعادة</button>
-          `;
-          row.querySelector('[data-rest="1"]').addEventListener("click", () => {
-            if (a.items && a.items.length) {
-              dailyLog = a.items.map((x, i) => ({ logId: "r_" + Date.now() + i, itemId: x.itemId, qty: x.qty }));
-              wr(K_LOG, dailyLog); renderAll(); switchView("view-daily");
-              toast(`تمت استعادة أصناف ${a.date}`);
-            }
-          });
-          aEl.appendChild(row);
-        });
+        $("archiveList").innerHTML = state.archive.length
+          ? state.archive.map((a) => `<div class="row-card"><div><strong style="font-size:0.86rem;">${a.date}</strong><div class="muted num">${fInt(a.kcal)} سعرة • ${fDec(a.p)} جم بروتين • ${fDec(a.c)} كارب • ${fDec(a.f)} دهون</div></div><span class="badge b-muted num">${a.weight || 75} كجم</span></div>`).join("")
+          : `<div class="empty">لا توجد أيام مؤرشفة بعد.</div>`;
+      }
 
-        // Settings
-        $("setKcal").value = goals.kcal; $("setP").value = goals.p; $("setC").value = goals.c;
-        $("setF").value = goals.f; $("setMaint").value = goals.maint; $("setSteps").value = goals.steps;
-        $("goalPresetsGrid").innerHTML = GOAL_PRESETS.map((g) => `<button type="button" class="btn btn-sm ${goals.modeId === g.id ? "btn-primary" : ""}" data-gp="${g.id}">${g.name}</button>`).join("");
-        $("goalPresetsGrid").querySelectorAll("[data-gp]").forEach((b) => b.addEventListener("click", () => {
+      /* ========== SETTINGS ========== */
+      function renderSettings() {
+        $("setKcal").value = state.goals.kcal;
+        $("setP").value = state.goals.p;
+        $("setC").value = state.goals.c;
+        $("setF").value = state.goals.f;
+        $("goalPresetsList").innerHTML = GOAL_PRESETS.map((g) => `
+          <button type="button" class="btn btn-sm ${state.goals.modeId === g.id ? "btn-primary" : ""}" data-gp="${g.id}" style="justify-content:space-between;">
+            <span>${g.name}</span>
+            <span class="num" style="font-size:0.74rem; opacity:0.9;">${fInt(g.kcal)} سعرة • ${g.p} جم</span>
+          </button>
+        `).join("");
+        $("goalPresetsList").querySelectorAll("[data-gp]").forEach((b) => b.addEventListener("click", () => {
           const g = GOAL_PRESETS.find((x) => x.id === b.dataset.gp);
           if (!g) return;
-          goals = { ...goals, modeId: g.id, kcal: g.kcal, p: g.p, c: g.c, f: g.f };
-          wr(K_GOALS, goals); renderAll(); toast(`تم تفعيل: ${g.name}`);
+          state.goals = { ...state.goals, modeId: g.id, kcal: g.kcal, p: g.p, c: g.c, f: g.f };
+          saveState(); renderAll(); toast(`تم تفعيل: ${g.name}`);
         }));
+        $("iconLabelBtns").querySelectorAll("[data-ilbl]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.ilbl === (state.ui.iconLabel || "CalRep"));
+        });
       }
 
       function renderAll() {
-        applyUI();
+        applyAccent();
         renderDaily();
-        renderFoodItems();
+        renderItems();
         renderMeals();
         renderScorer();
-        renderWorkout();
-        renderMachines();
-        renderGymHistory();
-        renderProgress();
+        renderGym();
+        renderSettings();
       }
 
-      /* ========== EVENT BINDINGS ========== */
+      /* ========== EVENTS ========== */
       document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.view)));
       document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => $(b.dataset.close).classList.remove("open")));
       document.querySelectorAll(".sheet-bg").forEach((bg) => bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); }));
 
-      $("accentCycleBtn").addEventListener("click", () => {
-        const idx = ACCENTS.findIndex((a) => a.id === ui.accent);
+      $("cycleAccentBtn").addEventListener("click", () => {
+        const idx = ACCENTS.findIndex((a) => a.id === state.ui.accent);
         const next = ACCENTS[(idx + 1) % ACCENTS.length];
-        ui.accent = next.id; wr(K_UI, ui); applyUI();
-        toast(`تم التبديل لثيم: ${next.name}`);
+        state.ui.accent = next.id; saveState(); applyAccent(); toast(`الثيم: ${next.name}`);
       });
 
-      $("fontToggleBtn").addEventListener("click", () => {
-        ui.font = ui.font === "normal" ? "large" : "normal"; wr(K_UI, ui); applyUI();
+      $("openSettingsBtn").addEventListener("click", () => { renderSettings(); $("settingsSheet").classList.add("open"); });
+
+      // New Day Flow
+      $("openNewDayBtn").addEventListener("click", () => {
+        $("ndDateInp").value = suggestNextArabicDate(state.date);
+        $("ndWeightInp").value = "";
+        $("newDaySheet").classList.add("open");
       });
 
-      $("cutModeBtn").addEventListener("click", () => {
-        ui.cutMode = !ui.cutMode; wr(K_UI, ui); applyUI(); renderWorkout();
+      $("confirmNewDaySaveBtn").addEventListener("click", () => {
+        const prevSnapshot = JSON.parse(JSON.stringify(state));
+        const tot = calcList(state.dailyLog);
+        if (state.dailyLog.length > 0 || state.steps > 0 || state.water > 0) {
+          state.archive.unshift({
+            date: state.date, kcal: tot.kcal, p: tot.p, c: tot.c, f: tot.f, na: tot.na,
+            steps: state.steps, weight: state.weight
+          });
+        }
+        state.date = $("ndDateInp").value.trim() || suggestNextArabicDate(state.date);
+        state.dayNum = Math.min(14, (state.dayNum || 8) + 1);
+        const nw = Number($("ndWeightInp").value);
+        if (nw >= 30 && nw <= 250) state.weight = nw;
+        state.dailyLog = [];
+        state.water = 0;
+        state.steps = 0;
+        saveState();
+        $("newDaySheet").classList.remove("open");
+        renderAll();
+        toast(`بدأ يوم جديد: ${state.date}`, () => { state = prevSnapshot; saveState(); renderAll(); });
       });
 
-      // Daily strip
+      $("confirmResetTodayOnlyBtn").addEventListener("click", () => {
+        const prevSnapshot = JSON.parse(JSON.stringify(state));
+        state.dailyLog = []; state.water = 0; state.steps = 0;
+        saveState(); $("newDaySheet").classList.remove("open"); renderAll();
+        toast("تم تصفير اليوم الحالي", () => { state = prevSnapshot; saveState(); renderAll(); });
+      });
+
+      // Icon label & download
+      $("iconLabelBtns").querySelectorAll("[data-ilbl]").forEach((b) => b.addEventListener("click", () => {
+        state.ui.iconLabel = b.dataset.ilbl; saveState(); renderSettings(); generateAppIcon();
+      }));
+      $("downloadIconBtn").addEventListener("click", () => {
+        if (!lastIconDataUrl) generateAppIcon();
+        const a = document.createElement("a");
+        a.href = lastIconDataUrl; a.download = "icon.png";
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        toast("تم تحميل icon.png");
+      });
+
+      // Water, steps, weight
       document.querySelectorAll("[data-water]").forEach((b) => b.addEventListener("click", () => {
-        meta.water = Math.max(0, (meta.water || 0) + Number(b.dataset.water)); wr(K_META, meta); renderDaily();
+        state.water = Math.max(0, state.water + Number(b.dataset.water)); saveState(); renderDaily();
       }));
       document.querySelectorAll("[data-steps]").forEach((b) => b.addEventListener("click", () => {
-        meta.steps = Math.max(0, (meta.steps || 0) + Number(b.dataset.steps)); wr(K_META, meta); renderDaily();
+        state.steps = Math.max(0, state.steps + Number(b.dataset.steps)); saveState(); renderDaily();
       }));
       $("weightInp").addEventListener("input", (e) => {
-        meta.weight = Math.max(30, Number(e.target.value) || 75); wr(K_META, meta); renderDaily(); renderProgress();
+        state.weight = Math.max(30, Number(e.target.value) || 75); saveState(); renderDaily(); renderGym();
       });
-      $("refreshCloserBtn").addEventListener("click", () => { renderDaily(); toast("تم تحديث مقترحات الثلاجة"); });
 
+      // Copy Day
       $("copyDayBtn").addEventListener("click", () => {
-        const t = calcList(dailyLog);
+        const t = calcList(state.dailyLog);
         const stock = allItems().filter((x) => inStock(x)).map((x) => x.name).join("، ");
-        const lines = dailyLog.map((r) => {
+        const lines = state.dailyLog.map((r) => {
           if (r.custom) return `- ${r.name}: ${fInt(r.kcal)} سعرة`;
           const it = getItem(r.itemId);
           return it ? `- ${it.name} (${fDec(r.qty)} ${it.unit}): ${fInt(calcItem(it, r.qty).kcal)} سعرة` : "";
         }).filter(Boolean).join("\n");
-        const report = `ملخص يوم صالح (${meta.date} — اليوم ${meta.dayNum}/14)\n${lines || "لا توجد وجبات مسجلة"}\n\nالإجمالي: ${fInt(t.kcal)} سعرة | ${fDec(t.p)} جم بروتين | ${fDec(t.c)} جم كارب | ${fDec(t.f)} جم دهون\nالمتبقي من ${fInt(goals.kcal)}: ${fInt(goals.kcal - t.kcal)} سعرة\nالماء: ${fInt(meta.water)} مل | الصوديوم: ${fInt(t.na)} مجم | الخطوات: ${fInt(meta.steps)} | الوزن: ${meta.weight} كجم\nالمتوفر بالثلاجة: ${stock}`;
-        copyTxt(report, "تم نسخ تقرير يومك لـ Gemini");
+        const rep = `تقرير CalRep (${state.date})\n${lines || "لا توجد وجبات مسجلة"}\n\nالإجمالي: ${fInt(t.kcal)} سعرة | ${fDec(t.p)} جم بروتين | ${fDec(t.c)} جم كارب | ${fDec(t.f)} جم دهون\nالمتبقي من ${fInt(state.goals.kcal)}: ${fInt(state.goals.kcal - t.kcal)} سعرة\nالماء: ${fInt(state.water)} مل | الصوديوم: ${fInt(t.na)} مجم | الخطوات: ${fInt(state.steps)} | الوزن: ${state.weight} كجم\nالموجود بالثلاجة: ${stock}`;
+        copyTxt(rep, "تم نسخ يومك لـ Gemini");
       });
 
-      $("askNewDayBtn").addEventListener("click", () => { $("newDayConfirm").style.display = "flex"; });
-      $("cancelNewDayBtn").addEventListener("click", () => { $("newDayConfirm").style.display = "none"; });
-      $("confirmNewDayBtn").addEventListener("click", () => {
-        const t = calcList(dailyLog);
-        archive.unshift({ date: meta.date, kcal: t.kcal, p: t.p, c: t.c, f: t.f, steps: meta.steps, weight: meta.weight, items: dailyLog.map((x) => ({ ...x })) });
-        wr(K_ARCH, archive);
-        dailyLog = []; meta.dayNum = Math.min(14, (meta.dayNum || 8) + 1); meta.water = 0; meta.steps = 0; meta.workoutToday = false;
-        wr(K_LOG, dailyLog); wr(K_META, meta);
-        $("newDayConfirm").style.display = "none";
-        renderAll(); toast("تم حفظ اليوم في الأرشيف وبدء يوم جديد");
-      });
-
-      // Food sub-tabs
-      $("foodSeg").querySelectorAll(".seg-btn").forEach((b) => b.addEventListener("click", () => switchFoodSub(b.dataset.ftab)));
-      $("itemSearch").addEventListener("input", (e) => { foodSearch = e.target.value; renderFoodItems(); });
+      // Items search & add
+      $("itemSearch").addEventListener("input", (e) => { searchQ = e.target.value; renderItems(); });
       $("openAddItemBtn").addEventListener("click", () => $("addItemSheet").classList.add("open"));
-      document.querySelectorAll("[data-aitab]").forEach((b) => b.addEventListener("click", () => {
-        document.querySelectorAll("[data-aitab]").forEach((x) => x.classList.remove("active"));
-        b.classList.add("active");
-        $("aiFormPane").style.display = b.dataset.aitab === "form" ? "flex" : "none";
-        $("aiJsonPane").style.display = b.dataset.aitab === "json" ? "flex" : "none";
-      }));
       $("saveNewItemBtn").addEventListener("click", () => {
         const name = $("niName").value.trim(); if (!name) { toast("أدخل اسم الصنف"); return; }
-        customItems.unshift({
+        state.customItems.unshift({
           id: "cust_" + Date.now(), name, cat: $("niCat").value, unit: $("niUnit").value.trim() || "جم",
           base: Number($("niBase").value) || 100, def: Number($("niBase").value) || 100, chips: [50, 100, 150, 200],
           kcal: Number($("niKcal").value) || 0, p: Number($("niP").value) || 0, c: Number($("niC").value) || 0, f: Number($("niF").value) || 0, na: Number($("niNa").value) || 0, inStock: true
         });
-        wr(K_ITEMS, customItems); $("addItemSheet").classList.remove("open"); renderFoodItems(); toast("تم حفظ الصنف");
+        saveState(); $("addItemSheet").classList.remove("open"); $("niName").value = ""; renderItems(); toast("تم حفظ الصنف");
       });
       $("saveJsonItemBtn").addEventListener("click", () => {
         try {
           const o = JSON.parse($("niJsonInp").value.trim()); if (!o.name) throw new Error();
-          customItems.unshift({ id: "cust_" + Date.now(), name: o.name, cat: o.cat || "بروتين مطبوخ", unit: o.unit || "جم", base: o.base || 100, def: o.def || o.base || 100, chips: [50, 100, 150, 200], kcal: Number(o.kcal) || 0, p: Number(o.p) || 0, c: Number(o.c) || 0, f: Number(o.f) || 0, na: Number(o.na) || 0, label: true, inStock: true });
-          wr(K_ITEMS, customItems); $("niJsonInp").value = ""; $("addItemSheet").classList.remove("open"); renderFoodItems(); toast("تمت الإضافة من JSON");
+          state.customItems.unshift({ id: "cust_" + Date.now(), name: o.name, cat: o.cat || "بروتين مطبوخ", unit: o.unit || "جم", base: o.base || 100, def: o.def || o.base || 100, chips: [50, 100, 150], kcal: Number(o.kcal) || 0, p: Number(o.p) || 0, c: Number(o.c) || 0, f: Number(o.f) || 0, na: Number(o.na) || 0, inStock: true });
+          saveState(); $("niJsonInp").value = ""; $("addItemSheet").classList.remove("open"); renderItems(); toast("تمت الإضافة من JSON");
         } catch (e) { toast("صيغة JSON غير صحيحة"); }
       });
 
-      // New meal
+      // New Meal
       $("openNewMealBtn").addEventListener("click", () => {
         $("nmSel").innerHTML = allItems().map((x) => `<option value="${x.id}">${x.name} (${x.unit})</option>`).join("");
         draftMeal = []; $("nmDraftList").innerHTML = ""; $("newMealSheet").classList.add("open");
@@ -2169,141 +2088,95 @@
       });
       $("nmSaveBtn").addEventListener("click", () => {
         const name = $("nmName").value.trim(); if (!name || !draftMeal.length) { toast("أدخل اسماً وأضف صنفاً"); return; }
-        meals.unshift({ id: "mc_" + Date.now(), name, items: draftMeal });
-        wr(K_MEALS, meals); $("newMealSheet").classList.remove("open"); $("nmName").value = ""; renderMeals(); toast("تم حفظ الوجبة");
+        state.meals.unshift({ id: "mc_" + Date.now(), name, items: draftMeal });
+        saveState(); $("newMealSheet").classList.remove("open"); $("nmName").value = ""; renderMeals(); toast("تم حفظ الوجبة");
       });
 
-      // Scorer sliders & log
+      // Scorer sliders, plate & restaurant
       [["mKcal", "sKcal", "kcal"], ["mP", "sP", "p"], ["mC", "sC", "c"], ["mF", "sF", "f"]].forEach(([i, s, k]) => {
         $(i).addEventListener("input", (e) => { evalObj[k] = Math.max(0, Number(e.target.value) || 0); evalObj.src = "إدخال يدوي"; evalObj.items = null; $(s).value = evalObj[k]; renderScorer(); });
         $(s).addEventListener("input", (e) => { evalObj[k] = Math.max(0, Number(e.target.value) || 0); evalObj.src = "إدخال يدوي"; evalObj.items = null; $(i).value = evalObj[k]; renderScorer(); });
       });
       $("logScoredBtn").addEventListener("click", () => {
         if (evalObj.items && evalObj.items.length) {
-          evalObj.items.forEach((mi) => dailyLog.push({ logId: "l_" + Date.now() + Math.random().toString(16).slice(2, 5), itemId: mi.id, qty: mi.qty }));
+          evalObj.items.forEach((mi) => state.dailyLog.push({ logId: "l_" + Date.now() + Math.random().toString(16).slice(2, 5), itemId: mi.id, qty: mi.qty }));
         } else {
-          dailyLog.push({ logId: "l_" + Date.now(), custom: true, name: evalObj.title || "وجبة مقيّمة", kcal: evalObj.kcal, p: evalObj.p, c: evalObj.c, f: evalObj.f, na: evalObj.na || 0 });
+          state.dailyLog.push({ logId: "l_" + Date.now(), custom: true, name: evalObj.title || "وجبة مقيّمة", kcal: evalObj.kcal, p: evalObj.p, c: evalObj.c, f: evalObj.f, na: 0 });
         }
-        wr(K_LOG, dailyLog); renderAll(); toast("تمت الإضافة ليومك");
+        saveState(); renderAll(); toast("تمت الإضافة ليومك");
       });
-
-      // Restaurant subtractor
-      ["rKcal", "rP", "rC", "rF"].forEach((id) => $(id).addEventListener("input", calcRestaurantNet));
-      $("restResetBtn").addEventListener("click", () => {
-        ["rName", "rKcal", "rP", "rC", "rF"].forEach((id) => { $(id).value = ""; });
-        activeSkips.clear(); renderRestSkips(); calcRestaurantNet();
+      $("clearPlateBtn").addEventListener("click", () => { plate = []; renderScorer(); });
+      $("logPlateBtn").addEventListener("click", () => {
+        plate.forEach((pe) => state.dailyLog.push({ logId: "l_" + Date.now() + Math.random().toString(16).slice(2, 5), itemId: pe.itemId, qty: pe.qty }));
+        plate = []; saveState(); renderAll(); toast("تمت إضافة الطبق ليومك");
       });
+      $("savePlateMealBtn").addEventListener("click", () => {
+        const name = $("plateMealName").value.trim() || `وجبة مخصصة ${state.meals.length + 1}`;
+        state.meals.unshift({ id: "mp_" + Date.now(), name, items: plate.map((x) => ({ id: x.itemId, qty: x.qty })) });
+        saveState(); $("plateMealName").value = ""; renderMeals(); toast("تم حفظ الطبق في الوجبات");
+      });
+      $("toggleRestBtn").addEventListener("click", () => {
+        $("restBody").style.display = $("restBody").style.display === "none" ? "block" : "none";
+      });
+      ["rKcal", "rP", "rC", "rF"].forEach((id) => $(id).addEventListener("input", calcRestNet));
       $("restScoreBtn").addEventListener("click", () => {
-        const net = calcRestaurantNet();
+        const net = calcRestNet();
         evalObj = { src: "وجبة مطعم صافية", qty: "صافي", title: $("rName").value.trim() || "وجبة مطعم", ...net, na: 800, items: null };
         syncScorerInputs(); renderScorer(); window.scrollTo({ top: 0, behavior: "smooth" });
       });
       $("restLogBtn").addEventListener("click", () => {
-        const net = calcRestaurantNet(); if (net.kcal <= 0) { toast("أدخل أرقام الوجبة أولاً"); return; }
-        dailyLog.push({ logId: "l_" + Date.now(), custom: true, name: $("rName").value.trim() || "وجبة مطعم صافية", ...net, na: 800 });
-        wr(K_LOG, dailyLog); renderAll(); toast("تمت إضافة صافي وجبة المطعم ليومك");
+        const net = calcRestNet(); if (net.kcal <= 0) { toast("أدخل أرقام الوجبة أولاً"); return; }
+        state.dailyLog.push({ logId: "l_" + Date.now(), custom: true, name: $("rName").value.trim() || "وجبة مطعم صافية", ...net, na: 800 });
+        saveState(); renderAll(); toast("تمت إضافة صافي وجبة المطعم ليومك");
       });
 
-      // Gym sub-tabs & actions
-      $("gymSeg").querySelectorAll(".seg-btn").forEach((b) => b.addEventListener("click", () => {
-        $("gymSeg").querySelectorAll(".seg-btn").forEach((x) => x.classList.remove("active"));
-        b.classList.add("active");
-        ["today", "machines", "history"].forEach((t) => { $(`gtab-${t}`).style.display = t === b.dataset.gtab ? "flex" : "none"; });
-      }));
-      $("machSearch").addEventListener("input", (e) => { machSearch = e.target.value; renderMachines(); });
+      // Gym
+      $("cutModeBtn").addEventListener("click", () => { state.ui.cutMode = !state.ui.cutMode; saveState(); applyAccent(); renderGym(); });
       $("openAddExBtn").addEventListener("click", () => $("addExSheet").classList.add("open"));
       $("saveNewExBtn").addEventListener("click", () => {
         const name = $("neName").value.trim(); if (!name) { toast("أدخل اسم التمرين"); return; }
-        const parts = ($("neRange").value || "10–12").split(/[-–]/);
-        exercises.push({
-          id: "ex_" + Date.now(), day: $("neDay").value, grp: $("neGrp").value, name,
-          pr: Number($("neWt").value) || 20, minR: Number(parts[0]) || 10, maxR: Number(parts[1]) || 12,
-          sets: 3, primary: false, target: $("neGrp").value, alts: [], cue: $("neCue").value.trim()
-        });
-        wr(K_EX, exercises); $("addExSheet").classList.remove("open"); $("neName").value = "";
-        renderWorkout(); renderMachines(); toast("تمت إضافة التمرين");
+        state.exercises.push({ id: "ex_" + Date.now(), day: $("neDay").value, name, pr: Number($("neWt").value) || 20, range: "10–12", sets: 3, primary: false, alts: [], cue: $("neCue").value.trim() });
+        saveState(); $("addExSheet").classList.remove("open"); $("neName").value = ""; renderGym(); toast("تمت إضافة التمرين");
       });
-
-      $("finishWorkoutBtn").addEventListener("click", () => {
-        const dayEx = exercises.filter((e) => e.day === activeGymDay);
-        let setsDone = 0, vol = 0, hadBack = false;
-        dayEx.forEach((ex) => {
-          const ss = sessionState[ex.id] || [];
-          ss.forEach((s) => {
-            if (s.done) {
-              setsDone++; vol += (Number(s.w) || 0) * (Number(s.r) || 0);
-              if (Number(s.w) > ex.pr) ex.pr = Number(s.w);
-              if (ex.backPull) hadBack = true;
-            }
-          });
-        });
-        if (!setsDone) { toast("علّم على جلسة واحدة على الأقل قبل الحفظ"); return; }
-        workoutLogs.unshift({ date: meta.date, day: activeGymDay, sets: setsDone, vol, hadBackPull: hadBack });
-        meta.workoutToday = true;
-        wr(K_WLOG, workoutLogs); wr(K_EX, exercises); wr(K_META, meta);
-        renderAll(); toast("تم حفظ الجلسة وتحديث الأوزان المرجعية!");
-      });
-
-      $("copyWorkoutBtn").addEventListener("click", () => {
-        const dayEx = exercises.filter((e) => e.day === activeGymDay);
+      $("finishCopyGymBtn").addEventListener("click", () => {
+        const dayEx = state.exercises.filter((e) => e.day === activeGymDay);
+        let dSets = 0, vol = 0, hadBack = false;
         const lines = dayEx.map((ex) => {
           const ss = (sessionState[ex.id] || []).filter((s) => s.done);
-          if (!ss.length) return `- ${ex.name}: لم يُسجّل`;
-          return `- ${ex.name} (مرجع ${ex.pr} كجم): ` + ss.map((s) => `${s.w}×${s.r}`).join(" / ");
+          ss.forEach((s) => { dSets++; vol += (Number(s.w) || 0) * (Number(s.r) || 0); if (Number(s.w) > ex.pr) ex.pr = Number(s.w); if (ex.backPull) hadBack = true; });
+          return ss.length ? `- ${ex.name}: ${ss.map((s) => `${s.w}×${s.r}`).join(" / ")}` : `- ${ex.name}: لم يُسجّل`;
         }).join("\n");
-        copyTxt(`تقرير جلسة النادي — يوم ${activeGymDay} (${meta.date})\n${lines}`, "تم نسخ الجلسة لـ Gemini");
+        if (dSets > 0) state.workoutLogs.unshift({ date: state.date, day: activeGymDay, sets: dSets, vol, hadBack });
+        saveState(); renderGym();
+        copyTxt(`جلسة النادي — يوم ${activeGymDay} (${state.date})\n${lines}`, "تم حفظ ونسخ الجلسة لـ Gemini");
       });
 
-      // Rest timer controls
       document.querySelectorAll("[data-rset]").forEach((b) => b.addEventListener("click", () => startRest(Number(b.dataset.rset))));
-      $("restAdd15Btn").addEventListener("click", () => { rLeft += 15; updateRestUI(); });
       $("restSkipBtn").addEventListener("click", () => { clearInterval(rInt); rInt = null; $("restPill").classList.remove("show"); });
 
-      // Settings & Backup
-      ["setKcal", "setP", "setC", "setF", "setMaint", "setSteps"].forEach((id) => $(id).addEventListener("input", () => {
-        goals.modeId = "custom";
-        goals.kcal = Number($("setKcal").value) || 1450; goals.p = Number($("setP").value) || 126;
-        goals.c = Number($("setC").value) || 146; goals.f = Number($("setF").value) || 40;
-        goals.maint = Number($("setMaint").value) || 2500; goals.steps = Number($("setSteps").value) || 8000;
-        wr(K_GOALS, goals); renderDaily(); renderScorer();
+      // Settings inputs & JSON backup
+      ["setKcal", "setP", "setC", "setF"].forEach((id) => $(id).addEventListener("input", () => {
+        state.goals.modeId = "custom";
+        state.goals.kcal = Number($("setKcal").value) || 1450;
+        state.goals.p = Number($("setP").value) || 126;
+        state.goals.c = Number($("setC").value) || 146;
+        state.goals.f = Number($("setF").value) || 40;
+        saveState(); renderDaily(); renderScorer();
       }));
-
-      $("exportJsonBtn").addEventListener("click", () => {
-        const data = JSON.stringify({ customItems, stockMap, meals, dailyLog, goals, meta, archive, exercises, workoutLogs, ui }, null, 2);
-        copyTxt(data, "تم نسخ النسخة الاحتياطية JSON");
-      });
+      $("exportJsonBtn").addEventListener("click", () => copyTxt(JSON.stringify(state, null, 2), "تم نسخ النسخة الاحتياطية JSON"));
       $("importJsonBtn").addEventListener("click", () => $("importFileInp").click());
       $("importFileInp").addEventListener("change", (e) => {
         const f = e.target.files[0]; if (!f) return;
         const r = new FileReader();
         r.onload = () => {
-          try {
-            const d = JSON.parse(r.result);
-            if (d.customItems) customItems = d.customItems;
-            if (d.stockMap) stockMap = d.stockMap;
-            if (d.meals) meals = d.meals;
-            if (d.dailyLog) dailyLog = d.dailyLog;
-            if (d.goals) goals = d.goals;
-            if (d.meta) meta = d.meta;
-            if (d.archive) archive = d.archive;
-            if (d.exercises) exercises = d.exercises;
-            if (d.workoutLogs) workoutLogs = d.workoutLogs;
-            if (d.ui) ui = d.ui;
-            wr(K_ITEMS, customItems); wr(K_STOCK, stockMap); wr(K_MEALS, meals); wr(K_LOG, dailyLog); wr(K_GOALS, goals); wr(K_META, meta); wr(K_ARCH, archive); wr(K_EX, exercises); wr(K_WLOG, workoutLogs); wr(K_UI, ui);
-            renderAll(); toast("تم استيراد النسخة بنجاح");
-          } catch (err) { toast("ملف غير صالح"); }
+          try { state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...JSON.parse(r.result) }; saveState(); renderAll(); toast("تم استيراد النسخة بنجاح"); }
+          catch (err) { toast("ملف غير صالح"); }
         };
         r.readAsText(f);
       });
 
-      $("askResetAllBtn").addEventListener("click", () => { $("resetAllConfirm").style.display = "flex"; });
-      $("cancelResetAllBtn").addEventListener("click", () => { $("resetAllConfirm").style.display = "none"; });
-      $("confirmResetAllBtn").addEventListener("click", () => {
-        Object.keys(localStorage).forEach((k) => { if (k.startsWith(PFX)) localStorage.removeItem(k); });
-        location.reload();
-      });
-
-      // Init
+      // Init synchronously
+      generateAppIcon();
       renderRestSkips();
       syncScorerInputs();
       renderAll();
