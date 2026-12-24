@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-accent="ultra" data-font="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CalRep" />
+  <meta name="theme-color" content="#000000" />
+  <title>CalRep — الأكل والنادي</title>
+  <link rel="apple-touch-icon" href="icon.jpg" />
+  <link rel="icon" type="image/jpeg" href="icon.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #111113;
+      --elevated: #1C1C1F;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F5F5F7;
+      --text-2: #D1D1D6;
+      --muted: #8E8E93;
+
+      /* Accent: Ultra (Default) */
+      --accent: #FF6B00;
+      --accent-fg: #000000;
+      --accent-soft: rgba(255, 107, 0, 0.14);
+      --accent-border: rgba(255, 107, 0, 0.36);
+
+      /* Macro & Semantic Colors */
+      --prot: #10B981;
+      --prot-soft: rgba(16, 185, 129, 0.14);
+      --carb: #38BDF8;
+      --carb-soft: rgba(56, 189, 248, 0.14);
+      --fat: #F59E0B;
+      --fat-soft: rgba(245, 158, 11, 0.14);
+      --alert: #EF4444;
+      --alert-soft: rgba(239, 68, 68, 0.14);
+
+      --r-xl: 22px;
+      --r-lg: 16px;
+      --r-md: 12px;
+      --r-pill: 999px;
+      --fs-base: 15.5px;
+    }
+
+    [data-accent="volt"] {
+      --accent: #C4F000;
+      --accent-fg: #000000;
+      --accent-soft: rgba(196, 240, 0, 0.14);
+      --accent-border: rgba(196, 240, 0, 0.36);
+    }
+
+    [data-accent="titanium"] {
+      --accent: #E5E7EB;
+      --accent-fg: #000000;
+      --accent-soft: rgba(229, 231, 235, 0.14);
+      --accent-border: rgba(229, 231, 235, 0.32);
+    }
+
+    [data-accent="emerald"] {
+      --accent: #10B981;
+      --accent-fg: #000000;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-border: rgba(16, 185, 129, 0.36);
+    }
+
+    [data-font="large"] {
+      --fs-base: 17.5px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: var(--fs-base);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+      padding-bottom: max(112px, calc(env(safe-area-inset-bottom) + 96px));
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* Sticky Glass Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left));
+    }
+
+    .topbar-in {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .date-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .new-day-cta {
+      appearance: none;
+      background: var(--accent);
+      color: var(--accent-fg);
+      border: none;
+      border-radius: var(--r-pill);
+      min-height: 38px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .new-day-cta:active { transform: scale(0.96); }
+
+    .icon-pill {
+      appearance: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--elevated);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .icon-pill:active { transform: scale(0.95); }
+
+    /* Container */
+    .app {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 14px max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .view { display: none; flex-direction: column; gap: 14px; }
+    .view.active { display: flex; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 15px;
+    }
+
+    .card-in {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 12px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .sec-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .muted { color: var(--muted); font-size: 0.79rem; }
+    .text2 { color: var(--text-2); font-size: 0.84rem; }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--elevated);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--r-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 700; }
+    .btn-accent { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); font-weight: 700; }
+    .btn-alert { background: var(--alert-soft); border-color: rgba(239, 68, 68, 0.35); color: var(--alert); }
+    .btn-sm { min-height: 38px; padding: 0 12px; font-size: 0.78rem; }
+    .btn-xs { min-height: 34px; padding: 0 10px; font-size: 0.74rem; }
+    .btn-block { width: 100%; }
+
+    /* Inputs */
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border-strong);
+      background: var(--elevated);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 500;
+      outline: none;
+    }
+    textarea { min-height: 80px; resize: vertical; font-size: 0.83rem; }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.77rem; color: var(--muted); font-weight: 600; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: var(--r-pill);
+      font-size: 0.73rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      width: fit-content;
+    }
+    .b-accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+    .b-prot { background: var(--prot-soft); color: var(--prot); border-color: rgba(16, 185, 129, 0.3); }
+    .b-carb { background: var(--carb-soft); color: var(--carb); border-color: rgba(56, 189, 248, 0.3); }
+    .b-fat { background: var(--fat-soft); color: var(--fat); border-color: rgba(245, 158, 11, 0.3); }
+    .b-alert { background: var(--alert-soft); color: var(--alert); border-color: rgba(239, 68, 68, 0.35); }
+    .b-muted { background: var(--elevated); color: var(--text-2); border-color: var(--border); }
+
+    /* Pills */
+    .pills {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
+      flex-shrink: 0;
+      min-height: 38px;
+      padding: 0 13px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); font-weight: 700; }
+
+    /* Ring */
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin: 8px 0 14px;
+    }
+    .ring-wrap { position: relative; width: 120px; height: 120px; flex-shrink: 0; }
+    .ring-svg { width: 120px; height: 120px; transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: var(--elevated); stroke-width: 11; }
+    .ring-fg {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 11;
+      stroke-linecap: round;
+      stroke-dasharray: 314.16;
+      stroke-dashoffset: 314.16;
+      transition: stroke-dashoffset 0.45s cubic-bezier(.22,.8,.36,1), stroke 0.25s ease;
+    }
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .ring-val { font-size: 1.45rem; font-weight: 700; line-height: 1.1; }
+    .ring-lbl { font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
+    .hero-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .hero-status { font-size: 1.12rem; font-weight: 700; line-height: 1.25; }
+
+    /* Bars */
+    .bars { display: flex; flex-direction: column; gap: 10px; }
+    .bar-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.83rem; margin-bottom: 4px; gap: 8px; }
+    .track { height: 8px; border-radius: var(--r-pill); background: var(--elevated); overflow: hidden; }
+    .fill { height: 100%; width: 0%; border-radius: var(--r-pill); transition: width 0.35s ease; }
+
+    /* Lists */
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .row-card {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .icon-del {
+      appearance: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      background: var(--alert-soft);
+      color: var(--alert);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+
+    /* Quick chips */
+    .q-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .q-chip {
+      min-height: 34px;
+      padding: 0 10px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      background: var(--elevated);
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .q-chip.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); font-weight: 700; }
+
+    /* Stock Toggle */
+    .stock-btn {
+      appearance: none;
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: var(--r-pill);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      flex-shrink: 0;
+    }
+    .stock-on { background: var(--prot-soft); color: var(--prot); border-color: rgba(16, 185, 129, 0.35); }
+    .stock-off { background: var(--alert-soft); color: var(--alert); border-color: rgba(239, 68, 68, 0.35); }
+
+    /* Workout Sets */
+    .set-row {
+      display: grid;
+      grid-template-columns: 38px 1fr 1fr 44px;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .set-row:last-child { border-bottom: none; }
+    .set-row.done { opacity: 0.6; }
+    .set-num { font-size: 0.76rem; color: var(--muted); font-weight: 700; text-align: center; }
+    .set-inp {
+      min-height: 38px !important;
+      padding: 4px 6px !important;
+      text-align: center;
+      font-size: 0.9rem !important;
+      border-radius: 10px !important;
+    }
+    .check-btn {
+      appearance: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      background: var(--elevated);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin: 0 auto;
+      font-weight: 700;
+    }
+    .check-btn.checked { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+
+    /* Floating Rest Timer Pill */
+    .rest-pill {
+      position: fixed;
+      bottom: calc(78px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 476px;
+      background: #1C1C1F;
+      border: 1px solid var(--accent-border);
+      border-radius: var(--r-pill);
+      padding: 8px 12px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+      z-index: 45;
+    }
+    .rest-pill.show { display: flex; }
+
+    /* 5-Tab Bottom Navigation */
+    .bnav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(17, 17, 19, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-top: 1px solid var(--border);
+      padding: 6px 6px max(8px, env(safe-area-inset-bottom));
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+    }
+    .bnav-in {
+      width: 100%;
+      max-width: 500px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3px;
+    }
+    .nav-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      min-height: 50px;
+      border-radius: 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+    .nav-btn.active { color: var(--accent); font-weight: 700; background: var(--accent-soft); }
+
+    /* Bottom Sheet Modal */
+    .sheet-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.74);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 80;
+    }
+    .sheet-bg.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-width: 500px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-top: 1px solid var(--border-strong);
+      border-radius: 26px 26px 0 0;
+      padding: 12px 16px max(24px, calc(env(safe-area-inset-bottom) + 18px));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .handle { width: 42px; height: 4px; border-radius: 999px; background: var(--border-strong); margin: 0 auto 2px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-90px);
+      background: #1C1C1F;
+      color: var(--text);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--r-pill);
+      padding: 10px 16px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+      max-width: calc(100vw - 24px);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
+    .toast-undo {
+      appearance: none;
+      background: var(--accent);
+      color: var(--accent-fg);
+      border: none;
+      border-radius: var(--r-pill);
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 18px 14px;
+      color: var(--muted);
+      font-size: 0.83rem;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--r-lg);
+      background: var(--elevated);
+    }
+
+    .bullet-list {
+      margin: 0;
+      padding: 0 18px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-2);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand-col">
+        <h1 class="brand-title"><span class="brand-dot"></span>CalRep</h1>
+        <div class="date-sub" id="topDateTxt">اليوم</div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="new-day-cta" id="openNewDayBtn">☀️ يوم جديد</button>
+        <button type="button" class="icon-pill" id="cycleAccentBtn" title="تبديل اللون" aria-label="تبديل اللون">
+          <span class="brand-dot" style="width:12px; height:12px;"></span>
+        </button>
+        <button type="button" class="icon-pill" id="openSettingsBtn" title="الإعدادات" aria-label="الإعدادات">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app">
+    <!-- ==================== TAB 1: يومي ==================== -->
+    <section class="view active" id="view-daily">
+      <!-- First-Time Quick Setup Banner -->
+      <div class="card" id="onboardingCard" style="display:none; border-color:var(--accent-border);">
+        <div class="sec-head" style="margin-bottom:6px;">
+          <h2 class="sec-title">حياك في CalRep — إعداد سريع</h2>
+          <button type="button" class="btn btn-xs" id="dismissOnboardBtn">تخطي</button>
+        </div>
+        <div class="muted" style="margin-bottom:10px;">اضبط اسمك وهدفك السريع الحين (وتقدر تعدلهم أي وقت من الإعدادات):</div>
+        <div class="field" style="margin-bottom:10px;">
+          <label for="obName">اسمك (اختياري)</label>
+          <input type="text" id="obName" placeholder="بطل" />
+        </div>
+        <div class="grid-3" id="obPresets" style="margin-bottom:10px;">
+          <button type="button" class="btn btn-xs btn-primary" data-obp="cut">تنشيف 1,800</button>
+          <button type="button" class="btn btn-xs" data-obp="maint">ثبات 2,300</button>
+          <button type="button" class="btn btn-xs" data-obp="bulk">تضخيم 2,800</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" id="finishOnboardBtn">حفظ والبدء</button>
+      </div>
+
+      <!-- Hero Calorie Ring & Macros -->
+      <div class="card">
+        <div class="sec-head" style="margin-bottom:2px;">
+          <span class="badge b-accent" id="greetingBadge">أهلاً يا بطل</span>
+          <span class="muted num" id="dailyTargetMini">هدف 1,800</span>
+        </div>
+
+        <div class="hero-top">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 116 116" aria-hidden="true">
+              <circle class="ring-bg" cx="58" cy="58" r="50"></circle>
+              <circle class="ring-fg" id="heroRing" cx="58" cy="58" r="50"></circle>
+            </svg>
+            <div class="ring-center">
+              <div class="ring-val num" id="heroKcal">0</div>
+              <div class="ring-lbl num" id="heroGoalLbl">من 1,800</div>
+            </div>
+          </div>
+          <div class="hero-info">
+            <div class="hero-status" id="heroRemTxt">متبقي 1,800 سعرة</div>
+            <div class="badge b-prot" id="heroMaintBadge">عجز 2,300 سعرة عن الثبات</div>
+            <div class="muted">الثبات التقديري ~<span class="num" id="maintRefSpan">2,300</span> سعرة</div>
+          </div>
+        </div>
+
+        <div class="bars">
+          <div>
+            <div class="bar-head"><strong style="color:var(--prot);">البروتين</strong><span class="num" id="bPTxt">0 / 140 جم</span></div>
+            <div class="track"><div class="fill" id="bPFill" style="background:var(--prot);"></div></div>
+            <div class="muted" id="bPDiff" style="margin-top:3px;">متبقي 140 جم</div>
+          </div>
+          <div>
+            <div class="bar-head"><strong style="color:var(--carb);">الكارب</strong><span class="num" id="bCTxt">0 / 190 جم</span></div>
+            <div class="track"><div class="fill" id="bCFill" style="background:var(--carb);"></div></div>
+            <div class="muted" id="bCDiff" style="margin-top:3px;">متبقي 190 جم</div>
+          </div>
+          <div>
+            <div class="bar-head"><strong style="color:var(--fat);">الدهون</strong><span class="num" id="bFTxt">0 / 53 جم</span></div>
+            <div class="track"><div class="fill" id="bFFill" style="background:var(--fat);"></div></div>
+            <div class="muted" id="bFDiff" style="margin-top:3px;">متبقي 53 جم</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions Row -->
+      <div class="grid-3">
+        <button type="button" class="btn btn-sm btn-accent" id="openSuggestBtn">وش آكل بالباقي؟</button>
+        <button type="button" class="btn btn-sm" id="openRestBtn">حاسبة المطاعم</button>
+        <button type="button" class="btn btn-sm btn-primary" id="copyDayBtn">نسخ يومي</button>
+      </div>
+
+      <!-- Water, Steps, Morning Weight -->
+      <div class="grid-2">
+        <div class="card" style="padding:13px;">
+          <div class="sec-head" style="margin-bottom:5px;">
+            <strong style="font-size:0.86rem; color:var(--carb);">الماء</strong>
+            <span class="muted num" id="waterGoalTxt">3,000 مل</span>
+          </div>
+          <div class="num" style="font-size:1.1rem; font-weight:700; margin-bottom:6px;" id="waterValTxt">0 مل</div>
+          <div class="track" style="margin-bottom:8px;"><div class="fill" id="waterFill" style="background:var(--carb);"></div></div>
+          <div class="grid-2" style="gap:6px;">
+            <button type="button" class="btn btn-xs" data-water="250">+250 مل</button>
+            <button type="button" class="btn btn-xs" data-water="500">+500 مل</button>
+          </div>
+        </div>
+
+        <div class="card" style="padding:13px; display:flex; flex-direction:column; justify-content:space-between; gap:8px;">
+          <div class="field" style="gap:3px;">
+            <label for="stepsInp">الخطوات (الهدف <span class="num" id="stepsGoalLbl">8,000</span>)</label>
+            <input type="number" id="stepsInp" inputmode="numeric" placeholder="0" style="min-height:38px; padding:4px 8px; text-align:center;" />
+          </div>
+          <div class="field" style="gap:3px;">
+            <label for="weightInp">وزن الصباح (كجم)</label>
+            <input type="number" id="weightInp" inputmode="decimal" step="0.1" placeholder="مثال: 75.0" style="min-height:38px; padding:4px 8px; text-align:center;" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Today's Logged Food -->
+      <div class="card">
+        <div class="sec-head">
+          <h2 class="sec-title">سجل أكل اليوم <span class="muted num" id="logCountTxt">(0)</span></h2>
+          <span class="muted num" id="logKcalMini">0 سعرة</span>
+        </div>
+        <div class="list" id="dailyLogList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: الأصناف (جرد الثلاجة) ==================== -->
+    <section class="view" id="view-foods">
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="foodSearch" placeholder="ابحث عن صنف..." style="flex:1;" />
+        <button type="button" class="btn btn-primary" id="openAddFoodBtn">+ صنف</button>
+      </div>
+      <div class="pills" id="foodCatPills"></div>
+      <div class="list" id="foodsList"></div>
+    </section>
+
+    <!-- ==================== TAB 3: الوجبات ==================== -->
+    <section class="view" id="view-meals">
+      <div class="card" style="padding:12px 14px; display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <strong style="font-size:0.96rem;">وجباتك المحفوظة</strong>
+          <div class="muted">محسوبة تلقائياً من أصنافك</div>
+        </div>
+        <button type="button" class="btn btn-sm btn-primary" id="openNewMealBtn">+ وجبة جديدة</button>
+      </div>
+      <div class="list" id="mealsList"></div>
+    </section>
+
+    <!-- ==================== TAB 4: النادي ==================== -->
+    <section class="view" id="view-gym">
+      <div class="pills" id="gymDayPills"></div>
+
+      <div class="card" style="padding:12px 14px;">
+        <div class="bar-head">
+          <span class="muted">المنجز: <strong class="num" id="gymSetsProg" style="color:var(--text);">0 / 0</strong> جلسة</span>
+          <span class="muted">الحجم: <strong class="num" id="gymVolProg" style="color:var(--accent);">0</strong> كجم</span>
+        </div>
+        <div class="track"><div class="fill" id="gymProgFill" style="background:var(--accent);"></div></div>
+      </div>
+
+      <div class="list" id="workoutExList"></div>
+
+      <div class="grid-2">
+        <button type="button" class="btn btn-primary" id="copyGymBtn">نسخ الجلسة</button>
+        <button type="button" class="btn" id="openAddExBtn">+ إضافة تمرين</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: التقدم ==================== -->
+    <section class="view" id="view-progress">
+      <!-- Weekly Averages -->
+      <div class="grid-3" id="weeklyAvgGrid"></div>
+
+      <!-- Weight Line Chart -->
+      <div class="card">
+        <div class="sec-head" style="margin-bottom:8px;">
+          <h2 class="sec-title">منحنى الوزن الصباحي</h2>
+          <span class="muted" id="weightCountTxt">0 قراءة</span>
+        </div>
+        <div id="weightChartBox"></div>
+      </div>
+
+      <!-- Archived Days -->
+      <div class="card">
+        <div class="sec-head">
+          <h2 class="sec-title">أرشيف الأيام</h2>
+          <span class="muted num" id="archCountTxt">(0)</span>
+        </div>
+        <div class="list" id="archiveList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Rest Timer Pill -->
+  <div class="rest-pill" id="restPill">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span class="muted" style="font-size:0.74rem;">راحة</span>
+      <strong class="num" id="restTimeTxt" style="font-size:1.15rem; color:var(--accent);">01:30</strong>
+    </div>
+    <div style="display:flex; gap:5px;">
+      <button type="button" class="btn btn-xs" data-rset="60">60</button>
+      <button type="button" class="btn btn-xs" data-rset="90">90</button>
+      <button type="button" class="btn btn-xs" data-rset="120">120</button>
+      <button type="button" class="btn btn-xs btn-accent" id="restAdd15Btn">+15</button>
+      <button type="button" class="btn btn-xs btn-alert" id="restSkipBtn">تخطي</button>
+    </div>
+  </div>
+
+  <!-- 5-Tab Bottom Navigation -->
+  <nav class="bnav" aria-label="التنقل السفلي">
+    <div class="bnav-in">
+      <button type="button" class="nav-btn active" data-view="view-daily">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>
+        <span>يومي</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="view-foods">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>الأصناف</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="view-meals">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+        <span>الوجبات</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="view-gym">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6.5 6.5 11 11M21 21l-1-1M3 3l1 1M18 22l4-4M2 6l4-4M3 10l7-7M14 21l7-7"/></svg>
+        <span>النادي</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="view-progress">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        <span>التقدم</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODAL: NEW DAY ==================== -->
+  <div class="sheet-bg" id="newDaySheet">
+    <div class="sheet">
+      <div class="handle"></div>
+      <div class="sec-head" style="margin:0;">
+        <h3 class="sec-title">☀️ بداية يوم جديد</h3>
+        <button type="button" class="btn btn-xs" data-close="newDaySheet">إغلاق</button>
+      </div>
+      <ul class="bullet-list">
+        <li>يحفظ يومك الحالي تلقائياً في «التقدم والأرشيف».</li>
+        <li>يصفّر سجل الأكل والماء والخطوات إلى 0.</li>
+        <li>يحافظ على جرد الثلاجة والوجبات المحفوظة وتمارين النادي.</li>
+      </ul>
+      <div class="field">
+        <label for="ndDateInp">تاريخ اليوم الجديد</label>
+        <input type="text" id="ndDateInp" />
+      </div>
+      <div class="field">
+        <label for="ndWeightInp">وزن الصباح الجديد (كجم — اختياري)</label>
+        <input type="number" id="ndWeightInp" inputmode="decimal" step="0.1" placeholder="مثال: 74.5" />
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="confirmNewDayBtn">حفظ اليوم وابدأ يوم جديد</button>
+      <button type="button" class="btn btn-sm btn-alert btn-block" id="resetTodayOnlyBtn">تصفير اليوم الحالي بدون أرشفة</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: FRIDGE SUGGESTIONS ==================== -->
+  <div class="sheet-bg" id="suggestSheet">
+    <div class="sheet">
+      <div class="handle"></div>
+      <div class="sec-head" style="margin:0;">
+        <h3 class="sec-title">وش آكل بالباقي؟</h3>
+        <button type="button" class="btn btn-xs" data-close="suggestSheet">إغلاق</button>
+      </div>
+      <div class="muted" id="suggestSub">اقتراحات من الأصناف المفعّل لها «موجود» في الثلاجة فقط.</div>
+      <div class="list" id="suggestList"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RESTAURANT CALCULATOR ==================== -->
+  <div class="sheet-bg" id="restSheet">
+    <div class="sheet">
+      <div class="handle"></div>
+      <div class="sec-head" style="margin:0;">
+        <h3 class="sec-title">حاسبة المطاعم (خصم الإضافات)</h3>
+        <button type="button" class="btn btn-xs" data-close="restSheet">إغلاق</button>
+      </div>
+      <div class="muted">أدخل أرقام الوجبة من تطبيق المطعم، ثم اختر الأشياء اللي استبعدتها لحساب الصافي:</div>
+      <div class="grid-2">
+        <div class="field"><label>اسم الوجبة</label><input type="text" id="rName" placeholder="مثال: برجر دجاج مشوي" /></div>
+        <div class="field"><label>السعرات</label><input type="number" id="rKcal" inputmode="decimal" placeholder="680" /></div>
+        <div class="field"><label>البروتين (جم)</label><input type="number" id="rP" inputmode="decimal" placeholder="38" /></div>
+        <div class="field"><label>الكارب (جم)</label><input type="number" id="rC" inputmode="decimal" placeholder="55" /></div>
+        <div class="field"><label>الدهون (جم)</label><input type="number" id="rF" inputmode="decimal" placeholder="28" /></div>
+      </div>
+      <div class="muted" style="font-weight:600;">استبعاد سريع:</div>
+      <div class="q-row" id="restSkipChips"></div>
+      <div class="card-in" id="restMathBox" style="font-size:0.82rem; line-height:1.6;">أدخل أرقام المطعم لعرض عملية الطرح والصافي.</div>
+      <button type="button" class="btn btn-primary btn-block" id="restLogBtn">إضافة الصافي ليومي</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT FOOD ==================== -->
+  <div class="sheet-bg" id="addFoodSheet">
+    <div class="sheet">
+      <div class="handle"></div>
+      <div class="sec-head" style="margin:0;">
+        <h3 class="sec-title" id="foodModalTitle">إضافة صنف جديد</h3>
+        <button type="button" class="btn btn-xs" data-close="addFoodSheet">إغلاق</button>
+      </div>
+      <div class="field"><label>اسم الصنف</label><input type="text" id="nfName" placeholder="مثال: صدر ديك رومي" /></div>
+      <div class="grid-2">
+        <div class="field"><label>التصنيف</label><select id="nfCat"><option>بروتين</option><option>نشويات</option><option>ألبان</option><option>فواكه ودهون</option></select></div>
+        <div class="field"><label>الوحدة</label><input type="text" id="nfUnit" value="جم" /></div>
+        <div class="field"><label>المرجع (100 أو 1)</label><input type="number" id="nfBase" value="100" inputmode="decimal" /></div>
+        <div class="field"><label>سعرات</label><input type="number" id="nfKcal" inputmode="decimal" /></div>
+        <div class="field"><label>بروتين (جم)</label><input type="number" id="nfP" inputmode="decimal" /></div>
+        <div class="field"><label>كارب (جم)</label><input type="number" id="nfC" inputmode="decimal" /></div>
+        <div class="field"><label>دهون (جم)</label><input type="number" id="nfF" inputmode="decimal" /></div>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="saveFoodBtn">حفظ الصنف</button>
+      <div id="jsonFoodWrap">
+        <div class="field" style="margin-bottom:8px;"><label>أو الصق JSON مباشرة</label><textarea id="nfJsonInp" placeholder='{"name":"صنف","cat":"بروتين","unit":"جم","base":100,"kcal":134,"p":20,"c":5,"f":4}'></textarea></div>
+        <button type="button" class="btn btn-accent btn-block" id="saveJsonFoodBtn">إضافة من JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: NEW MEAL ==================== -->
+  <div class="sheet-bg" id="newMealSheet">
+    <div class="sheet">
+      <div class="handle"></div>
+      <div class="sec-head" style="margin:0;"><h3 class="sec-title">إنشاء وجبة جديدة</h3><button type="button" class="btn btn-xs" data-close="newMealSheet">إغلاق</button></div>
+      <div class="field"><label>اسم الوجبة</label><input type="text" id="nmName" placeholder="مثال: عشاء سريع" /></div>
+      <div class="grid-2">
+        <div class="field"><label>الصنف</label><select id="nmSel"></select></div>
+        <div class="field"><label>الكمية</label><input type="number" id="nmQty" value="100" inputmode="decimal" /></div>
+      </div>
+      <button type="button" class="btn btn-accent btn-block" id="nmAddBtn">إضافة للوجبة</button>
+      <div class="list" id="nmDraftList"></div>
+      <button type="button" class="btn btn-primary btn-block" id="nmSaveBtn">حفظ الوجبة</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT EXERCISE ==================== -->
+  <div class="sheet-bg" id="addExSheet">
+    <div class="sheet">
+      <div class="handle"></div>
+      <div class="sec-head" style="margin:0;"><h3 class="sec-title" id="exModalTitle">إضافة تمرين</h3><button type="button" class="btn btn-xs" data-close="addExSheet">إغلاق</button></div>
+      <div class="field"><label>اسم التمرين / الجهاز</label><input type="text" id="neName" placeholder="مثال: Cable Fly" /></div>
+      <div class="grid-2">
+        <div class="field"><label>اليوم</label><select id="neDay"><option value="A">يوم A</option><option value="B">يوم B</option><option value="C">يوم C</option><option value="D">يوم D</option></select></div>
+        <div class="field"><label>عدد الجلسات</label><input type="number" id="neSets" value="3" inputmode="numeric" /></div>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="saveExBtn">حفظ التمرين</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SETTINGS ==================== -->
+  <div class="sheet-bg" id="settingsSheet">
+    <div class="sheet">
+      <div class="handle"></div>
+      <div class="sec-head" style="margin:0;">
+        <h3 class="sec-title">الإعدادات والأهداف</h3>
+        <button type="button" class="btn btn-xs" data-close="settingsSheet">إغلاق</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="field"><label>الاسم</label><input type="text" id="setUserName" /></div>
+        <div class="field"><label>حجم الخط</label><button type="button" class="btn btn-sm" id="fontToggleBtn" style="min-height:44px;">مريح</button></div>
+      </div>
+
+      <div class="sec-title" style="font-size:0.9rem;">أوضاع سريعة</div>
+      <div class="grid-3" id="goalPresetsGrid"></div>
+
+      <div class="grid-2">
+        <div class="field"><label>السعرات</label><input type="number" id="setKcal" inputmode="decimal" /></div>
+        <div class="field"><label>البروتين (جم)</label><input type="number" id="setP" inputmode="decimal" /></div>
+        <div class="field"><label>الكارب (جم)</label><input type="number" id="setC" inputmode="decimal" /></div>
+        <div class="field"><label>الدهون (جم)</label><input type="number" id="setF" inputmode="decimal" /></div>
+        <div class="field"><label>سعرات الثبات</label><input type="number" id="setMaint" inputmode="decimal" /></div>
+        <div class="field"><label>هدف الماء (مل)</label><input type="number" id="setWater" inputmode="decimal" /></div>
+        <div class="field"><label>هدف الخطوات</label><input type="number" id="setSteps" inputmode="decimal" /></div>
+      </div>
+
+      <div class="grid-2">
+        <button type="button" class="btn btn-sm" id="exportJsonBtn">تصدير JSON</button>
+        <button type="button" class="btn btn-sm" id="importJsonBtn">استيراد JSON</button>
+      </div>
+      <input type="file" id="importFileInp" accept=".json,application/json" style="display:none;" />
+
+      <button type="button" class="btn btn-sm btn-alert btn-block" id="askResetAllBtn">مسح كل البيانات (إعادة ضبط)</button>
+      <div class="card-in" id="resetConfirmBox" style="display:none; align-items:center; justify-content:space-between; gap:8px;">
+        <span style="font-size:0.8rem;">تأكيد مسح كل البيانات؟</span>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn btn-xs btn-alert" id="confirmResetAllBtn">نعم، امسح</button>
+          <button type="button" class="btn btn-xs" id="cancelResetAllBtn">إلغاء</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastTxt"></span>
+    <button type="button" class="toast-undo" id="toastUndoBtn" style="display:none;">تراجع</button>
+  </div>
+
+  <script>
+    (function () {
+      // Strictly isolated storage keys for guest version
+      const K_STATE = "calrep_guest_v1_state";
+      const K_UI = "calrep_guest_v1_ui";
+
+      const ACCENTS = [
+        { id: "ultra", name: "ألترا" },
+        { id: "volt", name: "فولت" },
+        { id: "titanium", name: "تيتانيوم" },
+        { id: "emerald", name: "زمردي" }
+      ];
+
+      const PRESETS = [
+        { id: "cut", name: "تنشيف", kcal: 1800, p: 140, c: 190, f: 53, maint: 2300 },
+        { id: "maint", name: "ثبات", kcal: 2300, p: 150, c: 270, f: 68, maint: 2300 },
+        { id: "bulk", name: "تضخيم", kcal: 2800, p: 160, c: 360, f: 80, maint: 2300 }
+      ];
+
+      const FOOD_CATS = ["الكل", "الموجود فقط", "بروتين", "نشويات", "ألبان", "فواكه ودهون"];
+
+      const STARTER_FOODS = [
+        { id: "f1", cat: "بروتين", name: "صدر دجاج مطبوخ", unit: "جم", base: 100, def: 150, chips: [100, 150, 200], kcal: 165, p: 31, c: 0, f: 3.6, conv: { lbl: "يعادل نيء", mult: 1.35 }, inStock: true },
+        { id: "f2", cat: "بروتين", name: "صدر دجاج نيء", unit: "جم", base: 100, def: 200, chips: [100, 150, 200], kcal: 110, p: 23, c: 0, f: 1.5, conv: { lbl: "يعادل مطبوخ", mult: 0.74 }, oil: true, inStock: true },
+        { id: "f3", cat: "بروتين", name: "بيضة كاملة", unit: "حبة", base: 1, def: 2, chips: [1, 2, 3], kcal: 72, p: 6.3, c: 0.4, f: 4.8, inStock: true },
+        { id: "f4", cat: "بروتين", name: "بياض بيض", unit: "حبة", base: 1, def: 2, chips: [1, 2, 3, 4], kcal: 17, p: 3.6, c: 0.2, f: 0.1, inStock: true },
+        { id: "f5", cat: "نشويات", name: "رز أبيض مطبوخ", unit: "جم", base: 100, def: 150, chips: [100, 150, 200], kcal: 130, p: 2.7, c: 28, f: 0.3, conv: { lbl: "يعادل نيء", mult: 0.38 }, inStock: true },
+        { id: "f6", cat: "نشويات", name: "بطاطس", unit: "جم", base: 100, def: 200, chips: [100, 150, 200], kcal: 78, p: 2, c: 17.5, f: 0.1, conv: { lbl: "بعد الطبخ", mult: 0.8 }, oil: true, inStock: true },
+        { id: "f7", cat: "نشويات", name: "شوفان جاف", unit: "جم", base: 100, def: 40, chips: [30, 40, 50], kcal: 380, p: 13, c: 67, f: 6.8, inStock: true },
+        { id: "f8", cat: "ألبان", name: "زبادي يوناني 0% دسم", unit: "جم", base: 100, def: 160, chips: [100, 160, 200], kcal: 63, p: 10, c: 4.4, f: 0.2, inStock: true },
+        { id: "f9", cat: "ألبان", name: "حليب بروتين", unit: "مل", base: 100, def: 200, chips: [100, 200, 330], kcal: 60, p: 10, c: 4, f: 0.5, inStock: true },
+        { id: "f10", cat: "بروتين", name: "واي بروتين (سكوب)", unit: "سكوب", base: 1, def: 1, chips: [1, 2], kcal: 120, p: 24, c: 3, f: 1.5, inStock: true },
+        { id: "f11", cat: "نشويات", name: "توست بر", unit: "شريحة", base: 1, def: 2, chips: [1, 2, 3], kcal: 75, p: 3, c: 13.5, f: 1, inStock: true },
+        { id: "f12", cat: "ألبان", name: "جبن قليل الدسم", unit: "شريحة", base: 1, def: 1, chips: [1, 2], kcal: 35, p: 4.5, c: 1.5, f: 1.2, inStock: true },
+        { id: "f13", cat: "فواكه ودهون", name: "موزة متوسطة", unit: "حبة", base: 1, def: 1, chips: [0.5, 1, 2], kcal: 95, p: 1.2, c: 24, f: 0.3, inStock: true },
+        { id: "f14", cat: "فواكه ودهون", name: "زيت زيتون", unit: "جم", base: 100, def: 5, chips: [5, 10], kcal: 884, p: 0, c: 0, f: 100, inStock: true }
+      ];
+
+      const STARTER_MEALS = [
+        { id: "m1", name: "فطور سريع", items: [{ id: "f3", qty: 2 }, { id: "f11", qty: 2 }, { id: "f12", qty: 1 }] },
+        { id: "m2", name: "غداء دجاج ورز", items: [{ id: "f1", qty: 150 }, { id: "f5", qty: 150 }] },
+        { id: "m3", name: "سناك بروتين", items: [{ id: "f8", qty: 160 }, { id: "f13", qty: 1 }] }
+      ];
+
+      // All exercises start with 0/empty weights
+      const STARTER_EXERCISES = [
+        { id: "e1", day: "A", name: "Leg Press", sets: 3 },
+        { id: "e2", day: "A", name: "Incline Chest Press", sets: 3 },
+        { id: "e3", day: "A", name: "Seated Row", sets: 3 },
+        { id: "e4", day: "A", name: "Shoulder Press", sets: 3 },
+        { id: "e5", day: "A", name: "Preacher Curl", sets: 3 },
+        { id: "e6", day: "A", name: "Triceps Pushdown", sets: 3 },
+
+        { id: "e7", day: "B", name: "Hack Squat", sets: 3 },
+        { id: "e8", day: "B", name: "Chest Press", sets: 3 },
+        { id: "e9", day: "B", name: "Lat Pulldown", sets: 3 },
+        { id: "e10", day: "B", name: "Lateral Raise", sets: 3 },
+        { id: "e11", day: "B", name: "Seated Leg Curl", sets: 3 },
+        { id: "e12", day: "B", name: "Cable Crunch", sets: 3 },
+
+        { id: "e13", day: "C", name: "Leg Extension", sets: 3 },
+        { id: "e14", day: "C", name: "Cable Fly", sets: 3 },
+        { id: "e15", day: "C", name: "Iso-Lateral Low Row", sets: 3 },
+        { id: "e16", day: "C", name: "Rear Delt", sets: 3 },
+        { id: "e17", day: "C", name: "Cable Curl", sets: 3 },
+        { id: "e18", day: "C", name: "Triceps Extension", sets: 3 },
+
+        { id: "e19", day: "D", name: "Lying Leg Curl", sets: 3 },
+        { id: "e20", day: "D", name: "Standing Calf Raise", sets: 3 },
+        { id: "e21", day: "D", name: "T-Bar Row", sets: 3 },
+        { id: "e22", day: "D", name: "Lateral Raise", sets: 3 },
+        { id: "e23", day: "D", name: "Cable Reverse Curl", sets: 3 }
+      ];
+
+      const REST_SKIPS = [
+        { id: "fries", name: "بطاطس مقلية", kcal: 320, p: 4, c: 42, f: 15 },
+        { id: "bun", name: "خبز برجر", kcal: 185, p: 6, c: 34, f: 2.5 },
+        { id: "mayo", name: "صوص / مايونيز", kcal: 140, p: 0, c: 1, f: 15 },
+        { id: "cheese", name: "شريحة جبن", kcal: 80, p: 4, c: 1, f: 6.5 },
+        { id: "drink", name: "مشروب غازي", kcal: 140, p: 0, c: 36, f: 0 }
+      ];
+
+      function todayArabicStr() {
+        try {
+          return new Date().toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+        } catch (e) {
+          return "اليوم";
+        }
+      }
+
+      function defaultState() {
+        return {
+          onboarded: false,
+          userName: "بطل",
+          date: todayArabicStr(),
+          goals: { mode: "cut", kcal: 1800, p: 140, c: 190, f: 53, maint: 2300, water: 3000, steps: 8000 },
+          water: 0,
+          steps: 0,
+          weight: "",
+          dailyLog: [],
+          archive: [],
+          weightLog: [],
+          foods: JSON.parse(JSON.stringify(STARTER_FOODS)),
+          meals: JSON.parse(JSON.stringify(STARTER_MEALS)),
+          exercises: JSON.parse(JSON.stringify(STARTER_EXERCISES))
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(K_STATE);
+          if (!raw) return defaultState();
+          return { ...defaultState(), ...JSON.parse(raw) };
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      function loadUI() {
+        try {
+          const raw = localStorage.getItem(K_UI);
+          return raw ? { accent: "ultra", font: "normal", ...JSON.parse(raw) } : { accent: "ultra", font: "normal" };
+        } catch (e) {
+          return { accent: "ultra", font: "normal" };
+        }
+      }
+
+      let state = loadState();
+      let ui = loadUI();
+
+      function saveState() { try { localStorage.setItem(K_STATE, JSON.stringify(state)); } catch (e) {} }
+      function saveUI() { try { localStorage.setItem(K_UI, JSON.stringify(ui)); } catch (e) {} }
+
+      const $ = (id) => document.getElementById(id);
+      const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+      const fInt = (n) => Math.round(Number(n) || 0).toLocaleString("en-US");
+      const fDec = (n) => {
+        const v = Math.round((Number(n) || 0) * 10) / 10;
+        return Number.isInteger(v) ? v.toLocaleString("en-US") : v.toLocaleString("en-US", { maximumFractionDigits: 1 });
+      };
+
+      let activeFoodCat = "الكل", foodSearch = "", foodQty = {}, activeGymDay = "A", sessionSets = {}, activeSkips = new Set(), draftMeal = [];
+      let editFoodId = null, editExId = null, obPresetId = "cut";
+
+      let toastT = null, undoCb = null;
+      function toast(msg, onUndo) {
+        $("toastTxt").textContent = msg;
+        undoCb = onUndo || null;
+        $("toastUndoBtn").style.display = onUndo ? "inline-flex" : "none";
+        $("toast").classList.add("show");
+        clearTimeout(toastT);
+        toastT = setTimeout(() => $("toast").classList.remove("show"), onUndo ? 4200 : 2200);
+      }
+      $("toastUndoBtn").addEventListener("click", () => { if (undoCb) undoCb(); undoCb = null; $("toast").classList.remove("show"); });
+
+      function copyTxt(txt, msg) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.focus(); ta.select();
+          document.execCommand("copy"); document.body.removeChild(ta);
+          toast(msg || "تم النسخ للحافظة");
+        } catch (e) { toast("تعذّر النسخ"); }
+      }
+
+      function getFood(id) { return state.foods.find((f) => f.id === id) || null; }
+      function getQty(f) { if (foodQty[f.id] === undefined) foodQty[f.id] = f.def; return foodQty[f.id]; }
+      function calcFood(f, qty) {
+        const m = (Number(qty) || 0) / Math.max(0.001, Number(f.base) || 1);
+        return { kcal: (f.kcal || 0) * m, p: (f.p || 0) * m, c: (f.c || 0) * m, f: (f.f || 0) * m };
+      }
+      function calcList(list) {
+        let kcal = 0, p = 0, c = 0, f = 0;
+        list.forEach((e) => {
+          if (e.custom) { kcal += e.kcal; p += e.p; c += e.c; f += e.f; return; }
+          const fd = getFood(e.foodId || e.id);
+          if (!fd) return;
+          const t = calcFood(fd, e.qty);
+          kcal += t.kcal; p += t.p; c += t.c; f += t.f;
+        });
+        return { kcal, p, c, f };
+      }
+
+      function applyUI() {
+        document.documentElement.setAttribute("data-accent", ui.accent);
+        document.documentElement.setAttribute("data-font", ui.font);
+        $("fontToggleBtn").textContent = ui.font === "large" ? "كبير" : "مريح";
+      }
+
+      function switchView(id) {
+        document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+        $(id).classList.add("active");
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === id));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* ========== TAB 1: DAILY ========== */
+      function renderDaily() {
+        $("onboardingCard").style.display = state.onboarded ? "none" : "block";
+        $("topDateTxt").textContent = state.date;
+        $("greetingBadge").textContent = `أهلاً يا ${state.userName || "بطل"}`;
+
+        const g = state.goals;
+        const tot = calcList(state.dailyLog);
+
+        $("dailyTargetMini").textContent = `هدف ${fInt(g.kcal)}`;
+        $("heroKcal").textContent = fInt(tot.kcal);
+        $("heroGoalLbl").textContent = `من ${fInt(g.kcal)}`;
+
+        const pct = clamp(tot.kcal / Math.max(1, g.kcal), 0, 1);
+        $("heroRing").style.strokeDashoffset = 314.16 * (1 - pct);
+        $("heroRing").style.stroke = tot.kcal > g.kcal ? "var(--alert)" : "var(--accent)";
+
+        const kDiff = g.kcal - tot.kcal;
+        $("heroRemTxt").textContent = kDiff >= 0 ? `متبقي ${fInt(kDiff)} سعرة` : `زيادة ${fInt(Math.abs(kDiff))} سعرة`;
+        $("heroRemTxt").style.color = kDiff >= 0 ? "var(--text)" : "var(--alert)";
+
+        const mDiff = (g.maint || 2300) - tot.kcal;
+        $("heroMaintBadge").textContent = mDiff >= 0 ? `عجز ${fInt(mDiff)} سعرة عن الثبات` : `فائض ${fInt(Math.abs(mDiff))} فوق الثبات`;
+        $("heroMaintBadge").className = `badge ${mDiff >= 0 ? "b-prot" : "b-alert"}`;
+        $("maintRefSpan").textContent = fInt(g.maint || 2300);
+
+        [
+          { k: "P", v: tot.p, t: g.p },
+          { k: "C", v: tot.c, t: g.c },
+          { k: "F", v: tot.f, t: g.f }
+        ].forEach((m) => {
+          $(`b${m.k}Txt`).textContent = `${fDec(m.v)} / ${fDec(m.t)} جم`;
+          $(`b${m.k}Fill`).style.width = `${clamp((m.v / Math.max(1, m.t)) * 100, 0, 100)}%`;
+          const d = m.t - m.v;
+          $(`b${m.k}Diff`).textContent = d >= 0 ? `متبقي ${fDec(d)} جم` : `زيادة ${fDec(Math.abs(d))} جم`;
+          $(`b${m.k}Diff`).style.color = d >= 0 ? "var(--muted)" : "var(--alert)";
+        });
+
+        // Water, Steps, Weight
+        $("waterGoalTxt").textContent = `${fInt(g.water || 3000)} مل`;
+        $("waterValTxt").textContent = `${fInt(state.water)} مل`;
+        $("waterFill").style.width = `${clamp((state.water / Math.max(1, g.water || 3000)) * 100, 0, 100)}%`;
+        $("stepsGoalLbl").textContent = fInt(g.steps || 8000);
+        $("stepsInp").value = state.steps || "";
+        $("weightInp").value = state.weight;
+
+        // Log
+        $("logCountTxt").textContent = `(${state.dailyLog.length})`;
+        $("logKcalMini").textContent = `${fInt(tot.kcal)} سعرة`;
+        const listEl = $("dailyLogList");
+        if (!state.dailyLog.length) {
+          listEl.innerHTML = `<div class="empty">يومك فاضي حالياً — أضف أول وجبة من تبويب «الأصناف» أو «الوجبات».</div>`;
+          return;
+        }
+        listEl.innerHTML = "";
+        state.dailyLog.forEach((row, idx) => {
+          const isCust = !!row.custom;
+          const fd = isCust ? null : getFood(row.foodId);
+          if (!isCust && !fd) return;
+          const t = isCust ? row : calcFood(fd, row.qty);
+          const name = isCust ? row.name : fd.name;
+          const el = document.createElement("div");
+          el.className = "row-card";
+          el.innerHTML = `
+            <div style="flex:1; min-width:0;">
+              <div style="font-weight:600; font-size:0.9rem;">${name}</div>
+              <div class="muted num">${isCust ? "وجبة مطعم صافية" : `${fDec(row.qty)} ${fd.unit}`} • ${fDec(t.p)} P • ${fDec(t.c)} C • ${fDec(t.f)} F</div>
+            </div>
+            <strong class="num" style="font-size:0.9rem;">${fInt(t.kcal)}</strong>
+            <button type="button" class="icon-del" aria-label="حذف">×</button>
+          `;
+          el.querySelector(".icon-del").addEventListener("click", () => {
+            const rem = { ...row };
+            state.dailyLog.splice(idx, 1);
+            saveState(); renderAll();
+            toast(`تم حذف ${name}`, () => { state.dailyLog.splice(idx, 0, rem); saveState(); renderAll(); });
+          });
+          listEl.appendChild(el);
+        });
+      }
+
+      /* ========== FRIDGE SUGGESTIONS ========== */
+      function openSuggestions() {
+        const tot = calcList(state.dailyLog);
+        const remK = Math.max(0, state.goals.kcal - tot.kcal);
+        const remP = Math.max(0, state.goals.p - tot.p);
+        $("suggestSub").textContent = `المتبقي لك: ${fInt(remK)} سعرة و${fDec(remP)} جم بروتين — من الأصناف المفعّل لها «موجود» فقط.`;
+
+        const stock = state.foods.filter((f) => f.inStock);
+        const prots = stock.filter((f) => f.cat === "بروتين" || f.cat === "ألبان");
+        const carbs = stock.filter((f) => f.cat === "نشويات" || f.cat === "فواكه ودهون");
+        const listEl = $("suggestList");
+        listEl.innerHTML = "";
+
+        if (!stock.length || remK < 60) {
+          listEl.innerHTML = `<div class="empty">${remK < 60 ? "يومك مقفّل تقريباً!" : "فعّل الأصناف المتوفرة في الثلاجة أولاً."}</div>`;
+          $("suggestSheet").classList.add("open");
+          return;
+        }
+
+        const combos = [];
+        if (prots[0] && carbs[0]) {
+          const pItem = prots[0], cItem = carbs[0];
+          const pQty = pItem.base === 100 ? clamp(Math.round(((remP * 0.6) / (pItem.p / 100)) / 10) * 10, 80, 200) : pItem.def;
+          const leftK = Math.max(0, remK - calcFood(pItem, pQty).kcal);
+          const cQty = cItem.base === 100 ? clamp(Math.round((leftK / (cItem.kcal / 100)) / 10) * 10, 50, 200) : cItem.def;
+          combos.push({ title: `${pItem.name} + ${cItem.name}`, items: [{ id: pItem.id, qty: pQty }, { id: cItem.id, qty: cQty }] });
+        }
+        if (prots[1] && carbs[1]) {
+          combos.push({ title: `${prots[1].name} + ${carbs[1].name}`, items: [{ id: prots[1].id, qty: prots[1].def }, { id: carbs[1].id, qty: carbs[1].def }] });
+        }
+        if (prots[2]) {
+          combos.push({ title: `سناك ${prots[2].name}`, items: [{ id: prots[2].id, qty: prots[2].def }] });
+        }
+
+        combos.slice(0, 3).forEach((cb) => {
+          const t = calcList(cb.items);
+          const card = document.createElement("div");
+          card.className = "card-in";
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+              <strong style="font-size:0.88rem;">${cb.title}</strong>
+              <strong class="num" style="color:var(--accent);">${fInt(t.kcal)} سعرة</strong>
+            </div>
+            <div class="muted num" style="margin-bottom:8px;">${fDec(t.p)} P • ${fDec(t.c)} C • ${fDec(t.f)} F</div>
+            <button type="button" class="btn btn-xs btn-primary btn-block">إضافة ليومي</button>
+          `;
+          card.querySelector("button").addEventListener("click", () => {
+            cb.items.forEach((x) => state.dailyLog.push({ logId: "l_" + Date.now() + Math.random().toString(16).slice(2, 5), foodId: x.id, qty: x.qty }));
+            saveState(); $("suggestSheet").classList.remove("open"); renderAll(); toast("تمت الإضافة ليومك");
+          });
+          listEl.appendChild(card);
+        });
+        $("suggestSheet").classList.add("open");
+      }
+
+      /* ========== TAB 2: FOODS ========== */
+      function renderFoods() {
+        $("foodCatPills").innerHTML = FOOD_CATS.map((c) => `<button type="button" class="pill ${activeFoodCat === c ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
+        $("foodCatPills").querySelectorAll("[data-cat]").forEach((b) => b.addEventListener("click", () => { activeFoodCat = b.dataset.cat; renderFoods(); }));
+
+        const q = foodSearch.trim().toLowerCase();
+        const filtered = state.foods.filter((f) => {
+          if (activeFoodCat === "الموجود فقط" && !f.inStock) return false;
+          if (activeFoodCat !== "الكل" && activeFoodCat !== "الموجود فقط" && f.cat !== activeFoodCat) return false;
+          if (q && !f.name.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const listEl = $("foodsList");
+        if (!filtered.length) { listEl.innerHTML = `<div class="empty">لا توجد أصناف مطابقة.</div>`; return; }
+        listEl.innerHTML = "";
+        filtered.forEach((f) => {
+          const qty = getQty(f);
+          const t = calcFood(f, qty);
+          const card = document.createElement("div");
+          card.className = "card";
+          card.style.padding = "13px";
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
+              <div>
+                <strong style="font-size:0.93rem;">${f.name}</strong>
+                <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:4px;">
+                  <span class="badge b-muted" style="padding:2px 7px; font-size:0.7rem;">${f.cat}</span>
+                  ${f.conv ? `<span class="badge b-carb num" style="padding:2px 7px; font-size:0.7rem;">${f.conv.lbl}: ~${fInt(qty * f.conv.mult)} جم</span>` : ""}
+                </div>
+              </div>
+              <button type="button" class="stock-btn ${f.inStock ? "stock-on" : "stock-off"}">${f.inStock ? "موجود" : "خلص"}</button>
+            </div>
+            <div class="text2 num" style="margin-bottom:8px;"><strong>${fInt(t.kcal)}</strong> سعرة • ${fDec(t.p)} P • ${fDec(t.c)} C • ${fDec(t.f)} F</div>
+            <div class="q-row" style="margin-bottom:10px;">
+              ${(f.chips || [50, 100, 150, 200]).map((cv) => `<button type="button" class="q-chip ${Number(qty) === cv ? "active" : ""}" data-qv="${cv}">${cv} ${f.unit}</button>`).join("")}
+              ${f.oil ? `<button type="button" class="q-chip" data-oil="1">+5 جم زيت</button>` : ""}
+              <input type="number" class="set-inp num" value="${qty}" style="width:66px; min-height:34px;" />
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-xs btn-primary" data-act="log" style="flex:1;">إضافة ليومي</button>
+              <button type="button" class="btn btn-xs" data-act="edit">تعديل</button>
+              <button type="button" class="btn btn-xs btn-alert" data-act="del">حذف</button>
+            </div>
+          `;
+          card.querySelector(".stock-btn").addEventListener("click", () => {
+            f.inStock = !f.inStock; saveState(); renderFoods(); renderMeals();
+          });
+          card.querySelectorAll("[data-qv]").forEach((qb) => qb.addEventListener("click", () => { foodQty[f.id] = Number(qb.dataset.qv); renderFoods(); }));
+          const oilB = card.querySelector("[data-oil]");
+          if (oilB) oilB.addEventListener("click", () => {
+            const oilItem = state.foods.find((x) => x.name.includes("زيت")) || { id: "oil_q", name: "زيت زيتون", kcal: 44, p: 0, c: 0, f: 5 };
+            if (oilItem.id === "oil_q") state.dailyLog.push({ logId: "l_" + Date.now(), custom: true, name: "زيت (5 جم)", kcal: 44, p: 0, c: 0, f: 5 });
+            else state.dailyLog.push({ logId: "l_" + Date.now(), foodId: oilItem.id, qty: 5 });
+            saveState(); renderDaily(); toast("تمت إضافة 5 جم زيت ليومك");
+          });
+          card.querySelector(".set-inp").addEventListener("input", (e) => { foodQty[f.id] = Math.max(0, Number(e.target.value) || 0); });
+          card.querySelector('[data-act="log"]').addEventListener("click", () => {
+            state.dailyLog.push({ logId: "l_" + Date.now() + Math.random().toString(16).slice(2, 5), foodId: f.id, qty: getQty(f) });
+            saveState(); renderDaily(); toast(`أُضيف ${f.name} ليومك`);
+          });
+          card.querySelector('[data-act="edit"]').addEventListener("click", () => {
+            editFoodId = f.id;
+            $("foodModalTitle").textContent = "تعديل الصنف";
+            $("nfName").value = f.name; $("nfCat").value = f.cat; $("nfUnit").value = f.unit;
+            $("nfBase").value = f.base; $("nfKcal").value = f.kcal; $("nfP").value = f.p; $("nfC").value = f.c; $("nfF").value = f.f;
+            $("jsonFoodWrap").style.display = "none";
+            $("addFoodSheet").classList.add("open");
+          });
+          card.querySelector('[data-act="del"]').addEventListener("click", () => {
+            const idx = state.foods.findIndex((x) => x.id === f.id);
+            const removed = state.foods.splice(idx, 1)[0];
+            saveState(); renderFoods(); renderMeals();
+            toast(`تم حذف ${removed.name}`, () => { state.foods.splice(idx, 0, removed); saveState(); renderFoods(); renderMeals(); });
+          });
+          listEl.appendChild(card);
+        });
+      }
+
+      /* ========== TAB 3: MEALS ========== */
+      function renderMeals() {
+        const listEl = $("mealsList");
+        if (!state.meals.length) { listEl.innerHTML = `<div class="empty">لا توجد وجبات محفوظة. اضغط «+ وجبة جديدة» لإضافة وجبتك.</div>`; return; }
+        listEl.innerHTML = "";
+        state.meals.forEach((m, idx) => {
+          const t = calcList(m.items);
+          const missing = m.items.some((mi) => { const fd = getFood(mi.id); return !fd || !fd.inStock; });
+          const card = document.createElement("div");
+          card.className = "card";
+          card.style.padding = "14px";
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:5px;">
+              <strong style="font-size:0.95rem;">${m.name}</strong>
+              ${missing ? `<span class="badge b-alert" style="font-size:0.7rem; padding:2px 8px;">ناقص صنف</span>` : `<span class="badge b-prot" style="font-size:0.7rem; padding:2px 8px;">متوفرة</span>`}
+            </div>
+            <div class="text2 num" style="margin-bottom:10px;"><strong>${fInt(t.kcal)}</strong> سعرة • ${fDec(t.p)} P • ${fDec(t.c)} C • ${fDec(t.f)} F</div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-sm btn-primary" data-act="log" style="flex:1;">إضافة ليومي</button>
+              <button type="button" class="btn btn-sm btn-alert" data-act="del">حذف</button>
+            </div>
+          `;
+          card.querySelector('[data-act="log"]').addEventListener("click", () => {
+            m.items.forEach((mi) => state.dailyLog.push({ logId: "l_" + Date.now() + Math.random().toString(16).slice(2, 5), foodId: mi.id, qty: mi.qty }));
+            saveState(); renderDaily(); toast(`تمت إضافة «${m.name}» ليومك`);
+          });
+          card.querySelector('[data-act="del"]').addEventListener("click", () => {
+            const rem = state.meals.splice(idx, 1)[0];
+            saveState(); renderMeals();
+            toast(`تم حذف «${rem.name}»`, () => { state.meals.splice(idx, 0, rem); saveState(); renderMeals(); });
+          });
+          listEl.appendChild(card);
+        });
+      }
+
+      /* ========== TAB 4: GYM ========== */
+      let rLeft = 90, rInt = null;
+      function updateRestTxt() {
+        $("restTimeTxt").textContent = `${String(Math.floor(rLeft / 60)).padStart(2, "0")}:${String(rLeft % 60).padStart(2, "0")}`;
+      }
+      function startRest(sec) {
+        clearInterval(rInt);
+        rLeft = sec || 90;
+        $("restPill").classList.add("show");
+        updateRestTxt();
+        rInt = setInterval(() => {
+          rLeft--;
+          if (rLeft <= 0) {
+            clearInterval(rInt); rInt = null; $("restPill").classList.remove("show");
+            try {
+              const ctx = new (window.AudioContext || window.webkitAudioContext)();
+              const o = ctx.createOscillator(), g = ctx.createGain();
+              o.type = "sine"; o.frequency.value = 720; g.gain.setValueAtTime(0.14, ctx.currentTime);
+              o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.25);
+            } catch (e) {}
+            if (navigator.vibrate) try { navigator.vibrate([120, 60, 120]); } catch (e) {}
+            toast("انتهت الراحة!");
+          } else updateRestTxt();
+        }, 1000);
+      }
+
+      function ensureSets(ex) {
+        if (!sessionSets[ex.id] || sessionSets[ex.id].length !== ex.sets) {
+          sessionSets[ex.id] = Array.from({ length: ex.sets }, () => ({ w: "", r: "", done: false }));
+        }
+        return sessionSets[ex.id];
+      }
+
+      function renderGym() {
+        const days = ["A", "B", "C", "D"];
+        $("gymDayPills").innerHTML = days.map((d) => `<button type="button" class="pill ${activeGymDay === d ? "active" : ""}" data-gd="${d}">يوم ${d}</button>`).join("");
+        $("gymDayPills").querySelectorAll("[data-gd]").forEach((b) => b.addEventListener("click", () => { activeGymDay = b.dataset.gd; renderGym(); }));
+
+        const dayEx = state.exercises.filter((e) => e.day === activeGymDay);
+        let tSets = 0, dSets = 0, vol = 0;
+        const listEl = $("workoutExList");
+        listEl.innerHTML = "";
+
+        dayEx.forEach((ex) => {
+          const sets = ensureSets(ex);
+          tSets += sets.length;
+          sets.forEach((s) => { if (s.done) { dSets++; vol += (Number(s.w) || 0) * (Number(s.r) || 0); } });
+
+          const card = document.createElement("div");
+          card.className = "card";
+          card.style.padding = "13px";
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+              <strong style="font-size:0.95rem;">${ex.name}</strong>
+              <button type="button" class="btn btn-xs" data-ed="1">تعديل</button>
+            </div>
+            <div style="display:grid; grid-template-columns:38px 1fr 1fr 44px; gap:8px; font-size:0.72rem; color:var(--muted); text-align:center; margin-bottom:4px;">
+              <span>جلسة</span><span>الوزن (كجم)</span><span>التكرارات</span><span>تم</span>
+            </div>
+            <div data-sets="1"></div>
+          `;
+          card.querySelector('[data-ed="1"]').addEventListener("click", () => {
+            editExId = ex.id;
+            $("exModalTitle").textContent = "تعديل التمرين";
+            $("neName").value = ex.name; $("neDay").value = ex.day; $("neSets").value = ex.sets;
+            $("addExSheet").classList.add("open");
+          });
+
+          const sb = card.querySelector('[data-sets="1"]');
+          sets.forEach((s, si) => {
+            const sr = document.createElement("div");
+            sr.className = `set-row ${s.done ? "done" : ""}`;
+            sr.innerHTML = `
+              <span class="set-num num">${si + 1}</span>
+              <input type="number" class="set-inp num" inputmode="decimal" step="0.5" placeholder="0" value="${s.w}" />
+              <input type="number" class="set-inp num" inputmode="numeric" placeholder="10" value="${s.r}" />
+              <button type="button" class="check-btn ${s.done ? "checked" : ""}">✓</button>
+            `;
+            const [wI, rI] = sr.querySelectorAll("input");
+            wI.addEventListener("input", () => { s.w = wI.value; });
+            rI.addEventListener("input", () => { s.r = rI.value; });
+            sr.querySelector(".check-btn").addEventListener("click", () => {
+              s.done = !s.done;
+              if (s.done) startRest(90);
+              renderGym();
+            });
+            sb.appendChild(sr);
+          });
+          listEl.appendChild(card);
+        });
+
+        $("gymSetsProg").textContent = `${dSets} / ${tSets}`;
+        $("gymVolProg").textContent = fInt(vol);
+        $("gymProgFill").style.width = `${clamp((dSets / Math.max(1, tSets)) * 100, 0, 100)}%`;
+      }
+
+      /* ========== TAB 5: PROGRESS ========== */
+      function renderProgress() {
+        const recent = state.archive.slice(0, 7);
+        const avgK = recent.length ? recent.reduce((s, d) => s + d.kcal, 0) / recent.length : 0;
+        const avgP = recent.length ? recent.reduce((s, d) => s + d.p, 0) / recent.length : 0;
+        const avgS = recent.length ? recent.reduce((s, d) => s + (d.steps || 0), 0) / recent.length : 0;
+
+        $("weeklyAvgGrid").innerHTML = `
+          <div class="card" style="padding:12px; text-align:center;"><div class="muted">متوسط السعرات</div><div class="num" style="font-size:1.1rem; font-weight:700;">${fInt(avgK)}</div></div>
+          <div class="card" style="padding:12px; text-align:center;"><div class="muted">متوسط البروتين</div><div class="num" style="font-size:1.1rem; font-weight:700; color:var(--prot);">${fDec(avgP)} جم</div></div>
+          <div class="card" style="padding:12px; text-align:center;"><div class="muted">متوسط الخطوات</div><div class="num" style="font-size:1.1rem; font-weight:700;">${fInt(avgS)}</div></div>
+        `;
+
+        // Weight Chart
+        const pts = [...state.weightLog];
+        if (state.weight && (!pts.length || pts[pts.length - 1].date !== state.date)) {
+          pts.push({ date: state.date, weight: Number(state.weight) });
+        }
+        $("weightCountTxt").textContent = `${pts.length} قراءة`;
+        if (!pts.length) {
+          $("weightChartBox").innerHTML = `<div class="empty">سجّل وزنك الصباحي في تبويب «يومي» ليبدأ رسم المنحنى تلقائياً.</div>`;
+        } else {
+          const vals = pts.map((x) => x.weight);
+          const minW = Math.min(...vals) - 0.5, maxW = Math.max(...vals) + 0.5;
+          const W = 320, H = 84;
+          const poly = vals.map((v, i) => {
+            const x = vals.length === 1 ? W / 2 : (i / (vals.length - 1)) * (W - 24) + 12;
+            const y = H - 12 - ((v - minW) / Math.max(0.5, maxW - minW)) * (H - 24);
+            return `${x},${y}`;
+          }).join(" ");
+          $("weightChartBox").innerHTML = `
+            <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:88px;">
+              <polyline fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" points="${poly}" />
+              ${vals.map((v, i) => {
+                const x = vals.length === 1 ? W / 2 : (i / (vals.length - 1)) * (W - 24) + 12;
+                const y = H - 12 - ((v - minW) / Math.max(0.5, maxW - minW)) * (H - 24);
+                return `<circle cx="${x}" cy="${y}" r="4.5" fill="var(--accent)" />`;
+              }).join("")}
+            </svg>
+          `;
+        }
+
+        // Archive
+        $("archCountTxt").textContent = `(${state.archive.length})`;
+        $("archiveList").innerHTML = state.archive.length
+          ? state.archive.map((a) => `
+              <div class="row-card">
+                <div>
+                  <strong style="font-size:0.88rem;">${a.date}</strong>
+                  <div class="muted num">${fInt(a.kcal)} سعرة • ${fDec(a.p)} P • ${fInt(a.steps || 0)} خطوة</div>
+                </div>
+                ${a.weight ? `<span class="badge b-muted num">${a.weight} كجم</span>` : ""}
+              </div>
+            `).join("")
+          : `<div class="empty">لا توجد أيام مؤرشفة بعد — اضغط «☀️ يوم جديد» نهاية يومك لحفظه هنا.</div>`;
+      }
+
+      /* ========== SETTINGS ========== */
+      function renderSettings() {
+        $("setUserName").value = state.userName || "";
+        $("setKcal").value = state.goals.kcal;
+        $("setP").value = state.goals.p;
+        $("setC").value = state.goals.c;
+        $("setF").value = state.goals.f;
+        $("setMaint").value = state.goals.maint;
+        $("setWater").value = state.goals.water;
+        $("setSteps").value = state.goals.steps;
+        $("goalPresetsGrid").innerHTML = PRESETS.map((p) => `<button type="button" class="btn btn-xs ${state.goals.mode === p.id ? "btn-primary" : ""}" data-gp="${p.id}">${p.name} ${fInt(p.kcal)}</button>`).join("");
+        $("goalPresetsGrid").querySelectorAll("[data-gp]").forEach((b) => b.addEventListener("click", () => {
+          const p = PRESETS.find((x) => x.id === b.dataset.gp);
+          if (!p) return;
+          state.goals = { ...state.goals, mode: p.id, kcal: p.kcal, p: p.p, c: p.c, f: p.f, maint: p.maint };
+          saveState(); renderAll(); toast(`تم تفعيل: ${p.name}`);
+        }));
+      }
+
+      /* ========== RESTAURANT CALCULATOR ========== */
+      function calcRestNet() {
+        const bk = Number($("rKcal").value) || 0, bp = Number($("rP").value) || 0, bc = Number($("rC").value) || 0, bf = Number($("rF").value) || 0;
+        let sk = 0, sp = 0, sc = 0, sf = 0;
+        const names = [];
+        REST_SKIPS.forEach((s) => { if (activeSkips.has(s.id)) { sk += s.kcal; sp += s.p; sc += s.c; sf += s.f; names.push(`${s.name} (-${s.kcal})`); } });
+        const net = { kcal: Math.max(0, bk - sk), p: Math.max(0, bp - sp), c: Math.max(0, bc - sc), f: Math.max(0, bf - sf) };
+        $("restMathBox").innerHTML = bk > 0
+          ? `<div>الأصل: <strong class="num">${fInt(bk)}</strong> سعرة ${names.length ? `← استبعاد: ${names.join("، ")}` : ""}</div>
+             <div style="margin-top:4px; color:var(--accent);"><strong>الصافي: <span class="num">${fInt(net.kcal)}</span> سعرة • <span class="num">${fDec(net.p)}</span> P • <span class="num">${fDec(net.c)}</span> C • <span class="num">${fDec(net.f)}</span> F</strong></div>`
+          : "أدخل أرقام المطعم لعرض عملية الطرح والصافي.";
+        return net;
+      }
+
+      function renderRestSkips() {
+        $("restSkipChips").innerHTML = REST_SKIPS.map((s) => `<button type="button" class="q-chip ${activeSkips.has(s.id) ? "active" : ""}" data-sk="${s.id}">${s.name} (${s.kcal})</button>`).join("");
+        $("restSkipChips").querySelectorAll("[data-sk]").forEach((b) => b.addEventListener("click", () => {
+          if (activeSkips.has(b.dataset.sk)) activeSkips.delete(b.dataset.sk); else activeSkips.add(b.dataset.sk);
+          renderRestSkips(); calcRestNet();
+        }));
+      }
+
+      function renderAll() {
+        applyUI();
+        renderDaily();
+        renderFoods();
+        renderMeals();
+        renderGym();
+        renderProgress();
+        renderSettings();
+      }
+
+      /* ========== EVENTS ========== */
+      document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.view)));
+      document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => $(b.dataset.close).classList.remove("open")));
+      document.querySelectorAll(".sheet-bg").forEach((bg) => bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); }));
+
+      $("cycleAccentBtn").addEventListener("click", () => {
+        const idx = ACCENTS.findIndex((a) => a.id === ui.accent);
+        const next = ACCENTS[(idx + 1) % ACCENTS.length];
+        ui.accent = next.id; saveUI(); applyUI(); toast(`الثيم: ${next.name}`);
+      });
+
+      $("openSettingsBtn").addEventListener("click", () => { renderSettings(); $("settingsSheet").classList.add("open"); });
+      $("openSuggestBtn").addEventListener("click", openSuggestions);
+      $("openRestBtn").addEventListener("click", () => { renderRestSkips(); calcRestNet(); $("restSheet").classList.add("open"); });
+
+      // Onboarding
+      $("obPresets").querySelectorAll("[data-obp]").forEach((b) => b.addEventListener("click", () => {
+        obPresetId = b.dataset.obp;
+        $("obPresets").querySelectorAll("[data-obp]").forEach((x) => x.classList.toggle("btn-primary", x.dataset.obp === obPresetId));
+      }));
+      $("dismissOnboardBtn").addEventListener("click", () => { state.onboarded = true; saveState(); renderDaily(); });
+      $("finishOnboardBtn").addEventListener("click", () => {
+        const nm = $("obName").value.trim();
+        if (nm) state.userName = nm;
+        const p = PRESETS.find((x) => x.id === obPresetId);
+        if (p) state.goals = { ...state.goals, mode: p.id, kcal: p.kcal, p: p.p, c: p.c, f: p.f, maint: p.maint };
+        state.onboarded = true; saveState(); renderAll(); toast("تم حفظ إعداداتك!");
+      });
+
+      // New Day
+      $("openNewDayBtn").addEventListener("click", () => {
+        $("ndDateInp").value = todayArabicStr();
+        $("ndWeightInp").value = "";
+        $("newDaySheet").classList.add("open");
+      });
+      $("confirmNewDayBtn").addEventListener("click", () => {
+        const prev = JSON.parse(JSON.stringify(state));
+        const tot = calcList(state.dailyLog);
+        if (state.dailyLog.length || state.steps || state.water || state.weight) {
+          state.archive.unshift({ date: state.date, kcal: tot.kcal, p: tot.p, c: tot.c, f: tot.f, steps: state.steps, weight: state.weight });
+          if (state.weight) state.weightLog.push({ date: state.date, weight: Number(state.weight) });
+        }
+        state.date = $("ndDateInp").value.trim() || todayArabicStr();
+        const nw = $("ndWeightInp").value.trim();
+        state.weight = nw || "";
+        state.dailyLog = []; state.water = 0; state.steps = 0;
+        saveState(); $("newDaySheet").classList.remove("open"); renderAll();
+        toast("بدأ يوم جديد!", () => { state = prev; saveState(); renderAll(); });
+      });
+      $("resetTodayOnlyBtn").addEventListener("click", () => {
+        const prev = JSON.parse(JSON.stringify(state));
+        state.dailyLog = []; state.water = 0; state.steps = 0;
+        saveState(); $("newDaySheet").classList.remove("open"); renderAll();
+        toast("تم تصفير اليوم", () => { state = prev; saveState(); renderAll(); });
+      });
+
+      // Water, Steps, Weight
+      document.querySelectorAll("[data-water]").forEach((b) => b.addEventListener("click", () => {
+        state.water = Math.max(0, state.water + Number(b.dataset.water)); saveState(); renderDaily();
+      }));
+      $("stepsInp").addEventListener("input", (e) => { state.steps = Math.max(0, Number(e.target.value) || 0); saveState(); });
+      $("weightInp").addEventListener("input", (e) => { state.weight = e.target.value; saveState(); renderProgress(); });
+
+      // Copy Day
+      $("copyDayBtn").addEventListener("click", () => {
+        const t = calcList(state.dailyLog);
+        const lines = state.dailyLog.map((r) => {
+          if (r.custom) return `- ${r.name}: ${fInt(r.kcal)} سعرة`;
+          const fd = getFood(r.foodId);
+          return fd ? `- ${fd.name} (${fDec(r.qty)} ${fd.unit}): ${fInt(calcFood(fd, r.qty).kcal)} سعرة` : "";
+        }).filter(Boolean).join("\n");
+        const rep = `تقرير CalRep (${state.date})\n${lines || "لا توجد وجبات مسجلة"}\n\nالإجمالي: ${fInt(t.kcal)} سعرة | ${fDec(t.p)} جم بروتين | ${fDec(t.c)} جم كارب | ${fDec(t.f)} جم دهون\nالمتبقي من ${fInt(state.goals.kcal)}: ${fInt(state.goals.kcal - t.kcal)} سعرة\nالماء: ${fInt(state.water)} مل | الخطوات: ${fInt(state.steps)}${state.weight ? ` | الوزن: ${state.weight} كجم` : ""}`;
+        copyTxt(rep, "تم نسخ ملخص يومك");
+      });
+
+      // Restaurant
+      ["rKcal", "rP", "rC", "rF"].forEach((id) => $(id).addEventListener("input", calcRestNet));
+      $("restLogBtn").addEventListener("click", () => {
+        const net = calcRestNet(); if (net.kcal <= 0) { toast("أدخل أرقام الوجبة أولاً"); return; }
+        state.dailyLog.push({ logId: "l_" + Date.now(), custom: true, name: $("rName").value.trim() || "وجبة مطعم صافية", ...net });
+        saveState(); $("restSheet").classList.remove("open"); renderAll(); toast("تمت إضافة صافي الوجبة ليومك");
+      });
+
+      // Foods
+      $("foodSearch").addEventListener("input", (e) => { foodSearch = e.target.value; renderFoods(); });
+      $("openAddFoodBtn").addEventListener("click", () => {
+        editFoodId = null; $("foodModalTitle").textContent = "إضافة صنف جديد";
+        ["nfName", "nfKcal", "nfP", "nfC", "nfF", "nfJsonInp"].forEach((id) => { $(id).value = ""; });
+        $("nfUnit").value = "جم"; $("nfBase").value = 100; $("jsonFoodWrap").style.display = "block";
+        $("addFoodSheet").classList.add("open");
+      });
+      $("saveFoodBtn").addEventListener("click", () => {
+        const name = $("nfName").value.trim(); if (!name) { toast("أدخل اسم الصنف"); return; }
+        const obj = {
+          name, cat: $("nfCat").value, unit: $("nfUnit").value.trim() || "جم",
+          base: Number($("nfBase").value) || 100, def: Number($("nfBase").value) || 100,
+          chips: [50, 100, 150, 200],
+          kcal: Number($("nfKcal").value) || 0, p: Number($("nfP").value) || 0,
+          c: Number($("nfC").value) || 0, f: Number($("nfF").value) || 0
+        };
+        if (editFoodId) {
+          const ex = getFood(editFoodId);
+          if (ex) Object.assign(ex, obj);
+        } else {
+          state.foods.unshift({ id: "f_" + Date.now(), inStock: true, ...obj });
+        }
+        saveState(); $("addFoodSheet").classList.remove("open"); renderFoods(); renderMeals(); toast("تم حفظ الصنف");
+      });
+      $("saveJsonFoodBtn").addEventListener("click", () => {
+        try {
+          const o = JSON.parse($("nfJsonInp").value.trim()); if (!o.name) throw new Error();
+          state.foods.unshift({ id: "f_" + Date.now(), name: o.name, cat: o.cat || "بروتين", unit: o.unit || "جم", base: o.base || 100, def: o.def || o.base || 100, chips: [50, 100, 150, 200], kcal: Number(o.kcal) || 0, p: Number(o.p) || 0, c: Number(o.c) || 0, f: Number(o.f) || 0, inStock: true });
+          saveState(); $("addFoodSheet").classList.remove("open"); renderFoods(); toast("تمت الإضافة من JSON");
+        } catch (e) { toast("صيغة JSON غير صحيحة"); }
+      });
+
+      // Meals
+      $("openNewMealBtn").addEventListener("click", () => {
+        $("nmSel").innerHTML = state.foods.map((f) => `<option value="${f.id}">${f.name} (${f.unit})</option>`).join("");
+        draftMeal = []; $("nmDraftList").innerHTML = ""; $("nmName").value = ""; $("newMealSheet").classList.add("open");
+      });
+      $("nmAddBtn").addEventListener("click", () => {
+        draftMeal.push({ id: $("nmSel").value, qty: Number($("nmQty").value) || 1 });
+        $("nmDraftList").innerHTML = draftMeal.map((d) => `<div class="row-card"><span>${getFood(d.id).name}</span><strong class="num">${d.qty}</strong></div>`).join("");
+      });
+      $("nmSaveBtn").addEventListener("click", () => {
+        const name = $("nmName").value.trim(); if (!name || !draftMeal.length) { toast("أدخل اسماً وأضف صنفاً"); return; }
+        state.meals.unshift({ id: "m_" + Date.now(), name, items: draftMeal });
+        saveState(); $("newMealSheet").classList.remove("open"); renderMeals(); toast("تم حفظ الوجبة");
+      });
+
+      // Gym
+      $("openAddExBtn").addEventListener("click", () => {
+        editExId = null; $("exModalTitle").textContent = "إضافة تمرين";
+        $("neName").value = ""; $("neDay").value = activeGymDay; $("neSets").value = 3;
+        $("addExSheet").classList.add("open");
+      });
+      $("saveExBtn").addEventListener("click", () => {
+        const name = $("neName").value.trim(); if (!name) { toast("أدخل اسم التمرين"); return; }
+        const day = $("neDay").value, sets = clamp(Number($("neSets").value) || 3, 1, 8);
+        if (editExId) {
+          const ex = state.exercises.find((x) => x.id === editExId);
+          if (ex) { ex.name = name; ex.day = day; ex.sets = sets; }
+        } else {
+          state.exercises.push({ id: "e_" + Date.now(), day, name, sets });
+        }
+        saveState(); $("addExSheet").classList.remove("open"); renderGym(); toast("تم حفظ التمرين");
+      });
+      $("copyGymBtn").addEventListener("click", () => {
+        const dayEx = state.exercises.filter((e) => e.day === activeGymDay);
+        const lines = dayEx.map((ex) => {
+          const ss = (sessionSets[ex.id] || []).filter((s) => s.done);
+          return ss.length ? `- ${ex.name}: ${ss.map((s) => `${s.w || 0} كجم × ${s.r || 0}`).join(" / ")}` : `- ${ex.name}: لم يُسجّل`;
+        }).join("\n");
+        copyTxt(`جلسة النادي — يوم ${activeGymDay} (${state.date})\n${lines}`, "تم نسخ الجلسة");
+      });
+
+      document.querySelectorAll("[data-rset]").forEach((b) => b.addEventListener("click", () => startRest(Number(b.dataset.rset))));
+      $("restAdd15Btn").addEventListener("click", () => { rLeft += 15; updateRestTxt(); });
+      $("restSkipBtn").addEventListener("click", () => { clearInterval(rInt); rInt = null; $("restPill").classList.remove("show"); });
+
+      // Settings
+      $("fontToggleBtn").addEventListener("click", () => { ui.font = ui.font === "normal" ? "large" : "normal"; saveUI(); applyUI(); });
+      $("setUserName").addEventListener("input", (e) => { state.userName = e.target.value.trim() || "بطل"; saveState(); renderDaily(); });
+      ["setKcal", "setP", "setC", "setF", "setMaint", "setWater", "setSteps"].forEach((id) => $(id).addEventListener("input", () => {
+        state.goals.mode = "custom";
+        state.goals.kcal = Number($("setKcal").value) || 1800;
+        state.goals.p = Number($("setP").value) || 140;
+        state.goals.c = Number($("setC").value) || 190;
+        state.goals.f = Number($("setF").value) || 53;
+        state.goals.maint = Number($("setMaint").value) || 2300;
+        state.goals.water = Number($("setWater").value) || 3000;
+        state.goals.steps = Number($("setSteps").value) || 8000;
+        saveState(); renderDaily();
+      }));
+
+      $("exportJsonBtn").addEventListener("click", () => copyTxt(JSON.stringify(state, null, 2), "تم نسخ النسخة الاحتياطية JSON"));
+      $("importJsonBtn").addEventListener("click", () => $("importFileInp").click());
+      $("importFileInp").addEventListener("change", (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try { state = { ...defaultState(), ...JSON.parse(r.result) }; saveState(); renderAll(); toast("تم استيراد البيانات"); }
+          catch (err) { toast("ملف غير صالح"); }
+        };
+        r.readAsText(f);
+      });
+
+      $("askResetAllBtn").addEventListener("click", () => { $("resetConfirmBox").style.display = "flex"; });
+      $("cancelResetAllBtn").addEventListener("click", () => { $("resetConfirmBox").style.display = "none"; });
+      $("confirmResetAllBtn").addEventListener("click", () => {
+        localStorage.removeItem(K_STATE);
+        localStorage.removeItem(K_UI);
+        location.reload();
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
